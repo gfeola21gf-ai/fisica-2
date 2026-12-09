@@ -1,0 +1,830 @@
+<meta charset="utf-8">
+<title>MT06 Dielettrici · metodo nuovo</title>
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icona-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7a1d30">
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js" defer></script>
+<style>
+/* Layout: una colonna da quaderno di studio (max ~68ch), blocchi etichettati come nel metodo dell'utente, laboratori a tutta colonna.
+   Tema unico chiaro, per scelta dell'utente: leggibile anche con il telefono in modalità scura. */
+:root {
+  --paper: #f5f7fa;
+  --card: #ffffff;
+  --ink: #18202e;
+  --muted: #5a6477;
+  --rule: #d8dee8;
+  --accent: #0f6e66;
+  --accent-soft: #e2f1ef;
+  --pos: #c43d2c;
+  --neg: #2563c9;
+  --formal: #eef1f7;
+  --warn: #9a5b00;
+  --warn-soft: #fbf1e1;
+  --f-body: "Literata", Georgia, "Times New Roman", serif;
+  --f-label: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--f-body); font-size: 17px; line-height: 1.62;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 64px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: 2.1rem; font-weight: 600; }
+h2 { font-size: 1.35rem; font-weight: 600; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; }
+section { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 16px; }
+.part { display: flex; flex-direction: column; gap: 36px; padding-top: 28px; border-top: 2px solid var(--ink); scroll-margin-top: 12px; }
+.part-head { display: flex; flex-direction: column; gap: 8px; }
+.part-n { font-family: var(--f-mono); font-size: .9rem; color: var(--accent); }
+.level { font-family: var(--f-label); font-size: .75rem; letter-spacing: .05em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+.eyebrow, .tag, .chip, summary, .btn, .readout dt, .step-n, nav a, .level {
+  font-family: var(--f-label); letter-spacing: .04em;
+}
+.eyebrow { font-size: .8rem; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.sub { color: var(--muted); }
+.tag {
+  align-self: flex-start; font-size: .72rem; text-transform: uppercase; font-weight: 600;
+  padding: 2px 8px; border-radius: 3px; background: var(--accent-soft); color: var(--accent);
+}
+.chip { font-size: .72rem; font-weight: 600; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; }
+.chip.lez { border-color: var(--accent); color: var(--accent); }
+ul, ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+.formal { background: var(--formal); border-left: 3px solid var(--ink); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.warnbox { background: var(--warn-soft); border-left: 3px solid var(--warn); padding: 14px 18px; }
+.warnbox li::marker { color: var(--warn); }
+/* Scheda del Dossier: prova sul quaderno, poi confronto con il professore */
+.scheda { border: 1.5px solid var(--rule); border-left: 4px solid var(--accent, #2f5d8a); border-radius: 8px; padding: 14px 18px; }
+.scheda .s-id { font-weight: 700; }
+.scheda .s-try { background: var(--warn-soft); padding: 8px 12px; border-radius: 6px; }
+.scheda details { margin-top: 8px; }
+.scheda .s-check li { list-style: "☐  "; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding-block: 2px; }
+nav ol { list-style: none; padding: 0; gap: 0; border-top: 1px solid var(--rule); }
+nav li { border-bottom: 1px solid var(--rule); }
+nav a { display: flex; gap: 12px; align-items: baseline; padding: 9px 2px; color: var(--ink); text-decoration: none; font-size: .95rem; }
+nav a:hover { color: var(--accent); }
+nav a span:first-child { font-family: var(--f-mono); color: var(--accent); min-width: 1.6em; }
+nav a span:nth-child(2) { flex: 1; min-width: 0; }
+nav a span:last-child { color: var(--muted); font-size: .78rem; white-space: nowrap; }
+.cover { list-style: none; padding: 0; gap: 8px; }
+.cover li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.cover li > span:first-child { flex: 1 1 16rem; min-width: 0; }
+.cover .grp { font-family: var(--f-label); font-weight: 600; font-size: .85rem; color: var(--muted); border: 0; padding: 8px 0 0; letter-spacing: .03em; }
+.chain { counter-reset: c; list-style: none; padding: 0; gap: 10px; }
+.chain li { counter-increment: c; display: grid; grid-template-columns: 1.8em 1fr; gap: 8px; }
+.chain li::before { content: counter(c); font-family: var(--f-mono); color: var(--accent); }
+.chain li > div { min-width: 0; }
+.step { display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.step-n { font-size: .78rem; text-transform: uppercase; color: var(--muted); font-weight: 600; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.why { color: var(--muted); font-size: .95rem; }
+.why b { color: var(--accent); font-family: var(--f-label); font-weight: 600; letter-spacing: .03em; }
+details { border: 1px solid var(--rule); border-radius: 6px; background: var(--card); }
+summary { cursor: pointer; padding: 12px 14px; font-weight: 600; font-size: .95rem; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "▸ "; color: var(--accent); }
+details[open] summary::before { content: "▾ "; }
+details > div { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 8px; }
+.links { list-style: none; padding: 0; gap: 10px; }
+.links li { display: grid; grid-template-columns: 5em 1fr; gap: 10px; }
+.links li > span:first-child { font-family: var(--f-label); font-size: .8rem; color: var(--accent); font-weight: 600; padding-top: .2em; }
+.links li > div { min-width: 0; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--f-label); font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+/* formulario finale */
+.fcard { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 14px; display: flex; flex-direction: column; gap: 4px; }
+.f-name { font-family: var(--f-label); font-size: .85rem; font-weight: 600; color: var(--accent); letter-spacing: .02em; }
+.f-eq { overflow-x: auto; transition: filter .2s; }
+.f-note { font-size: .88rem; color: var(--muted); }
+#formulario.quiz .f-eq { filter: blur(8px); cursor: pointer; }
+#formulario.quiz .f-eq.show { filter: none; }
+/* laboratori */
+.lab { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.lab canvas { width: 100%; height: auto; max-width: 100%; touch-action: none; border-radius: 4px; display: block; }
+#cv, #c2 { cursor: crosshair; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.controls label { font-family: var(--f-label); font-size: .85rem; color: var(--muted); display: flex; gap: 8px; align-items: center; flex: 1 1 14rem; min-width: 0; }
+.controls label.check { flex: 0 0 auto; }
+.controls input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }
+.controls input[type=checkbox] { accent-color: var(--accent); width: 1.1em; height: 1.1em; }
+.btn { font-size: .85rem; font-weight: 600; padding: 6px 12px; border-radius: 4px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
+.btn:hover { background: var(--accent-soft); }
+.btn.on { background: var(--accent); color: var(--card); }
+.btn:focus-visible, summary:focus-visible, input:focus-visible, nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 8px 16px; margin: 0; }
+.readout div { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dotted var(--rule); padding-bottom: 3px; }
+.readout dt { font-size: .82rem; color: var(--muted); }
+.readout dd { margin: 0; font-family: var(--f-mono); font-size: .88rem; font-variant-numeric: tabular-nums; }
+.readout .err dd { color: var(--accent); font-weight: 500; }
+.state { font-family: var(--f-label); font-weight: 600; color: var(--accent); }
+.legend { font-family: var(--f-label); font-size: .8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.dot { display: inline-block; width: .8em; height: .8em; border-radius: 50%; vertical-align: -1px; margin-right: 4px; }
+.flow { display: flex; flex-direction: column; gap: 6px; }
+.flow div { display: grid; grid-template-columns: 9.5em 1fr; gap: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+.flow div > span:first-child { font-family: var(--f-label); font-weight: 600; font-size: .88rem; }
+.flow div > span:last-child { min-width: 0; }
+.task { background: var(--card); border: 1px solid var(--ink); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+/* Avanzamento: piccolo riquadro fisso in basso a destra, uguale su ogni schermo (scelta dell'utente). */
+.rail { position: fixed; z-index: 5; right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  width: 9rem; display: flex; flex-direction: column; gap: 5px; padding: 6px 10px 8px; border-radius: 8px;
+  background: var(--card); border: 1px solid var(--rule); box-shadow: 0 2px 8px rgb(24 32 46 / .10);
+  font-family: var(--f-label); letter-spacing: .03em; font-size: .72rem; color: var(--muted); }
+.rail-pct { display: flex; gap: 6px; align-items: baseline; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rail-pct b { color: var(--accent); font-size: .9rem; font-weight: 600; }
+.vbar { position: relative; height: 4px; border-radius: 2px; background: var(--rule); overflow: hidden; }
+.vbar .fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 2px; background: var(--accent); transition: width .4s ease; }
+.vbar .read, .rail-list { display: none; }
+@media (prefers-reduced-motion: reduce) { .vbar .fill { transition: none; } }
+.done { align-self: flex-start; font-family: var(--f-label); font-size: .9rem; font-weight: 600; letter-spacing: .03em; padding: 9px 16px; border-radius: 6px; border: 1.5px solid var(--accent); background: var(--card); color: var(--accent); cursor: pointer; }
+.done:hover { background: var(--accent-soft); }
+.done.is-done { background: var(--accent); color: var(--card); }
+.done:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+footer { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 30rem) {
+  body { font-size: 16px; }
+  h1 { font-size: 1.7rem; }
+  .flow div, .links li { grid-template-columns: 1fr; gap: 2px; }
+}
+/* ===== Modalità libro: pagine fisse da sfogliare (Mac e iPad). Due pagine affiancate su schermo largo, una su schermo stretto. ===== */
+html { height: 100%; font-size: var(--fs, 16px); }
+body { height: 100%; overflow: hidden; padding: 0; font-size: calc(var(--fs, 16px) * 1.06); }
+.sheet { position: fixed; z-index: 1; top: calc(env(safe-area-inset-top, 0px) + 14px); bottom: calc(env(safe-area-inset-bottom, 0px) + 66px);
+  left: 50%; transform: translateX(-50%); width: min(1320px, calc(100vw - 28px)); box-sizing: border-box; padding: 28px 36px;
+  background: var(--card); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 6px 24px rgb(24 32 46 / .08); }
+.sheet main { display: block; max-width: none; margin: 0; height: 100%; overflow: hidden; column-fill: auto; column-rule: 1px solid var(--rule); touch-action: pinch-zoom; }
+.sheet header { display: block !important; }
+.sheet .part, .sheet section, .sheet .part-head { display: block; }
+.sheet main > * { margin: 0; }
+.sheet main > * + * { margin-top: 30px; }
+.sheet .part > * + * { margin-top: 26px; }
+.sheet section > * + *, .sheet header > * + *, .sheet .part-head > * + * { margin-top: 12px; }
+.sheet .part { break-before: column; border-top: 0; padding-top: 0; }
+.sheet .part-head { border-bottom: 2px solid var(--ink); padding-bottom: 12px; }
+.sheet h2, .sheet h3, .sheet .tag, .sheet .part-head, .sheet .step-n { break-after: avoid; }
+.sheet .formal, .sheet figure, .sheet .lab, .sheet details, .sheet .task, .sheet .warnbox, .sheet .tbl, .sheet mjx-container[display="true"],
+.sheet .fcard, .sheet .chain li, .sheet .cover li, .sheet .links li, .sheet .flow > div, .sheet .done, .sheet nav li { break-inside: avoid; }
+.sheet .lab canvas { margin: 0 auto; }
+.sheet .tag { display: table; }
+.toolbar { position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px max(12px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+  font-family: var(--f-label); letter-spacing: .03em; background: var(--paper); }
+.tb-btn { height: 40px; min-width: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--rule); background: var(--card); color: var(--ink);
+  font-family: var(--f-label); font-size: 14px; font-weight: 600; cursor: pointer; }
+.tb-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.tb-btn:disabled { opacity: .35; cursor: default; }
+.tb-btn.arrow { font-size: 20px; color: var(--accent); min-width: 52px; }
+.tb-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#pgNum { min-width: 10em; text-align: center; font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tb-sep { width: 1px; height: 26px; background: var(--rule); margin: 0 4px; }
+.toolbar .rail { position: static; width: auto; padding: 0; border: 0; background: none; box-shadow: none; flex-direction: row; align-items: center; gap: 8px; }
+.toolbar .rail-pct { font-size: 12px; }
+.toolbar .rail-pct b { font-size: 14px; }
+.toolbar .vbar { width: 56px; }
+/* ===================== STILE v2 (approvato 27/11/2026) ===================== */
+:root {
+  --c-def: #2557b8;  --c-def-soft: #eaf0fb;
+  --c-img: #7346b8;  --c-img-soft: #f2ecfa;
+  --c-fun: #1d7a46;  --c-fun-soft: #e7f4ec;
+  --c-ris: #a87900;  --c-ris-soft: #fff4cc;
+  --c-trap: #bf5a0c; --c-trap-soft: #fdeedd;
+  --c-prof: #b8322a; --c-prof-soft: #fbe8e6;
+  --c-calc: #4a5568;
+}
+/* titoli più netti */
+.sheet h2 { font-family: var(--f-label); font-size: 2.1rem; line-height: 1.1; letter-spacing: .01em; }
+.sheet h3 { font-family: var(--f-label); font-size: 1.25rem; }
+/* meno cornici: via la riga tra le colonne e la cornice del libro più leggera */
+
+.sheet { box-shadow: 0 4px 18px rgb(24 32 46 / .06); }
+/* pagina di apertura della parte */
+.sheet .part-head { border-bottom: 0; padding: 18% 0 18px; }
+.sheet .part-head .part-n { font-size: 1.1rem; }
+.sheet .part-head .level { font-size: .8rem; }
+.sheet .part > section:first-of-type { break-after: column; font-size: 1.25rem; line-height: 1.5;
+  border-left: 5px solid var(--accent); padding: 6px 0 6px 18px; }
+/* niente blocchi spezzati tra due pagine */
+.sheet p, .sheet li, .sheet .step, .sheet .newbox, .sheet .box-ris, .sheet .box-prof, .sheet figure, .sheet .scheda > p { break-inside: avoid; }
+/* blocchi colorati: etichetta colorata + filo a sinistra; sfondo solo dove serve */
+.sheet section.b { border-left: 4px solid var(--bc); padding-left: 16px; }
+.sheet section.b > .tag { background: var(--bs); color: var(--bc); }
+section.b-def { --bc: var(--c-def); --bs: var(--c-def-soft); }
+section.b-def .formal { background: var(--c-def-soft); border-left: 0; }
+section.b-img { --bc: var(--c-img); --bs: var(--c-img-soft); }
+section.b-fun { --bc: var(--c-fun); --bs: var(--c-fun-soft); }
+section.b-fun .chain li::before { color: var(--c-fun); }
+section.b-calc { --bc: var(--c-calc); --bs: #eef0f4; }
+section.b-trap { --bc: var(--c-trap); --bs: var(--c-trap-soft); }
+section.b-trap .warnbox { background: var(--c-trap-soft); border-left: 0; }
+section.b-q { --bc: #3b4cca; --bs: #eceefc; }
+section.b-link { --bc: #0f6e66; --bs: #e2f1ef; }
+/* risultato da ricordare */
+.box-ris { background: var(--c-ris-soft); border: 2px solid var(--c-ris); border-radius: 10px; padding: 16px 18px; text-align: center; }
+.box-ris .t { font-family: var(--f-label); font-weight: 600; color: var(--c-ris); letter-spacing: .05em; text-transform: uppercase; font-size: .8rem; }
+.box-ris mjx-container { font-size: 125%; }
+/* detto dal prof */
+.box-prof { background: var(--c-prof-soft); border-left: 5px solid var(--c-prof); border-radius: 6px; padding: 12px 16px; }
+.box-prof .t { font-family: var(--f-label); font-weight: 600; color: var(--c-prof); font-size: .85rem; letter-spacing: .04em; }
+.box-prof q { font-style: italic; }
+/* scheda: più evidente */
+.scheda { border: 2px solid var(--accent); border-left-width: 6px; background: #fbfdfd; }
+section.b-scheda { --bc: var(--accent); --bs: var(--accent-soft); border-left: 0 !important; padding-left: 0 !important; }
+.scheda .step { border-top: 1px solid var(--rule); padding-top: 12px; margin-top: 12px; }
+.scheda .step p + p, .scheda .step ul { margin-top: 8px; }
+.esito { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; font-family: var(--f-label); font-size: .9rem; }
+.esito button { border: 1.5px solid var(--rule); background: var(--card); border-radius: 18px; padding: 5px 12px; cursor: pointer; font: inherit; }
+.esito button.on { border-color: var(--ink); background: var(--ink); color: var(--card); }
+
+
+
+.sheet section.b-extra { --bc: #0f6e66; --bs: #e2f1ef; border-left: 4px solid var(--bc); padding-left: 16px; }
+.sheet section.b-extra > .tag { background: var(--bs); color: var(--bc); }
+.xbadge { font-family: var(--f-label); font-size: .7rem; font-weight: 600; color: #fff; background: #0f6e66; border-radius: 10px; padding: 2px 8px; }
+section.b-orale { --bc: var(--c-prof); --bs: var(--c-prof-soft); }
+section.b-orale .q { font-size: 1.12rem; font-style: italic; }
+.tempo { font-family: var(--f-label); font-size: .95rem; background: #f1f3f7; border-radius: 8px; padding: 10px 14px; break-inside: avoid; }
+.tempo input { width: 4.5em; font: inherit; padding: 3px 6px; border: 1.5px solid var(--rule); border-radius: 6px; }
+.tempo .nota { display: block; color: var(--muted); font-size: .78rem; margin-top: 4px; }
+
+/* 1. titoli dei passi visibili */
+.scheda .step-n { display: block; font-size: 1.05rem; text-transform: none; letter-spacing: .01em; color: var(--accent); font-weight: 600; }
+/* 2. le etichette a inizio paragrafo (Il ragionamento, L'idea…) sempre uguali e colorate */
+.scheda .step > p > b:first-child { font-family: var(--f-label); color: var(--accent); letter-spacing: .02em; }
+/* 3. il risultato di ogni passo in un riquadro chiaro */
+.scheda .step > mjx-container[display="true"]:last-of-type { background: #f4f6fa; border-radius: 8px; padding: 8px 6px; }
+/* 5. via le etichette di aggiornamento */
+.chip.new { display: none; }
+/* 6. interlinea un po' più ampia e formule in riga leggibili */
+.sheet main { line-height: 1.68; }
+.sheet mjx-container:not([display]) { font-size: 106%; }
+
+/* === schede «da studiare» e box «Detto dal prof» (27/11/2026) === */
+:root { --c-prof: #b8322a; --c-prof-soft: #fbe8e6; }
+.box-prof { background: var(--c-prof-soft); border-left: 5px solid var(--c-prof); border-radius: 6px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+.box-prof .t { font-family: var(--f-label); font-weight: 600; color: var(--c-prof); font-size: .85rem; letter-spacing: .04em; }
+.box-prof q { font-style: italic; }
+.box-prof p > b:first-child { font-family: var(--f-label); color: var(--c-prof); font-weight: 600; }
+section.b-scheda > .tag { background: var(--accent-soft); color: var(--accent); }
+.scheda { border: 2px solid var(--accent); border-left-width: 6px; background: #fbfdfd; display: flex; flex-direction: column; gap: 10px; }
+.scheda .step { border-top: 1px solid var(--rule); padding-top: 12px; margin-top: 4px; gap: 8px; }
+.scheda .step-n { display: block; font-size: 1.05rem; text-transform: none; letter-spacing: .01em; color: var(--accent); font-weight: 600; }
+.scheda .step > p > b:first-child { font-family: var(--f-label); color: var(--accent); letter-spacing: .02em; }
+.scheda .step > mjx-container[display="true"]:last-of-type { background: #f4f6fa; border-radius: 8px; padding: 8px 6px; }
+.scheda .step ul { padding-left: 1.2em; }
+.scheda mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+@media (max-width: 1300px) { .scheda mjx-container[display="true"] { font-size: 90%; } }
+.sheet .scheda .step > p, .sheet .scheda .step > ul, .sheet .box-prof, .sheet .scheda mjx-container[display="true"] { break-inside: avoid; }
+.esito { display: flex; gap: 8px; margin-top: 4px; flex-wrap: wrap; align-items: center; font-family: var(--f-label); font-size: .9rem; }
+.esito button { border: 1.5px solid var(--rule); background: var(--card); border-radius: 18px; padding: 5px 12px; cursor: pointer; font: inherit; }
+.esito button.on { border-color: var(--ink); background: var(--ink); color: var(--card); }
+
+/* salvataggio nel cloud (Supabase, tabella fisica2_dati) */
+#bCloud { min-width: 40px; }
+#bCloud.ok { color: var(--accent); border-color: var(--accent); }
+dialog#dlgCloud { border: 1px solid var(--rule); border-radius: 12px; padding: 20px 22px; max-width: 22rem; font-family: var(--f-label); color: var(--ink); }
+dialog#dlgCloud::backdrop { background: rgb(24 32 46 / .35); }
+dialog#dlgCloud form { display: flex; flex-direction: column; gap: 10px; }
+dialog#dlgCloud input { font: inherit; font-size: 16px; padding: 8px 10px; border: 1.5px solid var(--rule); border-radius: 8px; }
+dialog#dlgCloud .riga { display: flex; gap: 8px; justify-content: flex-end; }
+dialog#dlgCloud .msg { font-size: .85rem; color: var(--muted); min-height: 1.2em; }
+.sheet .task { break-inside: auto; }
+.sheet .task > figure, .sheet .task > p { break-inside: avoid; }
+
+/* ---- metodo nuovo (MT06 di prova, 9/12/2026): ingresso → idea + disegno → prof → chiudi e rifallo ---- */
+section.b-ing { --bc: #3b4cca; --bs: #eceefc; }
+section.b-ing .q { font-size: 1.1rem; font-style: italic; }
+section.b-idea { --bc: #1d7a4a; --bs: #e3f3ea; }
+section.b-idea ol.tre { margin: .3em 0 .6em; padding-left: 1.3em; }
+section.b-idea ol.tre li { margin: .25em 0; }
+figure.disegno { margin: 8px 0 2px; display: flex; justify-content: center; }
+figure.disegno svg { max-width: 100%; height: auto; font-family: var(--f-label); }
+section.b-chiudi { --bc: #7a1d30; --bs: #f6e9ec; }
+</style>
+
+<div class="sheet">
+<main>
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <span class="eyebrow">MT06 · Lezioni 15 (dal min 22), 16, 17 (min 0-13), 19 (min 24-51) · Dispensa di prova · metodo nuovo</span>
+    <h1>Dielettrici</h1>
+    <p class="sub">Che cosa fa un isolante dentro un condensatore, nell'ordine in cui l'ha spiegato Zammit: tensione che scende, polarizzazione, P e σ_p, ε_r, vettore D, condizioni al contorno, le lastre in serie e in parallelo, la forza sulla lastra, i condensatori in serie con dielettrici. Tempo stimato: circa 3 h 40 (10 parti).</p>
+  </header>
+
+  <aside class="rail" id="prog" aria-label="Avanzamento della dispensa">
+    <div class="rail-pct"><b id="pgPct">0%</b><span id="pgMin"></span></div>
+    <div class="rail-body">
+      <div class="vbar" aria-hidden="true"><div class="read" id="pgRead"></div><div class="fill" id="pgFill"></div></div>
+      <ol class="rail-list" id="pgList"></ol>
+    </div>
+  </aside>
+
+  <nav aria-label="Indice">
+    <ol>
+      <li><a href="#quadro"><span>·</span><span>Come si usa questa dispensa</span><span>5 min</span></a></li>
+      <li><a href="#s1"><span>1</span><span>Il dielettrico abbassa la tensione</span><span>15 min</span></a></li>
+      <li><a href="#s2"><span>2</span><span>Come si polarizza la materia</span><span>15 min</span></a></li>
+      <li><a href="#s3"><span>3</span><span>Il vettore P e le cariche di polarizzazione</span><span>25 min</span></a></li>
+      <li><a href="#s4"><span>4</span><span>Dalla suscettività alla costante dielettrica</span><span>20 min</span></a></li>
+      <li><a href="#s5"><span>5</span><span>Il vettore D</span><span>20 min</span></a></li>
+      <li><a href="#s6"><span>6</span><span>D normale, E tangente</span><span>30 min</span></a></li>
+      <li><a href="#s7"><span>7</span><span>La lastra spessa (compito)</span><span>20 min</span></a></li>
+      <li><a href="#s8"><span>8</span><span>Il dielettrico inserito per un tratto</span><span>30 min</span></a></li>
+      <li><a href="#s9"><span>9</span><span>Energia, forza, oscillazione</span><span>20 min</span></a></li>
+      <li><a href="#s10"><span>10</span><span>Serie con dielettrici (19.2-19.3)</span><span>25 min</span></a></li>
+      <li><a href="#chiusura"><span>·</span><span>Copertura e confronto</span><span>chiusura</span></a></li>
+      <li><a href="#formulario"><span>·</span><span>Formulario da memorizzare</span><span>sempre</span></a></li>
+    </ol>
+  </nav>
+
+  <section id="quadro" data-part="Come si usa">
+    <span class="tag">Come si usa · metodo nuovo</span>
+    <h2>Quattro mosse per ogni parte</h2>
+    <ol>
+      <li><b>Domanda d'ingresso.</b> Rispondi prima di leggere, anche a caso (1 minuto). Poi apri la risposta.</li>
+      <li><b>L'idea in 3 righe</b> con il disegno: è tutto ciò che devi capire. Niente riletture.</li>
+      <li><b>Lo svolgimento del prof</b>: i suoi passi, nel suo ordine, con le sue parole nel riquadro «Detto dal prof». Nient'altro: Zammit vuole esattamente quello.</li>
+      <li><b>Chiudi e rifallo</b>: copri la pagina, rifai sul quaderno, poi controlla e segna ✅ ⚠️ ❌. È qui che si impara.</li>
+    </ol>
+    <p>Scrivi i minuti di ogni parte nel campo ⏱: servono per confrontare questa dispensa con quella vecchia (vedi la chiusura).</p>
+    <h3>I 5 buchi di MT06 (dal confronto con la tua mappa)</h3>
+    <ul class="cover">
+      <li><span>Polarizzazione: ⟨p⟩ e temperatura, \(\vec P = n\langle\vec p\rangle\), \(\rho_p = -\nabla\cdot\vec P\)</span><span class="chip lez">§2-3</span></li>
+      <li><span>Il percorso \(\vec P = \varepsilon_0\chi\vec E\) → \(\varepsilon_r = 1+\chi\)</span><span class="chip lez">§4</span></li>
+      <li><span>Vettore D in forma locale</span><span class="chip lez">§5</span></li>
+      <li><span>Dimostrazioni di \(D_n\) ed \(E_t\)</span><span class="chip lez">§6</span></li>
+      <li><span>Dielettrico per un tratto (σ_L1 = ε_rσ_L2, Q e V costanti), forza che dipende da x, oscillazione</span><span class="chip lez">§8-9</span></li>
+    </ul>
+    <h3>Prerequisiti</h3>
+    <ul>
+      <li><b>Condensatore piano</b> (MT05): \(E = \sigma/\varepsilon_0\), \(C = \varepsilon_0A/d\), \(U = Q^2/2C = \tfrac12CV^2\); processi a Q costante (staccato) e a V costante (attaccato).</li>
+      <li><b>Dipolo in un campo</b> (MT04): \(\vec\tau = \vec p\times\vec E\), \(U = -\vec p\cdot\vec E\), minimo di U = equilibrio stabile.</li>
+      <li><b>Gauss locale e teorema della divergenza</b> (MT02); <b>circuitazione nulla</b> (MT03).</li>
+    </ul>
+    <button class="done" data-sec="intro" data-min="5" type="button">Segna “Come si usa” come fatto</button>
+  </section>
+<div class="part" id="s1" data-part="1 · Tensione e cariche"><div class="part-head"><span class="part-n">1 / 10</span><h2>Il dielettrico abbassa la tensione</h2><span class="level">lez. 15, min 22-35 · 15 minuti</span></div><section class="b b-ing"><span class="tag">Domanda d'ingresso</span><p class="q">Un condensatore carico e isolato ha la tensione \(V_0\). Infili una lastra di vetro fra le armature: la tensione sale, scende o resta uguale? Perché?</p><p class="sub">Rispondi prima di leggere, a voce o con una riga sul quaderno: anche sbagliare aiuta a ricordare.</p><details><summary>La risposta</summary><div><p>Scende: \(V' < V_0\). Il condensatore è isolato, quindi la carica libera resta la stessa; se scende V = Ed con d fisso, deve essere sceso il campo. E il campo lo fanno le cariche: devono essere comparse cariche nuove che si oppongono.</p></div></details></section><section class="b b-idea"><span class="tag">L'idea in 3 righe</span><ol class="tre"><li>Il dielettrico è un isolante: le sue cariche sono <b>legate</b>, non scorrono, ma si spostano un pochino.</li><li>Vicino a \(+\sigma_L\) compare \(-\sigma_p\), vicino a \(-\sigma_L\) compare \(+\sigma_p\): un secondo doppio strato, al contrario.</li><li>Il campo cala, \(E' = (\sigma_L - \sigma_p)/\varepsilon_0\); a parità di carica libera la tensione cala, quindi la <b>capacità aumenta</b>.</li></ol><figure class="disegno"><svg viewBox="0 0 260 150" width="260" role="img"><defs><marker id="fa" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#2563c9"/></marker><marker id="fv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#7a1d30"/></marker></defs><line x1="30" y1="20" x2="230" y2="20" stroke="#c43d2c" stroke-width="4"/><line x1="30" y1="130" x2="230" y2="130" stroke="#2563c9" stroke-width="4"/><text x="234" y="24" font-size="11" fill="#c43d2c">+σ_L</text><text x="234" y="134" font-size="11" fill="#2563c9">−σ_L</text><rect x="30" y="24" width="200" height="102" fill="#f3e7c9" stroke="#9a5b00"/><text x="122.0" y="79.0" font-size="12" fill="#9a5b00"></text><text x="45" y="38" font-size="12" fill="#2563c9">−</text><text x="45" y="122" font-size="12" fill="#c43d2c">+</text><text x="75" y="38" font-size="12" fill="#2563c9">−</text><text x="75" y="122" font-size="12" fill="#c43d2c">+</text><text x="105" y="38" font-size="12" fill="#2563c9">−</text><text x="105" y="122" font-size="12" fill="#c43d2c">+</text><text x="135" y="38" font-size="12" fill="#2563c9">−</text><text x="135" y="122" font-size="12" fill="#c43d2c">+</text><text x="165" y="38" font-size="12" fill="#2563c9">−</text><text x="165" y="122" font-size="12" fill="#c43d2c">+</text><text x="195" y="38" font-size="12" fill="#2563c9">−</text><text x="195" y="122" font-size="12" fill="#c43d2c">+</text><line x1="60" y1="45" x2="60" y2="95" stroke="#2563c9" stroke-width="1.6" marker-end="url(#fa)"/><line x1="130" y1="45" x2="130" y2="95" stroke="#2563c9" stroke-width="1.6" marker-end="url(#fa)"/><line x1="200" y1="45" x2="200" y2="95" stroke="#2563c9" stroke-width="1.6" marker-end="url(#fa)"/><text x="78" y="78" font-size="11" fill="#2563c9">E′ &lt; E₀</text><text x="2" y="38" font-size="10" fill="#9a5b00">−σ_p</text><text x="2" y="124" font-size="10" fill="#9a5b00">+σ_p</text></svg></figure></section><div class="box-prof"><div class="t">DETTO DAL PROF · lez. 15</div><p><q>il campo elettrico è generato non dalle costanti dielettriche, è causato dalla presenza di cariche</q> — la fisica sta nelle cariche.</p><p>Domanda in aula: <q>Come si può spiegare questo abbassamento della tensione?</q> → <q>è l'unica maniera, non c'è altra spiegazione</q>.</p></div><section class="b b-scheda"><span class="tag">Lo svolgimento del prof</span><div class="scheda"><p class="s-id">Dal \(V' < V_0\) alle cariche di polarizzazione <span class="chip lez">lez. 15, min 24-35</span></p><p><b>Cosa fa.</b> condensatore piano isolato (carica libera \(\pm\sigma_L\)), nel vuoto e poi con il dielettrico.</p><div class="step"><span class="step-n">Passo 1 · Nel vuoto <span class="chip lez">min 24-25</span></span><p><b>Il ragionamento.</b> Doppio strato: il campo lo fanno solo le cariche libere. ε₀ caratterizza il vuoto.</p>\[ E_0 = \frac{\sigma_L}{\varepsilon_0}, \qquad V_0 = E_0\,d \]</div><div class="step"><span class="step-n">Passo 2 · Con il dielettrico la tensione scende <span class="chip lez">min 27-30</span></span><p><b>Il ragionamento.</b> Il sistema è isolato: processo a <b>carica libera costante</b>. Si misura \(V' < V_0\); d non cambia, quindi deve cambiare il campo.</p>\[ V' = E'\,d < V_0 = E_0\,d \;\Rightarrow\; E' < E_0 \]</div><div class="step"><span class="step-n">Passo 3 · Chi abbassa il campo <span class="chip lez">min 30-34</span></span><p><b>Il ragionamento.</b> Devono comparire cariche negative vicino a \(+\sigma_L\) e positive vicino a \(-\sigma_L\): le <b>cariche di polarizzazione</b> \(\mp\sigma_p\), un doppio strato con verso opposto.</p>\[ |E'| = \frac{|\sigma_{TOT}|}{\varepsilon_0} = \frac{|\sigma_L| - |\sigma_p|}{\varepsilon_0} \]<p class="why"><b>Significato:</b> il campo nel dielettrico lo fanno le libere meno quelle di polarizzazione.</p></div><div class="step"><span class="step-n">Passo 4 · La capacità aumenta <span class="chip lez">min 32-33</span></span><p><b>Il ragionamento.</b> Stessa carica libera, tensione più bassa.</p>\[ C' = \frac{Q_L}{V'} > C_0 = \frac{Q_L}{V_0} \]</div></div></section><section class="b b-chiudi"><span class="tag">Chiudi e rifallo</span><p><b>Copri la pagina</b> (o chiudi la dispensa) e sul quaderno: spiega in 4 righe perché inserendo un dielettrico in un condensatore isolato la tensione scende e la capacità sale, con il disegno delle cariche.</p><details><summary>Controlla: i punti che devono esserci</summary><div><ul class="s-check"><li>isolato ⇒ carica libera costante</li><li>V = Ed, d fisso ⇒ E più piccolo</li><li>compaiono \(\mp\sigma_p\) affacciate a \(\pm\sigma_L\)</li><li>\(E' = (\sigma_L - \sigma_p)/\varepsilon_0\)</li><li>C = Q/V ⇒ C cresce</li></ul></div></details><div class="esito" data-id="mt06n-1">Com'è andata a pagina chiusa? <button type="button" data-v="ok">✅ tutto</button><button type="button" data-v="mezzo">⚠️ qualche buco</button><button type="button" data-v="no">❌ da rifare</button></div></section><div class="tempo">⏱ Stima <b>15 min</b> · tu: <input type="number" min="0" step="5" inputmode="numeric" data-id="mt06n-s1" aria-label="Minuti impiegati"> min</div><button class="done" data-sec="s1" data-min="15" type="button">Segna “1 · Tensione e cariche” come fatto</button></div>
+<div class="part" id="s2" data-part="2 · Deformazione e orientamento"><div class="part-head"><span class="part-n">2 / 10</span><h2>Come si polarizza la materia</h2><span class="level">lez. 15, min 35-45 · 15 minuti</span></div><section class="b b-ing"><span class="tag">Domanda d'ingresso</span><p class="q">Due materiali: uno fatto di atomi «rotondi», l'altro di molecole d'acqua. Se li scaldi, quale dei due si polarizza di meno? Perché?</p><p class="sub">Rispondi prima di leggere, a voce o con una riga sul quaderno: anche sbagliare aiuta a ricordare.</p><details><summary>La risposta</summary><div><p>L'acqua: le sue molecole sono già dipoli e il campo le allinea; il calore le agita e le disallinea, quindi ⟨p⟩ cala con la temperatura. Negli atomi «rotondi» il dipolo è indotto deformando la nuvola: non dipende dalla temperatura.</p></div></details></section><section class="b b-idea"><span class="tag">L'idea in 3 righe</span><ol class="tre"><li><b>Deformazione</b>: il campo sposta la nuvola elettronica rispetto al nucleo ⇒ dipolo <b>indotto</b>; succede a tutte le temperature.</li><li><b>Orientamento</b>: molecole con dipolo <b>proprio</b> (acqua): senza campo sono a caso e \(\langle\vec p\rangle = 0\); il campo le ruota con il momento \(\vec p\times\vec E\).</li><li>Più alta la temperatura, più agitazione, più piccolo \(\langle\vec p\rangle\).</li></ol><figure class="disegno"><svg viewBox="0 0 260 158" width="260" role="img"><defs><marker id="fa" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#2563c9"/></marker><marker id="fv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#7a1d30"/></marker></defs><g font-size="11"><circle cx="55" cy="45" r="16" fill="#dbe7f7" stroke="#2563c9"/><circle cx="55" cy="45" r="3" fill="#c43d2c"/><text x="20" y="80">senza campo</text><ellipse cx="165" cy="45" rx="22" ry="15" fill="#dbe7f7" stroke="#2563c9" transform="translate(-6,0)"/><circle cx="168" cy="45" r="3" fill="#c43d2c"/><text x="120" y="80">con E →: dipolo indotto</text><line x1="200" y1="45" x2="245" y2="45" stroke="#7a1d30" stroke-width="1.6" marker-end="url(#fv)"/><text x="222" y="38" fill="#7a1d30">E</text><line x1="25" y1="110" x2="39" y2="102" stroke="#18202e" marker-end="url(#fa)"/><line x1="55" y1="120" x2="45" y2="130" stroke="#18202e" marker-end="url(#fa)"/><line x1="85" y1="105" x2="89" y2="119" stroke="#18202e" marker-end="url(#fa)"/><line x1="40" y1="135" x2="54" y2="139" stroke="#18202e" marker-end="url(#fa)"/><text x="15" y="150">orientamento a caso: ⟨p⟩ = 0</text><line x1="150" y1="108" x2="166" y2="105" stroke="#18202e" marker-end="url(#fa)"/><line x1="185" y1="118" x2="201" y2="122" stroke="#18202e" marker-end="url(#fa)"/><line x1="160" y1="132" x2="176" y2="134" stroke="#18202e" marker-end="url(#fa)"/><line x1="200" y1="104" x2="216" y2="102" stroke="#18202e" marker-end="url(#fa)"/><text x="140" y="150">con E: in parte allineati</text></g></svg></figure></section><div class="box-prof"><div class="t">DETTO DAL PROF · lez. 15</div><p><q>Questo processo è indipendente dalla temperatura, avviene a tutte le temperature</q> (deformazione).</p><p><q>più è alta la temperatura, più è piccolo il p medio</q>; <q>le parentesi indicano una media, la cosiddetta media di insieme</q>.</p><p>Domanda in aula: <q>Quale grandezza dinamica lo fa ruotare?</q> → il momento della forza (MT04).</p></div><section class="b b-scheda"><span class="tag">Lo svolgimento del prof</span><div class="scheda"><p class="s-id">I due meccanismi <span class="chip lez">lez. 15, min 37-45</span></p><p><b>Cosa fa.</b> che cosa succede alle molecole quando si accende il campo.</p><div class="step"><span class="step-n">Passo 1 · Deformazione <span class="chip lez">min 37-39</span></span><p><b>Il ragionamento.</b> La nuvola elettronica si sposta: <q>perde la sua simmetria centrale</q>. Il centro delle cariche − non coincide più con il nucleo ⇒ dipolo indotto, nel verso di E.</p><p class="why"><b>Significato:</b> avviene a ogni temperatura.</p></div><div class="step"><span class="step-n">Passo 2 · Dipoli permanenti <span class="chip lez">min 39-41</span></span><p><b>Il ragionamento.</b> Nell'acqua la carica − è spostata verso l'ossigeno: dipolo <b>proprio</b> della molecola.</p></div><div class="step"><span class="step-n">Passo 3 · Orientamento e media d'insieme <span class="chip lez">min 41-45</span></span><p><b>Il ragionamento.</b> Senza campo le orientazioni sono casuali: la media vettoriale è nulla. Il campo dà a ogni dipolo un momento \(\vec\tau = \vec p\times\vec E\) che lo ruota verso E; l'agitazione termica si oppone.</p>\[ \vec E = 0:\ \langle\vec p\rangle = 0 \qquad \vec E \ne 0:\ \langle\vec p\rangle \ne 0,\ \text{più piccolo se } T \text{ sale} \]</div></div></section><section class="b b-chiudi"><span class="tag">Chiudi e rifallo</span><p><b>Copri la pagina</b> (o chiudi la dispensa) e sul quaderno: disegna i due meccanismi e scrivi, per ciascuno, che cosa fa la temperatura.</p><details><summary>Controlla: i punti che devono esserci</summary><div><ul class="s-check"><li>deformazione: dipolo indotto, indipendente da T</li><li>orientamento: dipolo permanente (acqua)</li><li>senza campo \(\langle\vec p\rangle = 0\) (media d'insieme)</li><li>il momento \(\vec p\times\vec E\) allinea</li><li>T alta ⇒ \(\langle\vec p\rangle\) più piccolo</li></ul></div></details><div class="esito" data-id="mt06n-2">Com'è andata a pagina chiusa? <button type="button" data-v="ok">✅ tutto</button><button type="button" data-v="mezzo">⚠️ qualche buco</button><button type="button" data-v="no">❌ da rifare</button></div></section><div class="tempo">⏱ Stima <b>15 min</b> · tu: <input type="number" min="0" step="5" inputmode="numeric" data-id="mt06n-s2" aria-label="Minuti impiegati"> min</div><button class="done" data-sec="s2" data-min="15" type="button">Segna “2 · Deformazione e orientamento” come fatto</button></div>
+<div class="part" id="s3" data-part="3 · P e σ_p"><div class="part-head"><span class="part-n">3 / 10</span><h2>Il vettore P e le cariche di polarizzazione</h2><span class="level">lez. 15, min 45-61 · 25 minuti</span></div><section class="b b-ing"><span class="tag">Domanda d'ingresso</span><p class="q">P si misura in C/m², come una densità superficiale di carica. Secondo te è un caso?</p><p class="sub">Rispondi prima di leggere, a voce o con una riga sul quaderno: anche sbagliare aiuta a ricordare.</p><details><summary>La risposta</summary><div><p>No: si dimostra con il prisma che il modulo di P è proprio la carica di polarizzazione per metro quadro sulle facce perpendicolari a P: \(|\vec P| = |\sigma_p|\).</p></div></details></section><section class="b b-idea"><span class="tag">L'idea in 3 righe</span><ol class="tre"><li>\(\vec P\) = dipolo per unità di volume: \(\vec P = n\langle\vec p\rangle\).</li><li>Un prisma di dielettrico è un unico dipolo, con \(\mp dq_p\) sulle basi ⇒ \(|\vec P| = |\sigma_p|\); il segno: \(\sigma_p = \vec P\cdot\hat n\) (dove P esce, +).</li><li>Dentro, se P è uniforme, le cariche dei prismi vicini si annullano: \(\rho_p = 0\). Se non lo è, \(\rho_p = -\nabla\cdot\vec P\) (solo enunciata).</li></ol><figure class="disegno"><svg viewBox="0 0 260 145" width="260" role="img"><defs><marker id="fa" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#2563c9"/></marker><marker id="fv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#7a1d30"/></marker></defs><rect x="80" y="30" width="80" height="90" fill="#f3e7c9" stroke="#9a5b00"/><text x="84" y="26" font-size="11" fill="#2563c9">− − − −   −σ_p</text><text x="84" y="134" font-size="11" fill="#c43d2c">+ + + +   +σ_p</text><line x1="120" y1="105" x2="120" y2="45" stroke="#7a1d30" stroke-width="2" marker-end="url(#fv)"/><text x="126" y="78" font-size="12" fill="#7a1d30">P</text><text x="170" y="60" font-size="11">area dA</text><text x="170" y="80" font-size="11">altezza dh</text><text x="170" y="100" font-size="11">P esce ⇒ +</text><text x="170" y="116" font-size="11">P entra ⇒ −</text></svg></figure></section><div class="box-prof"><div class="t">DETTO DAL PROF · lez. 15</div><p><q>il dipolo per unità di volume nel materiale</q>; <q>coulomb su metro quadro</q>.</p><p><q>P è sempre orientato dalla carica negativa di polarizzazione alla carica positiva, così come un dipolo</q>.</p><p>Su \(\rho_p = -\nabla\cdot\vec P\): <q>si dimostra in generale, ma noi non lo dimostriamo e io non ve lo chiederò mai</q>.</p></div><section class="b b-scheda"><span class="tag">Lo svolgimento del prof</span><div class="scheda"><p class="s-id">D · Polarizzazione: P, σ_p, ρ_p <span class="chip lez">lez. 15, min 45-61</span></p><p><b>Cosa fa.</b> definisce P e trova le cariche di polarizzazione in un dielettrico polarizzato.</p><div class="step"><span class="step-n">Passo 1 · La definizione operativa <span class="chip lez">min 45-48</span></span><p><b>Il ragionamento.</b> In \(d\tau\) ci sono \(dN = n\,d\tau\) dipoli, ognuno in media \(\langle\vec p\rangle\).</p>\[\begin{aligned}
+\vec P &amp;= \frac{d\langle\vec p\rangle_{tot}}{d\tau} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(dipolo per unità di volume)}}} \\[9pt]
+ &amp;= \frac{n\,d\tau\,\langle\vec p\rangle}{d\tau} = n\langle\vec p\rangle \\[1pt] &amp;\qquad {\small\color{gray}{\text{(n = dN/dτ)}}}
+\end{aligned}\]<p class="why"><b>Significato:</b> \([P] = \text{C·m/m}^3 = \text{C/m}^2\).</p></div><div class="step"><span class="step-n">Passo 2 · Il prisma: \(|\vec P| = |\sigma_p|\) <span class="chip lez">min 50-53</span></span><p><b>Il ragionamento.</b> Prisma con basi dA ⊥ P e altezza dh: dentro i dipoli si compensano, sulle basi restano \(\mp dq_p\). È un unico dipolo.</p>\[\begin{aligned}
+|d\vec p| &amp;= |dq_p|\,dh \\[1pt] &amp;\qquad {\small\color{gray}{\text{(carica × distanza)}}} \\[9pt]
+ &amp;= |\sigma_p|\,dA\,dh = |\sigma_p|\,d\tau \\[1pt] &amp;\qquad {\small\color{gray}{\text{(dq = σ dA; dA dh = dτ)}}} \\[9pt]
+|\vec P| = \frac{|d\vec p|}{d\tau} &amp;= |\sigma_p| \\[1pt] &amp;\qquad {\small\color{gray}{\text{(divido per dτ)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 3 · Il segno <span class="chip lez">min 55-57</span></span><p><b>Il ragionamento.</b> Normale uscente dal dielettrico: dove P e n̂ concordano la carica è +, dove sono opposti è −, sulle facce laterali 0.</p>\[ \sigma_p = \vec P\cdot\hat n = |\vec P|\cos\theta \]</div><div class="step"><span class="step-n">Passo 4 · Dentro: \(\rho_p = 0\) se P è uniforme <span class="chip lez">min 57-61</span></span><p><b>Il ragionamento.</b> Colonna di prismi: il + di uno tocca il − del successivo, uguali se P è uniforme ⇒ si annullano. Restano solo le cariche alle due facce estreme.</p>\[ \vec P \text{ uniforme} \Rightarrow \rho_p = 0; \qquad \text{in generale } \rho_p = -\nabla\cdot\vec P \]</div></div></section><section class="b b-chiudi"><span class="tag">Chiudi e rifallo</span><p><b>Copri la pagina</b> (o chiudi la dispensa) e sul quaderno: rifai la dimostrazione del prisma e scrivi la regola del segno con un disegno.</p><details><summary>Controlla: i punti che devono esserci</summary><div><ul class="s-check"><li>\(\vec P = n\langle\vec p\rangle\), unità C/m²</li><li>prisma dA·dh = un dipolo</li><li>\(|d\vec p| = |\sigma_p|d\tau\) ⇒ \(|\vec P| = |\sigma_p|\)</li><li>\(\sigma_p = \vec P\cdot\hat n\), normale uscente</li><li>P uniforme ⇒ \(\rho_p = 0\); \(\rho_p = -\nabla\cdot\vec P\) senza dimostrazione</li></ul></div></details><div class="esito" data-id="mt06n-3">Com'è andata a pagina chiusa? <button type="button" data-v="ok">✅ tutto</button><button type="button" data-v="mezzo">⚠️ qualche buco</button><button type="button" data-v="no">❌ da rifare</button></div></section><div class="tempo">⏱ Stima <b>25 min</b> · tu: <input type="number" min="0" step="5" inputmode="numeric" data-id="mt06n-s3" aria-label="Minuti impiegati"> min</div><button class="done" data-sec="s3" data-min="25" type="button">Segna “3 · P e σ_p” come fatto</button></div>
+<div class="part" id="s4" data-part="4 · χ ed ε_r"><div class="part-head"><span class="part-n">4 / 10</span><h2>Dalla suscettività alla costante dielettrica</h2><span class="level">lez. 15, min 62-74 · lez. 16, min 2-6 · 20 minuti</span></div><section class="b b-ing"><span class="tag">Domanda d'ingresso</span><p class="q">Nel condensatore pieno di dielettrico conosci solo la carica libera \(\sigma_L\) e il materiale. Come trovi il campo, se non sai quanto vale \(\sigma_p\)?</p><p class="sub">Rispondi prima di leggere, a voce o con una riga sul quaderno: anche sbagliare aiuta a ricordare.</p><details><summary>La risposta</summary><div><p>Si lega P al campo: \(\vec P = \varepsilon_0\chi\vec E\). Poiché \(|P| = \sigma_p\), il campo dipende solo da \(\sigma_L\): \(E = \sigma_L/\varepsilon_0\varepsilon_r\), con \(\varepsilon_r = 1+\chi\).</p></div></details></section><section class="b b-idea"><span class="tag">L'idea in 3 righe</span><ol class="tre"><li>Materiale omogeneo e isotropo: \(\vec P = \varepsilon_0\chi\vec E\), P parallelo e concorde a E (χ > 0).</li><li>Nel campo \(E = (\sigma_L - P)/\varepsilon_0\) sostituisco P e raccolgo: \(E(1+\chi) = \sigma_L/\varepsilon_0\).</li><li>\(\varepsilon_r = 1+\chi\): \(E = \sigma_L/\varepsilon_0\varepsilon_r\), \(C = \varepsilon_rC_0\), \(\sigma_p = \sigma_L(\varepsilon_r-1)/\varepsilon_r\).</li></ol><figure class="disegno"><svg viewBox="0 0 260 150" width="260" role="img"><defs><marker id="fa" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#2563c9"/></marker><marker id="fv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#7a1d30"/></marker></defs><line x1="30" y1="20" x2="230" y2="20" stroke="#c43d2c" stroke-width="4"/><line x1="30" y1="130" x2="230" y2="130" stroke="#2563c9" stroke-width="4"/><text x="234" y="24" font-size="11" fill="#c43d2c">+σ_L</text><text x="234" y="134" font-size="11" fill="#2563c9">−σ_L</text><rect x="30" y="24" width="200" height="102" fill="#f3e7c9" stroke="#9a5b00"/><text x="122.0" y="79.0" font-size="12" fill="#9a5b00"></text><line x1="70" y1="30" x2="70" y2="120" stroke="#7a1d30" stroke-width="1.6" marker-end="url(#fv)"/><line x1="190" y1="30" x2="190" y2="120" stroke="#7a1d30" stroke-width="1.6" marker-end="url(#fv)"/><text x="78" y="70" font-size="11" fill="#7a1d30">P = ε₀χE</text><line x1="130" y1="40" x2="130" y2="110" stroke="#2563c9" stroke-width="1.6" marker-end="url(#fa)"/><text x="138" y="80" font-size="11" fill="#2563c9">E = σ_L/ε₀ε_r</text></svg></figure></section><div class="box-prof"><div class="t">DETTO DAL PROF · lez. 15</div><p>ε_r <q>è un mascheramento della realtà, una maniera per rappresentare il campo nel dielettrico in termini di costanti fenomenologiche</q>.</p><p>Il tensore (materiale non isotropo): <q>non li usiamo […] però come cultura generale un ingegnere dovrebbe sapere che cos'è un tensore</q> — <q>una matrice che collega due vettori tra di loro non paralleli</q>.</p></div><section class="b b-scheda"><span class="tag">Lo svolgimento del prof</span><div class="scheda"><p class="s-id">D · Il campo nel dielettrico e ε_r <span class="chip lez">lez. 15, min 62-72</span></p><p><b>Cosa fa.</b> condensatore pieno di dielettrico omogeneo e isotropo con carica libera \(\sigma_L\).</p><div class="step"><span class="step-n">Passo 1 · Campo con tutte le cariche <span class="chip lez">min 62-64</span></span><p><b>Il ragionamento.</b> Due doppi strati opposti; uso \(|\vec P| = |\sigma_p|\).</p>\[ |E_d| = \frac{\sigma_L - \sigma_p}{\varepsilon_0} = \frac{\sigma_L}{\varepsilon_0} - \frac{|\vec P|}{\varepsilon_0} \]</div><div class="step"><span class="step-n">Passo 2 · Legge del materiale <span class="chip lez">min 65-67</span></span><p><b>Il ragionamento.</b> Omogeneo e isotropo: χ è uno scalare, P ha direzione e verso di E.</p>\[ \vec P = \varepsilon_0\chi\vec E \]</div><div class="step"><span class="step-n">Passo 3 · Sostituisco e raccolgo <span class="chip lez">min 67-71</span></span><p><b>Il ragionamento.</b> Il campo dipende ora solo dalla carica libera.</p>\[\begin{aligned}
+|E_d| &amp;= \frac{\sigma_L}{\varepsilon_0} - \chi|E_d| \\[1pt] &amp;\qquad {\small\color{gray}{\text{(P = ε₀χE)}}} \\[9pt]
+|E_d|(1+\chi) &amp;= \frac{\sigma_L}{\varepsilon_0} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(porto a sinistra)}}} \\[9pt]
+|E_d| &amp;= \frac{\sigma_L}{\varepsilon_0\varepsilon_r} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(ε_r = 1+χ)}}}
+\end{aligned}\]<p class="why"><b>Significato:</b> χ = suscettività elettrica, \(\varepsilon_r\) costante dielettrica relativa, \(\varepsilon_0\varepsilon_r\) costante dielettrica assoluta.</p></div><div class="step"><span class="step-n">Passo 4 · Capacità e σ_p <span class="chip lez">min 71-72 · lez. 16 min 2-5</span></span><p><b>Il ragionamento.</b> Stessa carica libera, campo ridotto di ε_r; uguagliando le due espressioni del campo trovo σ_p.</p>\[\begin{aligned}
+C' &amp;= \frac{Q_L}{E_dd} = \varepsilon_r C_0 > C_0 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(V = E d)}}} \\[9pt]
+\sigma_p &amp;= \sigma_L\left(1 - \frac1{\varepsilon_r}\right) = \sigma_L\frac{\varepsilon_r-1}{\varepsilon_r} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(uguaglio le due formule di E)}}}
+\end{aligned}\]</div></div></section><section class="b b-chiudi"><span class="tag">Chiudi e rifallo</span><p><b>Copri la pagina</b> (o chiudi la dispensa) e sul quaderno: partendo da \(E = (\sigma_L-\sigma_p)/\varepsilon_0\) arriva a \(E = \sigma_L/\varepsilon_0\varepsilon_r\) e a σ_p, dicendo il nome di ogni costante.</p><details><summary>Controlla: i punti che devono esserci</summary><div><ul class="s-check"><li>\(|P| = \sigma_p\)</li><li>\(\vec P = \varepsilon_0\chi\vec E\) (omogeneo, isotropo)</li><li>\(E(1+\chi) = \sigma_L/\varepsilon_0\)</li><li>χ suscettività, ε_r relativa, ε₀ε_r assoluta</li><li>\(C = \varepsilon_rC_0\); \(\sigma_p = \sigma_L(\varepsilon_r-1)/\varepsilon_r\)</li></ul></div></details><div class="esito" data-id="mt06n-4">Com'è andata a pagina chiusa? <button type="button" data-v="ok">✅ tutto</button><button type="button" data-v="mezzo">⚠️ qualche buco</button><button type="button" data-v="no">❌ da rifare</button></div></section><div class="tempo">⏱ Stima <b>20 min</b> · tu: <input type="number" min="0" step="5" inputmode="numeric" data-id="mt06n-s4" aria-label="Minuti impiegati"> min</div><button class="done" data-sec="s4" data-min="20" type="button">Segna “4 · χ ed ε_r” come fatto</button></div>
+<div class="part" id="s5" data-part="5 · Vettore D"><div class="part-head"><span class="part-n">5 / 10</span><h2>Il vettore D</h2><span class="level">lez. 15, min 75-83 · lez. 16, min 5-9 e 17-20 · 20 minuti</span></div><section class="b b-ing"><span class="tag">Domanda d'ingresso</span><p class="q">Gauss «normale» vuole tutte le cariche, anche quelle di polarizzazione, che di solito non conosci. Come si può scrivere una legge che contenga solo le cariche libere?</p><p class="sub">Rispondi prima di leggere, a voce o con una riga sul quaderno: anche sbagliare aiuta a ricordare.</p><details><summary>La risposta</summary><div><p>Si mette dentro la divergenza anche P: nasce \(\vec D = \varepsilon_0\vec E + \vec P\), con \(\nabla\cdot\vec D = \rho_L\). Il prof: è «cosmesi», la fisica resta nel campo E.</p></div></details></section><section class="b b-idea"><span class="tag">L'idea in 3 righe</span><ol class="tre"><li>Gauss con tutte le cariche: \(\nabla\cdot\vec E = (\rho_L + \rho_p)/\varepsilon_0\), con \(\rho_p = -\nabla\cdot\vec P\).</li><li>Porto P a sinistra: \(\nabla\cdot(\varepsilon_0\vec E + \vec P) = \rho_L\) ⇒ \(\vec D = \varepsilon_0\vec E + \vec P\), \(\nabla\cdot\vec D = \rho_L\) (globale: \(\oint\vec D\cdot\hat n\,dA = Q_{L,int}\)).</li><li>Omogeneo e isotropo: \(\vec D = \varepsilon_0\varepsilon_r\vec E\) e \(\nabla\cdot\vec E = \rho_L/\varepsilon_0\varepsilon_r\) — solo se omogeneo.</li></ol><figure class="disegno"><svg viewBox="0 0 260 150" width="260" role="img"><defs><marker id="fa" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#2563c9"/></marker><marker id="fv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#7a1d30"/></marker></defs><rect x="20" y="20" width="220" height="110" fill="#f3e7c9" stroke="#9a5b00"/><circle cx="130" cy="75" r="6" fill="#c43d2c"/><text x="140" y="72" font-size="11">carica libera</text><circle cx="130" cy="75" r="40" fill="none" stroke="#18202e" stroke-dasharray="4 3"/><text x="24" y="36" font-size="11">D: conta solo la carica libera dentro</text><text x="24" y="124" font-size="11">E: ridotto di ε_r dalle cariche di polarizzazione</text></svg></figure></section><div class="box-prof"><div class="t">DETTO DAL PROF · lez. 15-16</div><p><q>introduco un nuovo vettore, perché è comodo per risolvere problemi pratici, ma la fisica sta sempre dove ve l'ho raccontata prima</q>; <q>uso un po' di cosmesi</q>.</p><p>Trappola: \(\nabla\cdot\vec E = \rho_L/\varepsilon_0\varepsilon_r\) <q>non è uguale sempre: di solito devo lavorare con il vettore D</q>.</p><p><q>il vuoto o l'aria può essere inteso come un dielettrico con epsilon r uguale a uno</q>.</p></div><section class="b b-scheda"><span class="tag">Lo svolgimento del prof</span><div class="scheda"><p class="s-id">D · Vettore D in forma locale e globale <span class="chip lez">lez. 15, min 75-83 · lez. 16, min 1-9, 18-20</span></p><p><b>Cosa fa.</b> la legge di Gauss nei dielettrici.</p><div class="step"><span class="step-n">Passo 1 · Gauss con tutte le cariche <span class="chip lez">lez. 15, min 75-76</span></span><p><b>Il ragionamento.</b> Vale sempre, con libere e di polarizzazione.</p>\[\begin{aligned}
+\nabla\cdot\vec E &amp;= \frac{\rho_L + \rho_p}{\varepsilon_0} = \frac{\rho_L - \nabla\cdot\vec P}{\varepsilon_0} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(ρ_p = −∇·P)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Nasce D <span class="chip lez">min 76-78</span></span><p><b>Il ragionamento.</b> Moltiplico per ε₀ e porto la divergenza di P a sinistra (la divergenza è lineare).</p>\[\begin{aligned}
+\nabla\cdot(\varepsilon_0\vec E + \vec P) &amp;= \rho_L \\[1pt] &amp;\qquad {\small\color{gray}{\text{(linearità)}}} \\[9pt]
+\vec D \equiv \varepsilon_0\vec E + \vec P \;\Rightarrow\; \nabla\cdot\vec D &amp;= \rho_L \\[1pt] &amp;\qquad {\small\color{gray}{\text{(definizione di D)}}}
+\end{aligned}\]<p class="why"><b>Significato:</b> le sorgenti di D sono solo le cariche libere. Nel vuoto \(\vec D_0 = \varepsilon_0\vec E_0\).</p></div><div class="step"><span class="step-n">Passo 3 · Omogeneo e isotropo <span class="chip lez">lez. 15 min 78-81 · lez. 16 min 5-6</span></span><p><b>Il ragionamento.</b> Con \(\vec P = \varepsilon_0\chi\vec E\) e χ costante (fuori dalla divergenza).</p>\[\begin{aligned}
+\vec D &amp;= \varepsilon_0(1+\chi)\vec E = \varepsilon_0\varepsilon_r\vec E \\[1pt] &amp;\qquad {\small\color{gray}{\text{(raccolgo)}}} \\[9pt]
+\nabla\cdot\vec E &amp;= \frac{\rho_L}{\varepsilon_0\varepsilon_r} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(solo se χ è uguale ovunque)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 4 · Forma globale <span class="chip lez">lez. 16, min 18-20</span></span><p><b>Il ragionamento.</b> Integro sul volume e uso il teorema della divergenza.</p>\[ \int_\tau\nabla\cdot\vec D\,d\tau = \int_\tau\rho_L\,d\tau \;\Rightarrow\; \oint_{S}\vec D\cdot\hat n\,dA = Q_{L,int} \]<p class="why"><b>Significato:</b> <q>la carica interna, ma solo quella libera</q>.</p></div></div></section><section class="b b-chiudi"><span class="tag">Chiudi e rifallo</span><p><b>Copri la pagina</b> (o chiudi la dispensa) e sul quaderno: ricava \(\nabla\cdot\vec D = \rho_L\) e la sua forma globale; poi scrivi quando vale \(\nabla\cdot\vec E = \rho_L/\varepsilon_0\varepsilon_r\).</p><details><summary>Controlla: i punti che devono esserci</summary><div><ul class="s-check"><li>Gauss con \(\rho_L + \rho_p\)</li><li>\(\rho_p = -\nabla\cdot\vec P\), linearità</li><li>\(\vec D = \varepsilon_0\vec E + \vec P\), \(\nabla\cdot\vec D = \rho_L\)</li><li>teorema della divergenza ⇒ flusso di D = carica libera interna</li><li>\(\vec D = \varepsilon_0\varepsilon_r\vec E\); la forma con ε_r solo se omogeneo</li></ul></div></details><div class="esito" data-id="mt06n-5">Com'è andata a pagina chiusa? <button type="button" data-v="ok">✅ tutto</button><button type="button" data-v="mezzo">⚠️ qualche buco</button><button type="button" data-v="no">❌ da rifare</button></div></section><div class="tempo">⏱ Stima <b>20 min</b> · tu: <input type="number" min="0" step="5" inputmode="numeric" data-id="mt06n-s5" aria-label="Minuti impiegati"> min</div><button class="done" data-sec="s5" data-min="20" type="button">Segna “5 · Vettore D” come fatto</button></div>
+<div class="part" id="s6" data-part="6 · Condizioni al contorno"><div class="part-head"><span class="part-n">6 / 10</span><h2>Che cosa si conserva al confine: D normale, E tangente</h2><span class="level">lez. 16, min 10-38 · 30 minuti</span></div><section class="b b-ing"><span class="tag">Domanda d'ingresso</span><p class="q">Una lastra di vetro occupa tutta la lunghezza del condensatore ma solo metà dello spessore. Passando dall'aria al vetro, che cosa resta uguale: E o D? E se la lastra occupa tutto lo spessore ma metà della lunghezza?</p><p class="sub">Rispondi prima di leggere, a voce o con una riga sul quaderno: anche sbagliare aiuta a ricordare.</p><details><summary>La risposta</summary><div><p>Lastra «in serie» (strati sovrapposti): resta uguale <b>D</b> (perpendicolare al confine), E si riduce di ε_r. Lastra «in parallelo» (affiancata): resta uguale <b>E</b> (parallelo al confine), perché le armature sono equipotenziali; la carica libera si sposta. Domanda chiave: <i>che cosa è uguale dappertutto?</i></p></div></details></section><section class="b b-idea"><span class="tag">L'idea in 3 righe</span><ol class="tre"><li>Al confine fra due dielettrici senza carica libera si conservano \(D_n\) (componente normale di D) ed \(E_t\) (componente tangente di E).</li><li>\(D_n\): scatoletta di Gauss a cavallo, flusso di D = carica libera = 0. \(E_t\): rettangolino, circuitazione di E = 0 (conservativo).</li><li>Non si conservano \(E_n\) (si divide per ε_r) né \(D_t\). Il prof parte dal condensatore (serie e parallelo) e poi generalizza.</li></ol><figure class="disegno"><svg viewBox="0 0 260 115" width="260" role="img"><defs><marker id="fa" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#2563c9"/></marker><marker id="fv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#7a1d30"/></marker></defs><rect x="10" y="10" width="240" height="60" fill="#f3e7c9"/><text x="14" y="26" font-size="11" fill="#9a5b00">mezzo 1</text><text x="14" y="88" font-size="11" fill="#5a6477">mezzo 2</text><line x1="10" y1="70" x2="250" y2="70" stroke="#18202e"/><rect x="50" y="55" width="40" height="30" fill="none" stroke="#2563c9" stroke-width="1.6"/><text x="44" y="104" font-size="11" fill="#2563c9">scatoletta: D_n</text><rect x="160" y="60" width="70" height="20" fill="none" stroke="#7a1d30" stroke-width="1.6"/><text x="150" y="104" font-size="11" fill="#7a1d30">rettangolino: E_t</text></svg></figure></section><div class="box-prof"><div class="t">DETTO DAL PROF · lez. 16</div><p><q>alla superficie di separazione fra due dielettrici si conserva la componente normale di D e la componente tangenziale di E</q>.</p><p><q>Si conserva la componente normale del campo elettrico? No, evidentemente no. Perché per passare da D a E bisogna dividere per la costante dielettrica assoluta</q>.</p><p>La rifrazione delle linee: <q>questa cosa non la studiamo, almeno per adesso</q>.</p></div><section class="b b-scheda"><span class="tag">Lo svolgimento del prof</span><div class="scheda"><p class="s-id">D · Condizioni al contorno <span class="chip lez">lez. 16, min 10-38</span></p><p><b>Cosa fa.</b> due casi del condensatore e le due dimostrazioni generali.</p><div class="step"><span class="step-n">Passo 1 · Lastra in serie: D = D₀ <span class="chip lez">min 10-17</span></span><p><b>Il ragionamento.</b> Armature equipotenziali ⇒ σ_L uniforme. Nel vuoto il campo lo fanno le libere, nella lastra anche quelle di polarizzazione.</p>\[\begin{aligned}
+|\vec E| &amp;= \frac{\sigma_L}{\varepsilon_0\varepsilon_r} = \frac{|\vec E_0|}{\varepsilon_r} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(campo nel dielettrico)}}} \\[9pt]
+\varepsilon_0\varepsilon_r|\vec E| &amp;= \varepsilon_0|\vec E_0| \Rightarrow |\vec D| = |\vec D_0| \\[1pt] &amp;\qquad {\small\color{gray}{\text{(moltiplico per ε₀ε_r)}}}
+\end{aligned}\]<p class="why"><b>Significato:</b> D ⊥ al confine passa senza cambiare.</p></div><div class="step"><span class="step-n">Passo 2 · Scatoletta: \(D_{n1} = D_{n2}\) <span class="chip lez">min 20-25</span></span><p><b>Il ragionamento.</b> Cilindretto con le basi A nei due mezzi, laterale trascurabile; sul confine c'è σ_p ma niente carica libera. \(\vec D\cdot\hat n\) = proiezione di D sulla normale.</p>\[\begin{aligned}
+-D_{n1}A + D_{n2}A &amp;= 0 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(Gauss per D, Q_L = 0)}}} \\[9pt]
+D_{n1} &amp;= D_{n2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(divido per A)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 3 · Lastra in parallelo: E₁ = E₂ <span class="chip lez">min 25-32</span></span><p><b>Il ragionamento.</b> Armature metalliche equipotenziali, stessa distanza ⇒ stesso campo. Per riuscirci la carica libera <b>migra</b> verso la zona col dielettrico.</p>\[\begin{aligned}
+V &amp;= E_1d = E_2d \Rightarrow E_1 = E_2 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(stessa V, stessa d)}}} \\[9pt]
+\frac{\sigma_{L1}}{\varepsilon_0\varepsilon_r} &amp;= \frac{\sigma_{L2}}{\varepsilon_0} \Rightarrow \sigma_{L1} = \varepsilon_r\sigma_{L2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(campi nelle due zone)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 4 · Rettangolino: \(E_{t1} = E_{t2}\) <span class="chip lez">min 33-38</span></span><p><b>Il ragionamento.</b> E è conservativo: circuitazione nulla su un rettangolino con i lati lunghi L nei due mezzi e quelli corti trascurabili. In un mezzo l'angolo è < 90° (+), nell'altro > 90° (−).</p>\[\begin{aligned}
+\oint\vec E\cdot d\vec l &amp;= E_{t1}L - E_{t2}L = 0 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(conservativo)}}} \\[9pt]
+E_{t1} &amp;= E_{t2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(divido per L)}}}
+\end{aligned}\]</div></div></section><section class="b b-chiudi"><span class="tag">Chiudi e rifallo</span><p><b>Copri la pagina</b> (o chiudi la dispensa) e sul quaderno: dimostra \(D_{n1} = D_{n2}\) e \(E_{t1} = E_{t2}\) con i due disegni; poi di' quale vale nella lastra in serie e quale in quella in parallelo.</p><details><summary>Controlla: i punti che devono esserci</summary><div><ul class="s-check"><li>scatoletta: Gauss per D, solo carica libera (= 0)</li><li>\(-D_{n1}A + D_{n2}A = 0\)</li><li>rettangolino: circuitazione di E = 0</li><li>serie ⇒ D uguale, E diverso; parallelo ⇒ E uguale, σ_L1 = ε_rσ_L2</li><li>\(E_n\) NON si conserva</li></ul></div></details><div class="esito" data-id="mt06n-6">Com'è andata a pagina chiusa? <button type="button" data-v="ok">✅ tutto</button><button type="button" data-v="mezzo">⚠️ qualche buco</button><button type="button" data-v="no">❌ da rifare</button></div></section><div class="tempo">⏱ Stima <b>30 min</b> · tu: <input type="number" min="0" step="5" inputmode="numeric" data-id="mt06n-s6" aria-label="Minuti impiegati"> min</div><button class="done" data-sec="s6" data-min="30" type="button">Segna “6 · Condizioni al contorno” come fatto</button></div>
+<div class="part" id="s7" data-part="7 · Lastra in serie (compito)"><div class="part-head"><span class="part-n">7 / 10</span><h2>La lastra spessa in un condensatore isolato</h2><span class="level">lez. 16, min 80-83 · lez. 17, min 0-13 · 20 minuti</span></div><section class="b b-ing"><span class="tag">Domanda d'ingresso</span><p class="q">Il testo non dice a che altezza sta la lastra fra le armature. Che cosa ti fa capire questo?</p><p class="sub">Rispondi prima di leggere, a voce o con una riga sul quaderno: anche sbagliare aiuta a ricordare.</p><details><summary>La risposta</summary><div><p>Che il risultato non deve dipendere dalla posizione: <q>dovete ipotizzare due valori generici […] e il risultato dovrà venire indipendente da questi</q>. Infatti conta solo lo spessore della lastra.</p></div></details></section><section class="b b-idea"><span class="tag">L'idea in 3 righe</span><ol class="tre"><li>Isolato ⇒ \(\sigma_L\) e quindi \(E_0 = \sigma_L/\varepsilon_0\) nei tratti vuoti non cambiano.</li><li>La tensione si spezza in tre tratti: \(\Delta V = E d_1 + E_0(d_0 - d_1)\), qualunque sia la posizione.</li><li>Dal ΔV misurato trovo E, poi \(\varepsilon_r = E_0/E\) e \(\sigma_p = \sigma_L(1 - 1/\varepsilon_r)\). Schema: due condensatori in serie.</li></ol><figure class="disegno"><svg viewBox="0 0 260 150" width="260" role="img"><defs><marker id="fa" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#2563c9"/></marker><marker id="fv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#7a1d30"/></marker></defs><line x1="30" y1="20" x2="230" y2="20" stroke="#c43d2c" stroke-width="4"/><line x1="30" y1="130" x2="230" y2="130" stroke="#2563c9" stroke-width="4"/><text x="234" y="24" font-size="11" fill="#c43d2c">+σ_L</text><text x="234" y="134" font-size="11" fill="#2563c9">−σ_L</text><rect x="30" y="60" width="200" height="34" fill="#f3e7c9" stroke="#9a5b00"/><text x="122.0" y="81.0" font-size="12" fill="#9a5b00">d₁</text><line x1="60" y1="26" x2="60" y2="56" stroke="#2563c9" stroke-width="1.6" marker-end="url(#fa)"/><line x1="200" y1="26" x2="200" y2="56" stroke="#2563c9" stroke-width="1.6" marker-end="url(#fa)"/><line x1="60" y1="98" x2="60" y2="126" stroke="#2563c9" stroke-width="1.6" marker-end="url(#fa)"/><line x1="200" y1="98" x2="200" y2="126" stroke="#2563c9" stroke-width="1.6" marker-end="url(#fa)"/><line x1="130" y1="64" x2="130" y2="90" stroke="#7a1d30" stroke-width="1.6" marker-end="url(#fv)"/><text x="66" y="46" font-size="10">E₀ (d₂)</text><text x="66" y="118" font-size="10">E₀ (d₃)</text><text x="136" y="84" font-size="10" fill="#7a1d30">E = E₀/ε_r</text></svg></figure></section><div class="box-prof"><div class="t">DETTO DAL PROF · lez. 16-17</div><p><q>non ci si dice dove viene posizionato in profondità, quindi il risultato evidentemente dovrà venire indipendente dalla posizione</q>.</p><p>Domanda in aula: <q>Quali sono queste due formulazioni?</q> → \(E = \sigma_L/\varepsilon_0\varepsilon_r\) e \(E = (\sigma_L - \sigma_p)/\varepsilon_0\).</p></div><section class="b b-scheda"><span class="tag">Lo svolgimento del prof</span><div class="scheda"><p class="s-id">M · Lastra spessa d₁: ε_r, σ_L, σ_p <span class="chip lez">compito lez. 16 → soluzione lez. 17, min 0-13</span></p><p><b>Cosa fa.</b> condensatore isolato, \(\Delta V_0 = 1\) kV, \(d_0 = 1\) mm; lastra spessa \(d_1 = d_0/4\); dopo, \(\Delta V = 0{,}8\,\Delta V_0\).</p><div class="step"><span class="step-n">Passo 1 · σ_L dalla situazione iniziale <span class="chip lez">lez. 17, min 4-5</span></span><p><b>Il ragionamento.</b> Campo uniforme: l'integrale diventa un prodotto. Isolato: σ_L non cambia.</p>\[\begin{aligned}
+E_0 &amp;= \frac{\Delta V_0}{d_0} = 10^6\ \text{V/m} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(campo uniforme)}}} \\[9pt]
+\sigma_L &amp;= \varepsilon_0E_0 = 8{,}85\cdot10^{-6}\ \text{C/m}^2 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(doppio strato)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · La tensione dopo <span class="chip lez">min 6-8</span></span><p><b>Il ragionamento.</b> Tre tratti \(d_2, d_1, d_3\); \(d_2 + d_3 = d_0 - d_1\).</p>\[\begin{aligned}
+\Delta V &amp;= E_0d_2 + Ed_1 + E_0d_3 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(tre tratti)}}} \\[9pt]
+ &amp;= Ed_1 + E_0(d_0 - d_1) \\[1pt] &amp;\qquad {\small\color{gray}{\text{(non dipende dalla posizione)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 3 · I numeri (li lascia a noi) <span class="chip lez">min 8</span></span><p><b>Il ragionamento.</b> Ricavo E, poi ε_r e σ_p.</p>\[\begin{aligned}
+800 &amp;= E\cdot2{,}5\cdot10^{-4} + 10^6\cdot7{,}5\cdot10^{-4} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(passo 2)}}} \\[9pt]
+E &amp;= 2\cdot10^5\ \text{V/m} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(ricavo E)}}} \\[9pt]
+\varepsilon_r &amp;= E_0/E = 5 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(E = E₀/ε_r)}}} \\[9pt]
+\sigma_p &amp;= \sigma_L(1 - 1/5) = 7{,}08\cdot10^{-6}\ \text{C/m}^2 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(uguaglio le due formule)}}}
+\end{aligned}\]<p class="why"><b>Significato:</b> ε_r > 1: controllo superato.</p></div><div class="step"><span class="step-n">Passo 4 · Lo schema equivalente <span class="chip lez">min 9-13</span></span><p><b>Il ragionamento.</b> Sposto la lastra contro un'armatura e immagino sulla sua faccia una lamina conduttrice neutra (−σ_L e +σ_L indotte): la tensione non cambia.</p>\[ \frac1{C} = \frac1{C_{vuoto}} + \frac1{C_{lastra}} \qquad \text{(due condensatori in serie)} \]<p class="why"><b>Significato:</b> <q>da principi primi, considerando semplicemente la relazione fra carica e campo in una situazione di alta simmetria</q>.</p></div></div></section><section class="b b-chiudi"><span class="tag">Chiudi e rifallo</span><p><b>Copri la pagina</b> (o chiudi la dispensa) e sul quaderno: rifai il compito con i numeri: σ_L, ΔV in tre tratti, E, ε_r, σ_p.</p><details><summary>Controlla: i punti che devono esserci</summary><div><ul class="s-check"><li>isolato ⇒ σ_L ed E₀ fissi</li><li>\(\Delta V = Ed_1 + E_0(d_0-d_1)\)</li><li>E = 2·10⁵ V/m, ε_r = 5</li><li>\(\sigma_p = \sigma_L(\varepsilon_r-1)/\varepsilon_r\)</li><li>schema: due condensatori in serie</li></ul></div></details><div class="esito" data-id="mt06n-7">Com'è andata a pagina chiusa? <button type="button" data-v="ok">✅ tutto</button><button type="button" data-v="mezzo">⚠️ qualche buco</button><button type="button" data-v="no">❌ da rifare</button></div></section><div class="tempo">⏱ Stima <b>20 min</b> · tu: <input type="number" min="0" step="5" inputmode="numeric" data-id="mt06n-s7" aria-label="Minuti impiegati"> min</div><button class="done" data-sec="s7" data-min="20" type="button">Segna “7 · Lastra in serie (compito)” come fatto</button></div>
+<div class="part" id="s8" data-part="8 · Dielettrico per un tratto"><div class="part-head"><span class="part-n">8 / 10</span><h2>Il dielettrico inserito per un tratto</h2><span class="level">lez. 16, min 38-52 e 60-80 · 30 minuti</span></div><section class="b b-ing"><span class="tag">Domanda d'ingresso</span><p class="q">La lastra entra solo per un tratto D (ma riempie tutto lo spessore). La carica libera sulle armature resta uniforme? E se il generatore è attaccato, la carica sulla parte vuota cambia?</p><p class="sub">Rispondi prima di leggere, a voce o con una riga sul quaderno: anche sbagliare aiuta a ricordare.</p><details><summary>La risposta</summary><div><p>Non resta uniforme: per avere lo stesso campo nelle due zone (armature equipotenziali) \(\sigma_{L1} = \varepsilon_r\sigma_{L2}\). A generatore attaccato la parte vuota non cambia (\(\sigma_{L2} = \varepsilon_0V/d\)): il generatore <b>aggiunge</b> carica sulla parte col dielettrico. Isolato, invece, la carica si <b>trasferisce</b>.</p></div></details></section><section class="b b-idea"><span class="tag">L'idea in 3 righe</span><ol class="tre"><li>Le due zone hanno la stessa tensione: sono <b>due condensatori in parallelo</b>, \(C' = \frac{\varepsilon_0H}{d}[L + D(\varepsilon_r-1)]\).</li><li>Isolato (Q costante): \(V' = V_0\frac{L}{L + D(\varepsilon_r-1)} < V_0\); la carica migra verso il dielettrico.</li><li>Generatore attaccato (V costante): \(\sigma_{L2}\) invariata, \(\sigma_{L1} = \varepsilon_r\sigma_{L,in}\), \(Q' > Q_0\).</li></ol><figure class="disegno"><svg viewBox="0 0 260 152" width="260" role="img"><defs><marker id="fa" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#2563c9"/></marker><marker id="fv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#7a1d30"/></marker></defs><line x1="30" y1="20" x2="230" y2="20" stroke="#c43d2c" stroke-width="4"/><line x1="30" y1="130" x2="230" y2="130" stroke="#2563c9" stroke-width="4"/><text x="234" y="24" font-size="11" fill="#c43d2c">σ_L1 | σ_L2</text><rect x="30" y="24" width="90" height="102" fill="#f3e7c9" stroke="#9a5b00"/><text x="67.0" y="79.0" font-size="12" fill="#9a5b00">ε_r</text><line x1="70" y1="40" x2="70" y2="110" stroke="#2563c9" stroke-width="1.6" marker-end="url(#fa)"/><line x1="175" y1="40" x2="175" y2="110" stroke="#2563c9" stroke-width="1.6" marker-end="url(#fa)"/><text x="34" y="146" font-size="11">D (dentro)</text><text x="128" y="146" font-size="11">L − D (vuoto)</text><text x="140" y="80" font-size="11" fill="#2563c9">E₁ = E₂</text></svg></figure></section><div class="box-prof"><div class="t">DETTO DAL PROF · lez. 16</div><p><q>La distribuzione di carica libera può rimanere uniforme su tutte le armature? Assolutamente no</q>.</p><p><q>Mantenendo il generatore, che cosa pensate debba succedere? Non possa: debba</q>.</p><p>Il confronto: a carica costante <q>c'è un trasferimento per garantire l'uniformità del potenziale, che diminuisce globalmente; in questo caso c'è un'aggiunta</q>.</p></div><section class="b b-scheda"><span class="tag">Lo svolgimento del prof</span><div class="scheda"><p class="s-id">M · Dielettrico inserito per un tratto D <span class="chip lez">lez. 16, min 38-80</span></p><p><b>Cosa fa.</b> armature L × H a distanza d, caricate a V; lastra ε_r spessa d, dentro per un tratto D.</p><div class="step"><span class="step-n">Passo 1 · Prima <span class="chip lez">min 38-44</span></span><p><b>Il ragionamento.</b> Caricato e poi isolato: da qui in poi processo a carica costante.</p>\[\begin{aligned}
+C_0 &amp;= \frac{\varepsilon_0LH}{d} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(condensatore piano)}}} \\[9pt]
+Q_0 &amp;= VC_0,\quad \sigma_{L0} = \frac{\varepsilon_0V}{d} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(uniforme)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Due condensatori in parallelo <span class="chip lez">min 46-48</span></span><p><b>Il ragionamento.</b> Stessa tensione ai capi delle due sezioni.</p>\[\begin{aligned}
+C' &amp;= \frac{\varepsilon_0\varepsilon_rHD}{d} + \frac{\varepsilon_0H(L-D)}{d} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(le capacità si sommano)}}} \\[9pt]
+ &amp;= \frac{\varepsilon_0H}{d}\left[L + D(\varepsilon_r-1)\right] \\[1pt] &amp;\qquad {\small\color{gray}{\text{(raccolgo)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 3 · Q costante: tensione e cariche <span class="chip lez">min 48-50 e 60-64</span></span><p><b>Il ragionamento.</b> Q₀ fissa, C' maggiore. Poi (I) stesso campo, (II) carica conservata.</p>\[\begin{aligned}
+V' &amp;= \frac{Q_0}{C'} = V\frac{L}{L + D(\varepsilon_r-1)} < V \\[1pt] &amp;\qquad {\small\color{gray}{\text{(V = Q/C)}}} \\[9pt]
+\sigma_{L1} &amp;= \varepsilon_r\sigma_{L2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(I: E₁ = E₂)}}} \\[9pt]
+\sigma_{L2} &amp;= \sigma_{L0}\frac{L}{L + D(\varepsilon_r-1)} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(II: σ_L1HD + σ_L2H(L−D) = Q₀)}}}
+\end{aligned}\]<p class="why"><b>Significato:</b> <q>la sigma iniziale moltiplicata per un numero che è minore di uno</q>: la carica si trasferisce.</p></div><div class="step"><span class="step-n">Passo 4 · V costante <span class="chip lez">min 65-79</span></span><p><b>Il ragionamento.</b> Nella zona vuota \(E_2 = \sigma_{L2}/\varepsilon_0\) deve dare ancora V: \(\sigma_{L2}\) non cambia; il generatore fornisce carica alla zona col dielettrico.</p>\[\begin{aligned}
+\sigma_{L2} &amp;= \frac{\varepsilon_0V}{d} = \sigma_{L,in},\quad \sigma_{L1} = \varepsilon_r\sigma_{L,in} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(stesso campo)}}} \\[9pt]
+Q' &amp;= C'V = Q_0 + \frac{V\varepsilon_0HD(\varepsilon_r-1)}{d} > Q_0 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(Q = CV)}}}
+\end{aligned}\]</div></div></section><section class="b b-chiudi"><span class="tag">Chiudi e rifallo</span><p><b>Copri la pagina</b> (o chiudi la dispensa) e sul quaderno: per il dielettrico inserito per un tratto, scrivi C', poi i due casi (Q costante e V costante) con V', σ_L1, σ_L2, Q'.</p><details><summary>Controlla: i punti che devono esserci</summary><div><ul class="s-check"><li>stessa tensione ⇒ parallelo</li><li>\(C' = \frac{\varepsilon_0H}{d}[L + D(\varepsilon_r-1)]\)</li><li>Q costante: V' < V, σ_L2 cala, σ_L1 = ε_rσ_L2 (trasferimento)</li><li>V costante: σ_L2 uguale, σ_L1 = ε_rσ_L,in, Q' > Q₀ (aggiunta)</li></ul></div></details><div class="esito" data-id="mt06n-8">Com'è andata a pagina chiusa? <button type="button" data-v="ok">✅ tutto</button><button type="button" data-v="mezzo">⚠️ qualche buco</button><button type="button" data-v="no">❌ da rifare</button></div></section><div class="tempo">⏱ Stima <b>30 min</b> · tu: <input type="number" min="0" step="5" inputmode="numeric" data-id="mt06n-s8" aria-label="Minuti impiegati"> min</div><button class="done" data-sec="s8" data-min="30" type="button">Segna “8 · Dielettrico per un tratto” come fatto</button></div>
+<div class="part" id="s9" data-part="9 · Energia, forza, oscillazione"><div class="part-head"><span class="part-n">9 / 10</span><h2>Energia e forza sulla lastra: risucchio e oscillazione</h2><span class="level">lez. 16, min 50-60 · 20 minuti</span></div><section class="b b-ing"><span class="tag">Domanda d'ingresso</span><p class="q">A carica costante, quando la lastra entra l'energia del condensatore aumenta o diminuisce? Se la lasci andare, dove si ferma?</p><p class="sub">Rispondi prima di leggere, a voce o con una riga sul quaderno: anche sbagliare aiuta a ricordare.</p><details><summary>La risposta</summary><div><p>Diminuisce: \(U = Q_0^2/2C\) e C cresce. La lastra è risucchiata verso il minimo di U (tutta dentro), ci arriva con velocità non nulla, la supera e torna indietro: <b>oscilla</b> (senza attriti).</p></div></details></section><section class="b b-idea"><span class="tag">L'idea in 3 righe</span><ol class="tre"><li>A Q costante: \(U'(x) = \frac{Q_0^2}{2C'(x)}\), più piccola quanto più la lastra è dentro.</li><li>Forza conservativa: \(F_x = -\partial U'/\partial x > 0\): la lastra è <b>risucchiata</b>; la forza dipende da x, il moto non è uniformemente accelerato.</li><li>Minimo di U = equilibrio stabile = centro dell'oscillazione (Fisica 1, come il dipolo di MT04).</li></ol><figure class="disegno"><svg viewBox="0 0 260 130" width="260" role="img"><defs><marker id="fa" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#2563c9"/></marker><marker id="fv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#7a1d30"/></marker></defs><path d="M20,30 Q130,170 240,30" fill="none" stroke="#18202e" stroke-width="2"/><circle cx="70" cy="76" r="6" fill="#9a5b00"/><text x="80" y="70" font-size="11">lastra lasciata qui</text><circle cx="130" cy="100" r="4" fill="#7a1d30"/><text x="110" y="122" font-size="11" fill="#7a1d30">minimo di U: tutta dentro</text><text x="20" y="20" font-size="11">U(x)</text><text x="200" y="20" font-size="11">oscilla</text></svg></figure></section><div class="box-prof"><div class="t">DETTO DAL PROF · lez. 16</div><p><q>qualsiasi oggetto sottoposto a una forza conservativa si porterà sempre all'equilibrio in una condizione dove l'energia potenziale sarà minima</q>.</p><p><q>Arriva nella posizione di equilibrio con velocità diversa da zero: che fa? La supera. Poi che fa? La forza si inverte, torna indietro</q>.</p><p>Frase d'esame: <q>all'esame di Fisica 2 può essere una domanda di questo tipo</q>.</p></div><section class="b b-scheda"><span class="tag">Lo svolgimento del prof</span><div class="scheda"><p class="s-id">M · Forza sulla lastra a carica costante e oscillazione <span class="chip lez">lez. 16, min 50-60</span></p><p><b>Cosa fa.</b> il condensatore isolato della parte 8, con la lastra dentro per un tratto x.</p><div class="step"><span class="step-n">Passo 1 · L'energia <span class="chip lez">min 50-55</span></span><p><b>Il ragionamento.</b> Carica costante ⇒ \(U = \tfrac12Q^2/C\) (non ½CV²: V cambia).</p>\[ U'(x) = \frac12\,\frac{Q_0^2}{\frac{\varepsilon_0H}{d}\left[L + x(\varepsilon_r-1)\right]} < U_{in} \]<p class="why"><b>Significato:</b> x sta solo al denominatore.</p></div><div class="step"><span class="step-n">Passo 2 · La forza <span class="chip lez">min 54-57</span></span><p><b>Il ragionamento.</b> Derivata di \(1/f\): \(-f'/f^2\), con \(f' = \varepsilon_r - 1\); i due meno si cancellano.</p>\[\begin{aligned}
+F_x &amp;= -\frac{\partial U'}{\partial x} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(forza conservativa)}}} \\[9pt]
+ &amp;= \frac12\,\frac{Q_0^2}{\varepsilon_0H/d}\cdot\frac{\varepsilon_r-1}{\left[L + x(\varepsilon_r-1)\right]^2} > 0 \\[1pt] &amp;\qquad {\small\color{gray}{\text{((1/f)′ = −f′/f²)}}}
+\end{aligned}\]<p class="why"><b>Significato:</b> F_x > 0: verso l'interno.</p></div><div class="step"><span class="step-n">Passo 3 · Il moto <span class="chip lez">min 57-60</span></span><p><b>Il ragionamento.</b> La forza dipende da x. La lastra arriva al minimo di U con velocità ≠ 0, lo supera, la forza si inverte: oscilla attorno a «tutta dentro».</p><p class="why"><b>Significato:</b> <q>la posizione di minimo di energia potenziale è una posizione di equilibrio stabile, e quindi è il centro dell'oscillazione</q>.</p></div></div></section><section class="b b-chiudi"><span class="tag">Chiudi e rifallo</span><p><b>Copri la pagina</b> (o chiudi la dispensa) e sul quaderno: scrivi U'(x) a carica costante, deriva per trovare F_x con il segno, e descrivi il moto della lastra.</p><details><summary>Controlla: i punti che devono esserci</summary><div><ul class="s-check"><li>\(U = Q_0^2/2C'(x)\) (Q costante)</li><li>derivata di 1/f: −f′/f²</li><li>F_x > 0 ⇒ risucchiata</li><li>F dipende da x: non uniformemente accelerato</li><li>minimo di U = equilibrio stabile = centro dell'oscillazione</li></ul></div></details><div class="esito" data-id="mt06n-9">Com'è andata a pagina chiusa? <button type="button" data-v="ok">✅ tutto</button><button type="button" data-v="mezzo">⚠️ qualche buco</button><button type="button" data-v="no">❌ da rifare</button></div></section><div class="tempo">⏱ Stima <b>20 min</b> · tu: <input type="number" min="0" step="5" inputmode="numeric" data-id="mt06n-s9" aria-label="Minuti impiegati"> min</div><button class="done" data-sec="s9" data-min="20" type="button">Segna “9 · Energia, forza, oscillazione” come fatto</button></div>
+<div class="part" id="s10" data-part="10 · Serie con dielettrici (19.2-19.3)"><div class="part-head"><span class="part-n">10 / 10</span><h2>Due condensatori in serie riempiti di dielettrico</h2><span class="level">lez. 19, min 24-51 · 25 minuti</span></div><section class="b b-ing"><span class="tag">Domanda d'ingresso</span><p class="q">Prima di toccare i numeri di un esercizio con condensatori e dielettrici, qual è la prima domanda da farsi?</p><p class="sub">Rispondi prima di leggere, a voce o con una riga sul quaderno: anche sbagliare aiuta a ricordare.</p><details><summary>La risposta</summary><div><p><q>il processo è a carica costante o a tensione costante? Questa è la prima considerazione</q>. Generatore staccato ⇒ Q costante e \(U = Q^2/2C\); attaccato ⇒ V costante, il generatore porta Δq e compie \(L_{gen} = \Delta q\,V\).</p></div></details></section><section class="b b-idea"><span class="tag">L'idea in 3 righe</span><ol class="tre"><li>Serie: stessa carica; riempiti di dielettrico, \(C_i' = \varepsilon_{ri}C_i\) e la capacità equivalente cresce.</li><li>Isolati (19.2): \(U = q_0^2/2C_{eq}\) cala ⇒ \(\Delta U < 0\): l'energia va in lavoro meccanico, il dielettrico è risucchiato.</li><li>Generatore attaccato (19.3): arriva \(\Delta q > 0\), \(L_{gen} = \Delta q\,V\); l'energia del sistema sale di \(\tfrac12V\Delta q\) (metà del lavoro).</li></ol><figure class="disegno"><svg viewBox="0 0 260 145" width="260" role="img"><defs><marker id="fa" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#2563c9"/></marker><marker id="fv" markerWidth="7" markerHeight="7" refX="5" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#7a1d30"/></marker></defs><g font-size="11"><line x1="40" y1="30" x2="110" y2="30" stroke="#18202e" stroke-width="3"/><line x1="40" y1="45" x2="110" y2="45" stroke="#18202e" stroke-width="3"/><rect x="40" y="31" width="70" height="13" fill="#f3e7c9" stroke="#9a5b00"/><text x="67.0" y="41.5" font-size="12" fill="#9a5b00"></text><text x="116" y="42">ε_r1 = 2</text><line x1="40" y1="95" x2="110" y2="95" stroke="#18202e" stroke-width="3"/><line x1="40" y1="110" x2="110" y2="110" stroke="#18202e" stroke-width="3"/><rect x="40" y="96" width="70" height="13" fill="#f3e7c9" stroke="#9a5b00"/><text x="67.0" y="106.5" font-size="12" fill="#9a5b00"></text><text x="116" y="107">ε_r2 = 4</text><line x1="75" y1="10" x2="75" y2="30" stroke="#18202e"/><line x1="75" y1="45" x2="75" y2="95" stroke="#18202e"/><line x1="75" y1="110" x2="75" y2="135" stroke="#18202e"/><text x="160" y="60">serie: stessa q</text><text x="160" y="78">isolata: q₀ costante</text><text x="160" y="96">attaccata: V costante</text></g></svg></figure></section><div class="box-prof"><div class="t">DETTO DAL PROF · lez. 19</div><p><q>Prima di risolvere bisogna sempre ragionare: il processo è a carica costante o a tensione costante? Questa è la prima considerazione.</q></p><p>In \(L_{gen} = U_{IN} - U_F = \Delta q\,V\) le U sono l'energia della carica Δq che va dal polo + al polo −, <b>non</b> quella dei condensatori.</p></div><section class="b b-scheda"><span class="tag">Lo svolgimento del prof</span><div class="scheda"><p class="s-id">M · Es. 19.2 e 19.3 <span class="chip lez">lez. 19, min 24-51</span></p><p><b>Cosa fa.</b> due condensatori \(C_0 = 10\) μF in serie, caricati a \(q_0 = 10^{-6}\) C; poi riempiti con \(\varepsilon_{r1} = 2\), \(\varepsilon_{r2} = 4\).</p><div class="step"><span class="step-n">Passo 1 · 19.2 · isolati: carica costante <span class="chip lez">min 24-31</span></span><p><b>Il ragionamento.</b> Stessa q₀ prima e dopo; cambia solo C_eq.</p>\[\begin{aligned}
+C_{eq,0} &amp;= \frac{C_0}{2} = 5\ \mu\text{F},\quad U_i = \frac{q_0^2}{2C_{eq,0}} = 10^{-7}\ \text{J} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(serie uguali)}}} \\[9pt]
+C_{eq,f} &amp;= \frac{20\cdot40}{20+40} = 13{,}3\ \mu\text{F},\quad U_f = 3{,}75\cdot10^{-8}\ \text{J} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(C′ = ε_rC₀)}}} \\[9pt]
+\Delta U &amp;= -6{,}25\cdot10^{-8}\ \text{J} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(U_f − U_i)}}}
+\end{aligned}\]<p class="why"><b>Significato:</b> ΔU < 0: il campo compie lavoro, il dielettrico è risucchiato (forza attrattiva sulle cariche di polarizzazione).</p></div><div class="step"><span class="step-n">Passo 2 · 19.3 · attaccati: tensione costante <span class="chip lez">min 34-43</span></span><p><b>Il ragionamento.</b> V resta \(q_0/C_{eq,0} = 0{,}2\) V; la capacità cresce ⇒ il generatore porta carica.</p>\[\begin{aligned}
+q' &amp;= C_{eq,f}V = 2{,}67\cdot10^{-6}\ \text{C} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(Q = CV)}}} \\[9pt]
+\Delta q &amp;= 1{,}67\cdot10^{-6}\ \text{C} > 0 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(q′ − q₀)}}} \\[9pt]
+L_{gen} &amp;= \Delta q\,V_{IN} - \Delta q\,V_{FIN} = \Delta q\,V = 3{,}3\cdot10^{-7}\ \text{J} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(lavagna min 43)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 3 · Il bilancio <span class="chip lez">min 43-50</span></span><p><b>Il ragionamento.</b> L'energia dei condensatori sale di \(\tfrac12 V\Delta q\): metà del lavoro del generatore; l'altra metà va in lavoro meccanico sul dielettrico.</p>\[ \Delta U_{sist} = \tfrac12V\Delta q = 1{,}7\cdot10^{-7}\ \text{J} = \tfrac12L_{gen} \]</div></div></section><section class="b b-chiudi"><span class="tag">Chiudi e rifallo</span><p><b>Copri la pagina</b> (o chiudi la dispensa) e sul quaderno: rifai 19.2 e 19.3 con i numeri, partendo dalla domanda «Q o V costante?».</p><details><summary>Controlla: i punti che devono esserci</summary><div><ul class="s-check"><li>prima domanda: Q o V costante?</li><li>isolati: \(U = q_0^2/2C_{eq}\), ΔU = −6,25·10⁻⁸ J</li><li>attaccati: Δq = (C_f − C_0)V, \(L_{gen} = \Delta q\,V\)</li><li>U in L_gen = energia della carica Δq, non del sistema</li><li>\(\Delta U_{sist} = \tfrac12L_{gen}\)</li></ul></div></details><div class="esito" data-id="mt06n-10">Com'è andata a pagina chiusa? <button type="button" data-v="ok">✅ tutto</button><button type="button" data-v="mezzo">⚠️ qualche buco</button><button type="button" data-v="no">❌ da rifare</button></div></section><div class="tempo">⏱ Stima <b>25 min</b> · tu: <input type="number" min="0" step="5" inputmode="numeric" data-id="mt06n-s10" aria-label="Minuti impiegati"> min</div><button class="done" data-sec="s10" data-min="25" type="button">Segna “10 · Serie con dielettrici (19.2-19.3)” come fatto</button></div>
+  <div class="part" id="chiusura" data-part="Chiusura">
+    <div class="part-head"><span class="part-n">fine</span><h2>Copertura e confronto</h2></div>
+    <section>
+      <span class="tag">Copertura · ogni blocco degli inventari → §</span>
+      <div class="tbl"><table>
+        <thead><tr><th>Lezione, minuti</th><th>Contenuto</th><th>§</th></tr></thead>
+        <tbody>
+          <tr><td>15, 0-22</td><td>ponte, d → d′, C₁ carico → C₂ (MT05)</td><td>—</td></tr>
+          <tr><td>15, 22-35</td><td>cariche legate; \(V' < V_0\); cariche libere e di polarizzazione; \(E' = (\sigma_L-\sigma_p)/\varepsilon_0\); C aumenta</td><td>§1</td></tr>
+          <tr><td>15, 35-45</td><td>deformazione (indip. da T); dipoli propri; momento della forza; ⟨p⟩ e T</td><td>§2</td></tr>
+          <tr><td>15, 45-61</td><td>\(\vec P = n\langle\vec p\rangle\), C/m²; ferroelettrici; prisma; \(\sigma_p = \vec P\cdot\hat n\); \(\rho_p = 0\); \(\rho_p = -\nabla\cdot\vec P\) senza dimostrazione</td><td>§3</td></tr>
+          <tr><td>15, 62-74</td><td>campo nel dielettrico; \(\vec P = \varepsilon_0\chi\vec E\); tensore; χ, ε_r, ε₀ε_r; \(C' > C_0\); catena E → P → σ_p</td><td>§4</td></tr>
+          <tr><td>15, 75-83</td><td>Gauss con tutte le cariche; \(\vec D\), \(\nabla\cdot\vec D = \rho_L\); \(\nabla\cdot\vec E = \rho_L/\varepsilon_0\varepsilon_r\) solo se omogeneo</td><td>§5</td></tr>
+          <tr><td>16, 0-9</td><td>carica ↔ campo; riepilogo; \(\vec D = \varepsilon_0\varepsilon_r\vec E\); vuoto = ε_r 1; Q o V costante</td><td>§4-5</td></tr>
+          <tr><td>16, 10-38</td><td>lastra in serie (D = D₀); Gauss per D globale; scatoletta \(D_n\); lastra in parallelo (\(\sigma_{L1} = \varepsilon_r\sigma_{L2}\)); rettangolino \(E_t\); rifrazione non studiata</td><td>§5-6</td></tr>
+          <tr><td>16, 38-52 e 60-80</td><td>dielettrico per un tratto: C′ in parallelo, V′, cariche libere a Q costante e a V costante, Q′</td><td>§8</td></tr>
+          <tr><td>16, 50-60</td><td>U′ a Q costante, minimo di U, \(F_x = -\partial U'/\partial x > 0\), oscillazione, frase d'esame</td><td>§9</td></tr>
+          <tr><td>16, 80-83 · 17, 0-13</td><td>compito della lastra spessa; due formule del campo; schema in serie</td><td>§7</td></tr>
+          <tr><td>19, 24-51</td><td>es. 19.2 (Q costante, ΔU < 0) e 19.3 (V costante, \(L_{gen} = \Delta q\,V\))</td><td>§10</td></tr>
+        </tbody>
+      </table></div>
+      <p class="sub">Non c'è la «forza tra cariche in un dielettrico» (voce del programma): Zammit non l'ha spiegata a lezione, quindi qui non entra.</p>
+    </section>
+    <section>
+      <span class="tag">Confronto con la dispensa vecchia</span>
+      <p>Hai già studiato MT06 sulla dispensa vecchia (mt06-dielettrici.html). Dopo questa, rispondi alle tre domande del file <i>confronto MT06</i> (tempo, chiarezza, preparazione) e fai la scheda di pratica a gradini: il voto vero lo dà lei.</p>
+    </section>
+  </div>
+
+  <div class="part" id="formulario" data-part="Formulario">
+    <div class="part-head"><span class="part-n">fine</span><h2>Formulario da memorizzare</h2></div>
+    <p>Premi <b>Mettiti alla prova</b>: le formule si sfocano, scrivile e tocca per controllare.</p>
+    <button class="tb-btn" id="bQuiz" type="button">Mettiti alla prova</button>
+    <section>
+      <div class="fcard"><div class="f-name">Campo nel dielettrico (due modi)</div><div class="f-eq">\[ E = \frac{\sigma_L - \sigma_p}{\varepsilon_0} = \frac{\sigma_L}{\varepsilon_0\varepsilon_r} \]</div><div class="f-note">condensatore pieno, omogeneo e isotropo · → §1, §4</div></div>
+      <div class="fcard"><div class="f-name">Polarizzazione</div><div class="f-eq">\[ \vec P = n\langle\vec p\rangle,\quad |\vec P| = |\sigma_p|,\quad \sigma_p = \vec P\cdot\hat n \]</div><div class="f-note">n̂ uscente · P uniforme ⇒ ρ_p = 0; in generale ρ_p = −∇·P · → §3</div></div>
+      <div class="fcard"><div class="f-name">Materiale lineare</div><div class="f-eq">\[ \vec P = \varepsilon_0\chi\vec E,\quad \varepsilon_r = 1+\chi,\quad \sigma_p = \sigma_L\frac{\varepsilon_r-1}{\varepsilon_r} \]</div><div class="f-note">omogeneo e isotropo · C = ε_rC₀ · → §4</div></div>
+      <div class="fcard"><div class="f-name">Vettore D</div><div class="f-eq">\[ \vec D = \varepsilon_0\vec E + \vec P = \varepsilon_0\varepsilon_r\vec E,\quad \nabla\cdot\vec D = \rho_L,\quad \oint\vec D\cdot\hat n\,dA = Q_{L,int} \]</div><div class="f-note">solo cariche libere · → §5</div></div>
+      <div class="fcard"><div class="f-name">Condizioni al contorno</div><div class="f-eq">\[ D_{n1} = D_{n2},\qquad E_{t1} = E_{t2} \]</div><div class="f-note">senza carica libera sul confine · serie: D uguale; parallelo: E uguale, σ_L1 = ε_rσ_L2 · → §6</div></div>
+      <div class="fcard"><div class="f-name">Dielettrico per un tratto</div><div class="f-eq">\[ C' = \frac{\varepsilon_0H}{d}\left[L + D(\varepsilon_r-1)\right],\quad V' = V\frac{L}{L + D(\varepsilon_r-1)} \]</div><div class="f-note">V′ a carica costante · → §8</div></div>
+      <div class="fcard"><div class="f-name">Forza sulla lastra (Q costante)</div><div class="f-eq">\[ F_x = -\frac{\partial U'}{\partial x},\quad U' = \frac{Q_0^2}{2C'(x)} \]</div><div class="f-note">F_x > 0: risucchiata · → §9</div></div>
+      <div class="fcard"><div class="f-name">Lavoro del generatore</div><div class="f-eq">\[ L_{gen} = \Delta q\,V,\qquad \Delta U_{sist} = \tfrac12\,\Delta q\,V \]</div><div class="f-note">V costante · → §10</div></div>
+    </section>
+  </div>
+  <footer>Dispensa MT06 di prova (metodo nuovo, 9/12/2026). Dimmi in chat cosa cambiare.</footer>
+</main>
+</div>
+
+<div class="toolbar" id="toolbar" role="toolbar" aria-label="Sfoglia la dispensa">
+  <button class="tb-btn" id="bIdx" type="button" title="Vai all'indice">Indice</button>
+  <span class="tb-sep"></span>
+  <button class="tb-btn arrow" id="bPrev" type="button" aria-label="Pagina precedente">‹</button>
+  <span id="pgNum" aria-live="polite">pag. 1</span>
+  <button class="tb-btn arrow" id="bNext" type="button" aria-label="Pagina successiva">›</button>
+  <span class="tb-sep"></span>
+  <button class="tb-btn" id="bFlip" type="button" title="Quante pagine girare a ogni passo">sfoglia di 2</button>
+  <button class="tb-btn" id="bSmall" type="button" aria-label="Testo più piccolo">A−</button>
+  <button class="tb-btn" id="bBig" type="button" aria-label="Testo più grande">A+</button>
+  <span class="tb-sep"></span>
+  <span id="railSlot"></span>
+  <button class="tb-btn" id="bCloud" type="button" title="Salvataggio dei minuti nel tuo account">☁︎</button>
+</div>
+<dialog id="dlgCloud">
+  <form method="dialog" id="fCloud">
+    <b>Salva minuti ed esiti nel tuo account</b>
+    <span class="msg">Stessa email e password delle tue app (Cattura, Bussola…). Se sei già entrato in una di loro su questo dispositivo, sei già dentro.</span>
+    <input type="email" id="cEmail" autocomplete="username" placeholder="email" required>
+    <input type="password" id="cPass" autocomplete="current-password" placeholder="password" required>
+    <span class="msg" id="cMsg"></span>
+    <div class="riga"><button class="tb-btn" value="annulla" formnovalidate type="submit">Chiudi</button><button class="tb-btn" id="cEntra" type="button">Entra</button></div>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  const box = document.getElementById('formulario'), b = document.getElementById('bQuiz');
+  if (!box || !b) return;
+  b.addEventListener('click', () => {
+    const on = box.classList.toggle('quiz');
+    box.querySelectorAll('.f-eq.show').forEach(e => e.classList.remove('show'));
+    b.textContent = on ? 'Mostra tutte le formule' : 'Mettiti alla prova';
+  });
+  box.addEventListener('click', ev => {
+    const e = ev.target.closest('.f-eq');
+    if (e && box.classList.contains('quiz')) e.classList.toggle('show');
+  });
+})();
+</script>
+
+
+
+<script>
+/* Avanzamento: pieno = parti segnate come fatte (pesate sui minuti), chiaro = dove sei arrivato a leggere.
+   Le spunte restano salvate solo in questo browser. */
+(function () {
+  const KEY = 'mt06n-dispensa-fatto';   // ← cambiare per ogni dispensa
+  const btns = [...document.querySelectorAll('.done')];
+  const total = btns.reduce((a, b) => a + +b.dataset.min, 0);
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { done = {}; }
+  const fill = document.getElementById('pgFill'), read = document.getElementById('pgRead');
+  const pct = document.getElementById('pgPct'), mins = document.getElementById('pgMin'), list = document.getElementById('pgList');
+  btns.forEach(b => b.dataset.label = b.textContent.match(/“(.*)”/)[1]);
+  const target = sec => sec === 'intro' ? 'ripasso' : sec;
+  list.innerHTML = btns.map(b => `<li data-sec="${b.dataset.sec}"><a href="#${target(b.dataset.sec)}"><span class="ck"></span><span>${b.dataset.label}</span></a></li>`).join('');
+  const lis = [...list.children];
+  let cur = 'intro';
+
+  function paint() {
+    let m = 0;
+    btns.forEach((b, i) => {
+      const on = !!done[b.dataset.sec];
+      b.classList.toggle('is-done', on);
+      b.setAttribute('aria-pressed', on);
+      b.textContent = on ? '✓ ' + b.dataset.label + ' · fatto' : 'Segna “' + b.dataset.label + '” come fatto';
+      lis[i].classList.toggle('done', on);
+      lis[i].querySelector('.ck').textContent = on ? '✓' : '';
+      if (on) m += +b.dataset.min;
+    });
+    lis.forEach(li => li.classList.toggle('cur', li.dataset.sec === cur));
+    const p = Math.round(m / total * 100);
+    fill.style.width = p + '%';
+    pct.textContent = p + '%';
+    mins.textContent = p < 100 ? 'fatto · ~' + (total - m) + ' min' : 'fatto';
+  }
+  btns.forEach(b => b.addEventListener('click', () => {
+    done[b.dataset.sec] = !done[b.dataset.sec];
+    try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
+    paint();
+  }));
+
+  const parts = [...document.querySelectorAll('[data-part]')];
+  const secOf = id => (id === 'ripasso' || id === 'quadro') ? 'intro' : (/^s\d+$/.test(id) ? id : null);
+  function onScroll() {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    read.style.height = (h > 0 ? Math.min(100, scrollY / h * 100) : 0) + '%';
+    let c = 'intro';
+    for (const el of parts) if (el.getBoundingClientRect().top < innerHeight * 0.35) c = secOf(el.id) || c;
+    if (c !== cur) { cur = c; paint(); }
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  paint(); onScroll();
+})();
+</script>
+<script>
+// Minuti impiegati ed esiti delle schede: sempre salvati su questo dispositivo (localStorage);
+// se c'è l'accesso, lo script del cloud qui sotto li copia anche su Supabase (tabella fisica2_dati).
+(() => {
+  const salva = (k, v) => { try { v === null || v === '' ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+  const leggi = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const avvisa = (chiave, valore) => document.dispatchEvent(new CustomEvent('fisica2:cambio', { detail: { chiave, valore } }));
+  const esiti = {}, minuti = {};
+  document.querySelectorAll('.esito').forEach(box => {
+    const id = box.dataset.id; let v = leggi('esito-' + id);
+    const paint = () => box.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+    box.querySelectorAll('button').forEach(b => b.onclick = () => {
+      v = v === b.dataset.v ? null : b.dataset.v; salva('esito-' + id, v); paint();
+      avvisa('esito:' + id, v ? { v, il: new Date().toISOString() } : null);
+    });
+    esiti[id] = nv => { v = nv; salva('esito-' + id, v); paint(); };
+    paint();
+  });
+  document.querySelectorAll('.tempo input').forEach(inp => {
+    const id = inp.dataset.id;
+    inp.value = leggi('minuti-' + id) || '';
+    inp.addEventListener('change', () => {
+      const n = inp.value === '' ? null : Math.max(0, Math.round(+inp.value));
+      salva('minuti-' + id, n === null ? null : String(n));
+      avvisa('minuti:' + id, n === null ? null : { min: n, il: new Date().toISOString() });
+    });
+    minuti[id] = n => { inp.value = n == null ? '' : n; salva('minuti-' + id, n == null ? null : String(n)); };
+  });
+  // usato dallo script del cloud: tutti i valori locali, e come applicare un valore arrivato dal server
+  window.F2 = {
+    locali() {
+      const out = {};
+      for (const id in minuti) { const m = leggi('minuti-' + id); if (m) out['minuti:' + id] = { min: +m }; }
+      for (const id in esiti) { const v = leggi('esito-' + id); if (v) out['esito:' + id] = { v }; }
+      return out;
+    },
+    applica(chiave, valore) {
+      const [tipo, id] = [chiave.slice(0, chiave.indexOf(':')), chiave.slice(chiave.indexOf(':') + 1)];
+      if (tipo === 'minuti' && minuti[id]) minuti[id](valore ? valore.min : null);
+      if (tipo === 'esito' && esiti[id]) esiti[id](valore ? valore.v : null);
+    }
+  };
+})();
+</script>
+<script type="module">
+// Salvataggio su Supabase: stesso progetto e stesso account delle altre app (valori PUBBLICI: la sicurezza
+// sta nelle regole RLS di strumenti/fisica2.sql). Sulla stessa origine (gfeola21gf-ai.github.io) l'accesso
+// fatto in un'altra app vale anche qui. Se qualcosa non va, la dispensa funziona lo stesso (solo locale).
+const URL = "https://hcseefgwbxfmtjccbrkq.supabase.co";
+const CHIAVE = "sb_publishable_2m7zEzOSvmB2Gl8d5lEXfg_k3NSaOQr";
+const PREFISSO = "mt06n-";
+const b = document.getElementById('bCloud'), dlg = document.getElementById('dlgCloud');
+const msg = document.getElementById('cMsg');
+const stato = (t, ok) => { b.textContent = t; b.classList.toggle('ok', !!ok); };
+let sb = null, utente = null;
+try {
+  const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/+esm");
+  sb = createClient(URL, CHIAVE);
+} catch (e) { stato('☁︎ ✕'); b.title = 'Salvataggio nel cloud non disponibile: i minuti restano su questo dispositivo'; }
+
+async function sincronizza() {
+  if (!sb || !utente) return;
+  stato('☁︎ …');
+  const { data, error } = await sb.from('fisica2_dati').select('chiave, valore')
+    .or(`chiave.like.minuti:${PREFISSO}%,chiave.like.esito:${PREFISSO}%`);
+  if (error) { stato('☁︎ !'); b.title = 'Errore: ' + error.message; return; }
+  const server = {};
+  for (const r of data) { server[r.chiave] = r.valore; window.F2.applica(r.chiave, r.valore); }
+  const nuovi = Object.entries(window.F2.locali()).filter(([k]) => !(k in server))
+    .map(([chiave, valore]) => ({ chiave, valore: { ...valore, il: new Date().toISOString() } }));
+  if (nuovi.length) await sb.from("fisica2_dati").upsert(nuovi, { onConflict: "user_id,chiave" });
+  stato('☁︎ ✓', true); b.title = 'Minuti ed esiti salvati nel tuo account (' + (utente.email || '') + ')';
+}
+
+document.addEventListener('fisica2:cambio', async ev => {
+  if (!sb || !utente) return;
+  const { chiave, valore } = ev.detail;
+  stato('☁︎ …');
+  const { error } = await sb.from("fisica2_dati").upsert({ chiave, valore }, { onConflict: "user_id,chiave" });
+  error ? stato('☁︎ !') : stato('☁︎ ✓', true);
+});
+
+b.addEventListener('click', () => {
+  if (!sb) return;
+  if (utente) { msg.textContent = 'Sei dentro come ' + (utente.email || '') + '.'; }
+  dlg.showModal();
+});
+document.getElementById('cEntra').addEventListener('click', async () => {
+  if (!sb) return;
+  const email = document.getElementById('cEmail').value.trim(), password = document.getElementById('cPass').value;
+  if (!email || !password) { msg.textContent = 'Scrivi email e password.'; return; }
+  msg.textContent = 'Entro…';
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) { msg.textContent = 'Non riesco a entrare: ' + error.message; return; }
+  utente = data.user; document.getElementById('cPass').value = ''; msg.textContent = ''; dlg.close();
+  sincronizza();
+});
+
+if (sb) {
+  const { data } = await sb.auth.getSession();
+  utente = data.session ? data.session.user : null;
+  if (utente) sincronizza(); else stato('☁︎ Accedi');
+}
+</script>
+<script>
+/* Modalità libro: la dispensa è divisa in colonne alte quanto lo schermo (le pagine); si sfoglia spostando la vista di una o due colonne. */
+(function () {
+  const main = document.querySelector('.sheet main');
+  document.getElementById('railSlot').appendChild(document.getElementById('prog'));
+  const num = document.getElementById('pgNum'), prev = document.getElementById('bPrev'), next = document.getElementById('bNext');
+  const flipBtn = document.getElementById('bFlip');
+  const KEY = 'mt06n-libro';   // ← cambiare per ogni dispensa
+  let st = { fs: 16, flip: 2, frac: 0 };
+  try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let count = 2, gap = 72, step = 1, total = 1, idx = 0;
+
+  function measure() {
+    count = innerWidth >= 900 ? 2 : 1;
+    gap = count === 2 ? 72 : 40;
+    document.documentElement.style.setProperty('--fs', st.fs + 'px');
+    main.style.columnCount = count;
+    main.style.columnGap = gap + 'px';
+    const pw = (main.clientWidth - gap * (count - 1)) / count, ph = main.clientHeight;
+    document.querySelectorAll('.lab canvas').forEach(c => {
+      c.style.width = Math.max(160, Math.min(pw - 30, ph * 0.5 * c.width / c.height)) + 'px';
+    });
+    step = pw + gap;
+    total = Math.max(1, Math.round((main.scrollWidth + gap) / step));
+  }
+  const maxIdx = () => Math.max(0, total - count);
+  const align = () => { if (count === 2 && st.flip === 2) idx -= idx % 2; };
+  function show(anim) {
+    idx = Math.min(Math.max(0, idx), maxIdx());
+    const before = main.scrollLeft;
+    main.scrollLeft = Math.round(idx * step);
+    // effetto "pagina che gira": breve scivolata nella direzione in cui si sfoglia
+    if (anim && !reduce && main.animate && main.scrollLeft !== before) {
+      const dir = main.scrollLeft > before ? 1 : -1;
+      main.animate([{ opacity: 0.2, transform: 'translateX(' + (dir * 28) + 'px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 220, easing: 'ease-out' });
+    }
+    const a = idx + 1, b = Math.min(total, idx + count);
+    num.textContent = 'pag. ' + (a === b ? a : a + '–' + b) + ' di ' + total;
+    prev.disabled = idx <= 0;
+    next.disabled = idx >= maxIdx();
+    flipBtn.hidden = count !== 2;
+    flipBtn.textContent = st.flip === 2 ? 'sfoglia di 2' : 'sfoglia di 1';
+    st.frac = total > 1 ? idx / (total - 1) : 0;
+    save();
+  }
+  function layout() { measure(); idx = Math.round(st.frac * (total - 1)); align(); show(false); }
+  function relayout() { measure(); show(false); }
+  function turn(dir) { idx += dir * (count === 2 ? st.flip : 1); show(true); }
+  function pageOf(el) {
+    const r = el.getBoundingClientRect(), m = main.getBoundingClientRect();
+    return Math.floor((r.left - m.left + main.scrollLeft + 2) / step);
+  }
+
+  prev.addEventListener('click', () => turn(-1));
+  next.addEventListener('click', () => turn(1));
+  flipBtn.addEventListener('click', () => { st.flip = 3 - st.flip; align(); show(false); });
+  document.getElementById('bSmall').addEventListener('click', () => { st.fs = Math.max(13, st.fs - 1); layout(); });
+  document.getElementById('bBig').addEventListener('click', () => { st.fs = Math.min(24, st.fs + 1); layout(); });
+  document.getElementById('bIdx').addEventListener('click', () => { idx = pageOf(document.querySelector('nav')); align(); show(true); });
+
+  // link interni (indice, rimandi): vai alla pagina giusta invece di scorrere
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const t = document.querySelector(a.getAttribute('href'));
+    if (!t) return;
+    e.preventDefault();
+    idx = pageOf(t); align(); show(true);
+  });
+  // tastiera
+  addEventListener('keydown', e => {
+    if (e.target.closest('input, textarea, select')) return;
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); turn(1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); turn(-1); }
+  });
+  // swipe con il dito (iPad) o con il mouse trascinando
+  let sx = null, sy = 0;
+  main.addEventListener('pointerdown', e => {
+    sx = e.target.closest('canvas, input, button, summary, a, .lab') ? null : e.clientX; sy = e.clientY;
+  });
+  main.addEventListener('pointerup', e => {
+    if (sx === null) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) turn(dx < 0 ? 1 : -1);
+    sx = null;
+  });
+  // trackpad e rotella: un gesto = una pagina
+  let acc = 0, lastTurn = 0, accTimer = 0;
+  main.addEventListener('wheel', e => {
+    if (e.target.closest('mjx-container') && Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    acc += Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    clearTimeout(accTimer); accTimer = setTimeout(() => { acc = 0; }, 200);
+    const now = Date.now();
+    if (Math.abs(acc) > 60 && now - lastTurn > 500) { turn(acc > 0 ? 1 : -1); acc = 0; lastTurn = now; }
+  }, { passive: false });
+  // se il browser sposta la vista da solo (es. passando con Tab), riallinea alla pagina
+  let scTimer = 0;
+  main.addEventListener('scroll', () => {
+    clearTimeout(scTimer);
+    scTimer = setTimeout(() => {
+      if (Math.abs(main.scrollLeft - idx * step) > 4) { idx = Math.round(main.scrollLeft / step); align(); show(false); }
+    }, 200);
+  });
+  // aprire o chiudere una risposta cambia il numero di pagine
+  document.addEventListener('toggle', relayout, true);
+  addEventListener('resize', layout);
+
+  layout();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+  addEventListener('load', () => {
+    const mj = window.MathJax;
+    if (mj && mj.startup && mj.startup.promise) mj.startup.promise.then(layout); else layout();
+  });
+})();
+</script>

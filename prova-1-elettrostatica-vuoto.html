@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="it"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prova di valutazione 1 · Elettrostatica nel vuoto</title>
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icona-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7a1d30">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' }, options: { enableMenu: false } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js" defer></script>
+<style>
+/* Foglio d'esame: carta chiara, tre linguette (Istruzioni · Scritto · Orale · Correzione) invece di una pagina che scorre all'infinito. */
+:root {
+  --paper:#f5f7fa; --card:#fff; --ink:#18202e; --muted:#5a6477; --rule:#d8dee8;
+  --accent:#7a1d30; --accent-soft:#f6e9ec; --ok:#1d7a4a; --ok-soft:#e3f3ea; --warn:#9a5b00; --warn-soft:#fbf1e1;
+  --f-body:"Literata", Georgia, serif; --f-label:"IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif; --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--f-body); font-size:17px; line-height:1.6; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 80px; }
+header { padding: 22px 0 8px; }
+.eyebrow { font-family:var(--f-label); text-transform:uppercase; letter-spacing:.08em; color:var(--accent); font-size:.85rem; }
+h1 { font-size:1.75rem; line-height:1.2; margin:.2em 0 .2em; }
+.sub { color:var(--muted); margin:0; }
+nav.tabs { position: sticky; top:0; z-index:5; background:var(--paper); display:flex; gap:6px; padding:10px 0; border-bottom:1px solid var(--rule); flex-wrap:wrap; align-items:center; }
+nav.tabs button { font-family:var(--f-label); font-size:1rem; padding:8px 14px; border-radius:999px; border:1px solid var(--rule); background:var(--card); color:var(--ink); cursor:pointer; min-height:40px; }
+nav.tabs button[aria-selected="true"] { background:var(--accent); color:#fff; border-color:var(--accent); }
+nav.tabs button:disabled { opacity:.45; cursor:not-allowed; }
+.timer { margin-left:auto; font-family:var(--f-mono); font-size:1.05rem; padding:6px 10px; border-radius:8px; background:var(--card); border:1px solid var(--rule); }
+.timer.fine { background:var(--accent-soft); color:var(--accent); border-color:var(--accent); }
+section.tab { display:none; padding-top:14px; }
+section.tab.on { display:block; }
+.card { background:var(--card); border:1px solid var(--rule); border-radius:12px; padding:16px 18px; margin:14px 0; }
+.card h2 { font-size:1.25rem; margin:0 0 .4em; }
+.card h3 { font-size:1.05rem; margin:1em 0 .3em; }
+.punti { font-family:var(--f-label); color:var(--muted); font-size:.9rem; }
+ol.dom { padding-left:1.4em; margin:.4em 0; }
+ol.dom li { margin:.35em 0; }
+.fig { display:flex; justify-content:center; margin:10px 0; }
+.fig svg { max-width:100%; height:auto; }
+.nota { font-size:.92rem; color:var(--muted); }
+.btn { font-family:var(--f-label); font-size:1rem; padding:10px 16px; border-radius:10px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; min-height:44px; }
+.btn.chiaro { background:var(--card); color:var(--accent); }
+.dati { font-family:var(--f-mono); font-size:.88rem; background:var(--paper); border-radius:8px; padding:8px 10px; }
+table.gr { width:100%; border-collapse:collapse; font-size:.92rem; }
+table.gr td, table.gr th { border-top:1px solid var(--rule); padding:8px 6px; vertical-align:top; text-align:left; }
+table.gr th { font-family:var(--f-label); font-weight:600; color:var(--muted); }
+.voce { border-top:1px solid var(--rule); padding:12px 0; }
+.voce:first-of-type { border-top:0; }
+.voce .tit { display:flex; justify-content:space-between; gap:8px; align-items:baseline; font-family:var(--f-label); font-weight:600; }
+.cas { font-family:var(--f-label); font-size:.85rem; color:var(--accent); background:var(--accent-soft); border-radius:6px; padding:2px 8px; display:inline-block; margin:4px 0; }
+.sol { background:var(--ok-soft); border-left:4px solid var(--ok); border-radius:6px; padding:8px 12px; margin:6px 0; overflow-x:auto; }
+.ctrl { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:6px; font-family:var(--f-label); }
+.ctrl input[type=number] { width:76px; font-size:1rem; padding:6px; border:1px solid var(--rule); border-radius:8px; }
+.ctrl select { font-size:.95rem; padding:6px; border:1px solid var(--rule); border-radius:8px; background:#fff; }
+.totale { font-family:var(--f-label); font-size:1.15rem; }
+.big { font-size:2.4rem; font-family:var(--f-label); font-weight:600; }
+.esito-ok { color:var(--ok); } .esito-no { color:var(--accent); }
+.lista-check li { margin:.2em 0; }
+.chip { display:inline-block; font-family:var(--f-label); font-size:.85rem; border:1px solid var(--rule); border-radius:999px; padding:2px 10px; margin:2px; background:#fff; }
+@media (max-width:480px) { body { font-size:16px; } h1 { font-size:1.45rem; } .card { padding:14px 12px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Prova di valutazione 1 di 6 · lunedì 14 dicembre</div>
+  <h1>Elettrostatica nel vuoto</h1>
+  <p class="sub">MT01 Principi · MT02 Flusso e Gauss · MT03 Potenziale · MT04 Dipolo. Durata: <b>2 h 15</b> (3 cicli).</p>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-t="istr" aria-selected="true">Istruzioni</button>
+  <button role="tab" data-t="scritto">Scritto</button>
+  <button role="tab" data-t="orale">Orale</button>
+  <button role="tab" data-t="corr" id="tabCorr">Correzione</button>
+  <span class="timer" id="timer" title="Tempo rimasto">--:--</span>
+</nav>
+
+<!-- ============ ISTRUZIONI ============ -->
+<section class="tab on" id="istr">
+  <div class="card">
+    <h2>Come si svolge</h2>
+    <ol class="dom">
+      <li><b>Scritto, 95 minuti</b> (3 problemi, 20 punti). Solo quaderno, penna, calcolatrice. Niente dispense, niente formulario, niente schede: come all'esame.</li>
+      <li><b>Pausa 5 minuti.</b></li>
+      <li><b>Orale, 35 minuti</b> (4 domande, 10 punti). <b>In coppia:</b> a turno uno fa la domanda e ascolta, l'altro risponde <b>a voce</b> per 4 minuti come davanti a Zammit («dovete dimostrare perché quello che è successo è successo»), con lavagna o quaderno per i disegni. <b>Da solo:</b> rispondi a voce registrandoti col telefono, 4 minuti a domanda.</li>
+      <li><b>Correzione</b> (fuori dal tempo, ~30 minuti): la linguetta «Correzione» si apre quando il tempo finisce o se premi «Ho finito». Lì trovi la soluzione di ogni punto, la casistica (finora nascosta), il campo per il punteggio e il tipo di errore.</li>
+    </ol>
+    <p><b>Superata</b> = fatta oggi con <b>almeno 18/30</b>. Se non è superata: errori divisi in <i>teoria / riconoscere il tipo / calcolo</i> → recupero mirato martedì 29/12 → mini-prova solo su quelle parti (vedi il piano).</p>
+    <p class="nota">Stile Zammit: prima la risposta <b>in forma simbolica</b>, poi i numeri; giustifica <b>ogni segno e ogni verso</b> («importante è capire il procedimento, saper giustificare questi segni»). Un risultato giusto senza il perché vale metà.</p>
+    <p class="nota">Questa è la prima tematica: la domanda «di una tematica precedente» comincia dalla prova del 20/12.</p>
+    <div class="dati">ε₀ = 8,85·10⁻¹² F/m · k = 1/4πε₀ = 8,99·10⁹ N·m²/C² · e = 1,60·10⁻¹⁹ C · m_p = 1,67·10⁻²⁷ kg</div>
+    <p style="margin-top:14px; display:flex; gap:8px; flex-wrap:wrap">
+      <button class="btn" id="avvia">▶ Avvia lo scritto (95′)</button>
+      <button class="btn chiaro" id="avviaOrale">▶ Avvia l'orale (35′)</button>
+    </p>
+    <p class="nota" id="statoTimer"></p>
+  </div>
+</section>
+
+<!-- ============ SCRITTO ============ -->
+<section class="tab" id="scritto">
+  <div class="card">
+    <h2>Problema 1 <span class="punti">· 7 punti</span></h2>
+    <p>Su un piano orizzontale liscio tre piccole sfere cariche stanno ai vertici di un triangolo equilatero di lato \(a = 30\) cm: in A e in B la carica \(+q\), in C la carica \(-2q\), con \(q = 20\) nC. M è il punto medio di AB, G il baricentro. Trascura la gravità.</p>
+    <div class="fig"><svg viewBox="0 0 260 190" width="260" aria-label="Triangolo ABC con M e G">
+      <polygon points="40,160 220,160 130,4" fill="none" stroke="#18202e" stroke-width="1.5"/>
+      <line x1="130" y1="4" x2="130" y2="160" stroke="#5a6477" stroke-dasharray="4 4"/>
+      <circle cx="40" cy="160" r="7" fill="#c43d2c"/><circle cx="220" cy="160" r="7" fill="#c43d2c"/><circle cx="130" cy="4" r="7" fill="#2563c9" transform="translate(0,6)"/>
+      <circle cx="130" cy="108" r="3" fill="#18202e"/><circle cx="130" cy="160" r="3" fill="#18202e"/>
+      <text x="22" y="182" font-size="14">A (+q)</text><text x="196" y="182" font-size="14">B (+q)</text><text x="142" y="16" font-size="14">C (−2q)</text>
+      <text x="136" y="112" font-size="13">G</text><text x="136" y="178" font-size="13">M</text><text x="70" y="78" font-size="13">a</text>
+    </svg></div>
+    <ol class="dom" type="a">
+      <li>Calcola la forza (modulo, direzione e verso) che le cariche in A e B esercitano sulla carica in C. <span class="punti">[1,5]</span></li>
+      <li>Calcola il potenziale e il campo elettrico (modulo, direzione, verso) nel baricentro G. Commenta il risultato. <span class="punti">[1,5]</span></li>
+      <li>Calcola l'energia elettrostatica del sistema e il lavoro che una forza esterna deve compiere per portare lentamente la carica di C all'infinito. Spiega il segno. <span class="punti">[1,5]</span></li>
+      <li>Calcola il momento di dipolo del sistema e, con l'approssimazione di dipolo, il potenziale in un punto P sulla retta CM, dalla parte di AB, a distanza \(D = 5{,}0\) m da M. <span class="punti">[1]</span></li>
+      <li>A e B restano fisse; la sfera in C (massa \(m = 0{,}50\) g) viene lasciata libera da ferma. Dove raggiunge la velocità massima e quanto vale? Che moto fa? <span class="punti">[1,5]</span></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Problema 2 <span class="punti">· 7 punti</span></h2>
+    <p>Una distribuzione di carica a simmetria sferica ha densità
+    \[\rho(r) = \rho_0\,\frac{r}{R}\ \ (r \le R), \qquad \rho = 0\ \ (r > R)\]
+    con \(\rho_0 = 8{,}0\) nC/m³ e \(R = 60\) cm.</p>
+    <ol class="dom" type="a">
+      <li>Calcola la carica totale. <span class="punti">[1]</span></li>
+      <li>Calcola il campo elettrico in tutto lo spazio; trova dove è massimo e quanto vale. <span class="punti">[2]</span></li>
+      <li>Calcola il potenziale in tutto lo spazio (nullo all'infinito) e il suo valore al centro. <span class="punti">[2]</span></li>
+      <li>Con quale velocità minima deve partire da molto lontano un protone, diretto verso il centro, per raggiungerlo? <span class="punti">[1]</span></li>
+      <li>Un piccolo dipolo \(p = 2{,}0\) pC·m si trova a distanza \(d = 2{,}0\) m dal centro, orientato lungo il raggio e verso l'esterno. Calcola la forza che subisce (modulo e verso) e il lavoro esterno necessario per ruotarlo lentamente fino a renderlo perpendicolare al raggio. <span class="punti">[1]</span></li>
+    </ol>
+  </div>
+
+  <div class="card">
+    <h2>Problema 3 <span class="punti">· 6 punti</span></h2>
+    <p>Un anello sottile di raggio \(R = 10\) cm ha la carica \(Q = +40\) nC distribuita uniformemente. L'asse z passa per il centro O ed è perpendicolare al piano dell'anello.</p>
+    <div class="fig"><svg viewBox="0 0 260 150" width="260" aria-label="Anello carico con asse z">
+      <ellipse cx="90" cy="75" rx="22" ry="62" fill="none" stroke="#c43d2c" stroke-width="3"/>
+      <line x1="40" y1="75" x2="250" y2="75" stroke="#18202e" stroke-width="1.2" marker-end="url(#fr)"/>
+      <defs><marker id="fr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6" fill="#18202e"/></marker></defs>
+      <circle cx="90" cy="75" r="3" fill="#18202e"/><text x="76" y="94" font-size="13">O</text>
+      <circle cx="210" cy="75" r="6" fill="#2563c9"/><text x="196" y="62" font-size="13">−q, z₀</text>
+      <text x="240" y="94" font-size="13">z</text><text x="104" y="24" font-size="13">R, Q</text>
+    </svg></div>
+    <ol class="dom" type="a">
+      <li>Ricava per integrazione il potenziale V(z) sull'asse e da esso il campo E(z). Spiega perché il campo sull'asse è diretto lungo z. <span class="punti">[2]</span></li>
+      <li>In quale punto dell'asse il campo è massimo? Quanto vale? <span class="punti">[1]</span></li>
+      <li>Una particella con carica \(-q = -2{,}0\) nC e massa \(m = 0{,}20\) g parte da ferma in \(z_0 = 2R\). Con che velocità passa per O? In O il campo è nullo: vuol dire che anche V è nullo? <span class="punti">[1,5]</span></li>
+      <li>Mostra che per piccoli spostamenti dal centro lungo l'asse la particella oscilla, e calcola il periodo delle piccole oscillazioni. <span class="punti">[1,5]</span></li>
+    </ol>
+    <p class="nota">Trascura la gravità in tutto il problema.</p>
+  </div>
+  <p style="text-align:center"><button class="btn chiaro" data-vai="orale">Vai all'orale →</button></p>
+</section>
+
+<!-- ============ ORALE ============ -->
+<section class="tab" id="orale">
+  <div class="card">
+    <h2>Domande d'orale <span class="punti">· 10 punti (2,5 ciascuna)</span></h2>
+    <p class="nota">Risposta a voce, 4 minuti, con disegno. Chi ascolta <b>non</b> guarda la griglia finché l'altro non ha finito.</p>
+    <ol class="dom">
+      <li><b>Gauss.</b> Enuncia il teorema di Gauss e dimostralo con l'angolo solido. Perché una carica esterna alla superficie dà flusso nullo? Flusso nullo vuol dire campo nullo?</li>
+      <li><b>Lavoro e potenziale.</b> Dimostra che la forza di Coulomb è conservativa e ricava l'energia potenziale di due cariche. Poi: E = 0 in un punto implica V = 0? E viceversa? Fai un esempio per caso.</li>
+      <li><b>Dipolo.</b> Ricava il potenziale del dipolo a grande distanza (δ ≪ r). Poi metti il dipolo in un campo uniforme: si sposta? ruota? dove sta in equilibrio stabile, e perché?</li>
+      <li><b>Maxwell dell'elettrostatica.</b> Scrivi le due equazioni in forma integrale e in forma locale; da quali teoremi passi dall'una all'altra? Che cosa significa fisicamente che il rotore di E è nullo?</li>
+    </ol>
+  </div>
+  <p style="text-align:center"><button class="btn" id="hoFinito">Ho finito: apri la correzione</button></p>
+</section>
+
+<!-- ============ CORREZIONE ============ -->
+<section class="tab" id="corr">
+  <div class="card" id="bloccata">
+    <h2>Correzione chiusa</h2>
+    <p>Si apre quando il tempo finisce o quando premi «Ho finito» nella linguetta Orale. Prima fai la prova.</p>
+  </div>
+  <div id="corrCorpo" hidden>
+    <div class="card">
+      <h2>Come correggere</h2>
+      <p>Per ogni punto: confronta con la soluzione, scrivi i punti presi (anche mezzi: 0,5) e, se hai perso punti, scegli il <b>tipo di errore</b>:</p>
+      <ul class="lista-check">
+        <li><b>Teoria</b>: non sapevi la legge/il concetto (es. «E del dipolo», «Gauss vale sempre ma serve la simmetria»).</li>
+        <li><b>Riconoscere il tipo</b>: sapevi la teoria ma hai scelto la strada sbagliata (es. calcolo diretto invece di Gauss, Q costante invece di V costante).</li>
+        <li><b>Calcolo</b>: impostazione giusta, errore di algebra, segno, unità o numeri.</li>
+      </ul>
+      <p class="nota">Regola di Zammit: risultato giusto ma senza spiegare segni e versi = metà dei punti.</p>
+    </div>
+    <div id="voci"></div>
+    <div class="card" id="riepilogo"></div>
+  </div>
+</section>
+</div>
+
+<script>
+// ---------- dati della correzione ----------
+const PROVA = 'prova1';
+const VOCI = [
+ { g:'Problema 1', id:'1a', p:1.5, cas:'MT01-C2 Forza di Coulomb vettoriale e sovrapposizione · svolto dal prof (triangolo, lez. 2)',
+   sol:`Ogni carica +q attira −2q con \\(F_1 = k\\,\\frac{q\\cdot 2q}{a^2} = \\frac{2kq^2}{a^2} = 7{,}99\\cdot10^{-5}\\) N, lungo CA e lungo CB.<br>
+   Per simmetria le componenti lungo AB si elidono; restano quelle lungo CM, ognuna \\(F_1\\cos 30^\\circ\\):
+   \\[F = 2F_1\\cos30^\\circ = \\frac{2\\sqrt3\\,kq^2}{a^2} = 1{,}38\\cdot10^{-4}\\ \\text{N}\\]
+   diretta da C verso M (attrattiva).` },
+ { g:'Problema 1', id:'1b', p:1.5, cas:'MT01-C3 Campo di cariche puntiformi nel baricentro + MT03-C3 «E = 0 non implica V = 0» (frase d\'esame, lez. 9)',
+   sol:`Distanza di G dai vertici: \\(r = a/\\sqrt3 = 17{,}3\\) cm.<br>
+   \\(V(G) = \\frac{k}{r}(q + q - 2q) = 0\\).<br>
+   Campo: A e B danno \\(kq/r^2\\) ciascuna, in verso uscente; le componenti lungo AB si elidono, quelle lungo MC sono \\(\\tfrac{kq}{r^2}\\sin30^\\circ\\) ciascuna → in tutto \\(kq/r^2\\) verso C. La carica −2q dà \\(2kq/r^2\\) verso C.
+   \\[E(G) = \\frac{3kq}{r^2} = \\frac{9kq}{a^2} = 1{,}80\\cdot10^{4}\\ \\text{V/m, da G verso C}\\]
+   Commento: <b>V = 0 ma E ≠ 0</b>. V dipende dalla somma delle cariche (scalare), E dalle variazioni locali di V.` },
+ { g:'Problema 1', id:'1c', p:1.5, cas:'MT03-C2 Energia di un sistema di cariche e lavoro esterno',
+   sol:`Somma sulle tre coppie: \\(U = k\\left[\\frac{q^2}{a} - \\frac{2q^2}{a} - \\frac{2q^2}{a}\\right] = -\\frac{3kq^2}{a} = -3{,}60\\cdot10^{-5}\\) J.<br>
+   È il lavoro esterno per costruire il sistema portando le cariche dall'infinito: negativo perché prevale l'attrazione (il sistema «si costruisce da solo»).<br>
+   Portando C all'infinito resta solo la coppia A-B: \\(U_f = kq^2/a\\).
+   \\[W_{est} = U_f - U_i = \\frac{kq^2}{a} + \\frac{3kq^2}{a} = \\frac{4kq^2}{a} = 4{,}79\\cdot10^{-5}\\ \\text{J} > 0\\]
+   positivo: devo tirare C contro l'attrazione di A e B.` },
+ { g:'Problema 1', id:'1d', p:1, cas:'MT04-C1 Definizione di dipolo + MT04-C2 potenziale del dipolo (+C4 bontà dell\'approssimazione)',
+   sol:`Carica totale nulla ⇒ \\(\\vec p = \\sum q_i\\vec r_i\\) non dipende dall'origine. Origine in M: le +q danno \\(q(\\vec r_A + \\vec r_B) = 0\\), la −2q dà \\(-2q\\,\\overrightarrow{MC}\\).
+   \\[\\vec p = 2q\\,h \\ \\text{da C verso M}, \\quad |\\vec p| = 2q\\frac{\\sqrt3}{2}a = \\sqrt3\\,qa = 1{,}04\\cdot10^{-8}\\ \\text{C·m}\\]
+   (dal − al +, come sempre). P sta sull'asse del dipolo dalla parte del + (θ = 0):
+   \\[V(P) \\approx \\frac{p}{4\\pi\\varepsilon_0 D^2} = 3{,}7\\ \\text{V}\\]
+   (Somma esatta delle tre cariche: 3,5 V; misurando D dal centro del dipolo, a metà tra M e C: 3,55 V. Va bene da 3,5 a 3,7.)` },
+ { g:'Problema 1', id:'1e', p:1.5, cas:'MT03-C4 Moto con l\'energia L = ΔT = q(V_in − V_fin) + MT03-C5 equilibrio = minimo di U (Fisica 1)',
+   sol:`Per simmetria C si muove lungo la retta CM, attratta da A e B. In M la forza è nulla (le due attrazioni sono opposte): è il minimo di U lungo la retta ⇒ lì la velocità è massima; poi rallenta e si ferma nel punto simmetrico di C rispetto ad AB: <b>oscilla</b> tra C e C′.<br>
+   Potenziale di A e B: \\(V(C) = 2kq/a\\), \\(V(M) = 2kq/(a/2) = 4kq/a\\).
+   \\[T_M = q_C\\,[V(C) - V(M)] = (-2q)\\left(\\frac{2kq}{a} - \\frac{4kq}{a}\\right) = \\frac{4kq^2}{a} = 4{,}79\\cdot10^{-5}\\ \\text{J}\\]
+   \\[v_{max} = \\sqrt{\\frac{2T_M}{m}} = 0{,}44\\ \\text{m/s}\\]` },
+ { g:'Problema 2', id:'2a', p:1, cas:'MT01-C5 Distribuzioni continue (dq = ρ dτ) + MT02-C7 sfera con ρ variabile · il prof usa ρ = kr (lez. 6)',
+   sol:`Gusci sottili: \\(dq = \\rho\\,4\\pi r^2 dr\\).
+   \\[Q = \\int_0^R \\rho_0\\frac{r}{R}4\\pi r^2 dr = \\frac{4\\pi\\rho_0}{R}\\cdot\\frac{R^4}{4} = \\pi\\rho_0R^3 = 5{,}43\\cdot10^{-9}\\ \\text{C}\\]` },
+ { g:'Problema 2', id:'2b', p:2, cas:'MT02-C7 Gauss con ρ variabile (gusci infinitesimi)',
+   sol:`Simmetria sferica ⇒ E radiale e uguale su ogni sfera di raggio r ⇒ Gauss: \\(4\\pi r^2E = q_{int}/\\varepsilon_0\\).<br>
+   Dentro: \\(q_{int} = \\pi\\rho_0 r^4/R\\) ⇒ \\(E = \\dfrac{\\rho_0 r^2}{4\\varepsilon_0R}\\) (cresce come r²).<br>
+   Fuori: \\(E = \\dfrac{Q}{4\\pi\\varepsilon_0 r^2} = \\dfrac{\\rho_0R^3}{4\\varepsilon_0 r^2}\\) (cala).<br>
+   Massimo sulla superficie: \\(E_{max} = \\dfrac{\\rho_0R}{4\\varepsilon_0} = 136\\) V/m, uscente.` },
+ { g:'Problema 2', id:'2c', p:2, cas:'MT03-C7 V a zone con l\'integrale di linea di E',
+   sol:`Fuori: \\(V(r) = \\int_r^\\infty E\\,dr = \\dfrac{\\rho_0R^3}{4\\varepsilon_0 r}\\) (come una carica puntiforme); \\(V(R) = \\rho_0R^2/4\\varepsilon_0 = 81\\) V.<br>
+   Dentro: \\(V(r) = V(R) + \\int_r^R \\frac{\\rho_0 r'^2}{4\\varepsilon_0R}dr' = \\frac{\\rho_0R^2}{4\\varepsilon_0} + \\frac{\\rho_0(R^3 - r^3)}{12\\varepsilon_0R} = \\frac{\\rho_0(4R^3 - r^3)}{12\\varepsilon_0R}\\)
+   \\[V(0) = \\frac{\\rho_0R^2}{3\\varepsilon_0} = 108\\ \\text{V}\\]
+   Il percorso si spezza a r = R perché E ha due espressioni diverse.` },
+ { g:'Problema 2', id:'2d', p:1, cas:'MT03-C4 Moto con l\'energia (protone respinto)',
+   sol:`Il protone è respinto: gli basta arrivare al centro con velocità nulla. Energia: \\(\\tfrac12 mv^2 = e[V(0) - V(\\infty)] = eV(0)\\).
+   \\[v_{min} = \\sqrt{\\frac{2eV(0)}{m_p}} = 1{,}44\\cdot10^{5}\\ \\text{m/s}\\]` },
+ { g:'Problema 2', id:'2e', p:1, cas:'MT04-C8 Dipolo nel campo di altre sorgenti (sfera) + MT04-C7 F = −∇U + MT04-C5 lavoro per ruotare · come «dipolo + Q» svolto dal prof (lez. 11)',
+   sol:`Fuori dalla sfera il campo è quello di Q nel centro: \\(E(d) = kQ/d^2 = 12{,}2\\) V/m.<br>
+   Dipolo radiale uscente: \\(U(r) = -pE(r) = -\\dfrac{kQp}{r^2}\\) ⇒ \\(F_r = -\\dfrac{dU}{dr} = -\\dfrac{2kQp}{r^3}\\).
+   \\[|F| = \\frac{2kQp}{d^3} = 2{,}4\\cdot10^{-11}\\ \\text{N, verso il centro (attrattiva)}\\]
+   (Perché: la carica − del dipolo, più vicina, sente un campo più intenso della +.)<br>
+   Rotazione lenta: \\(W_{est} = U_f - U_i = 0 - (-pE) = pE = 2{,}4\\cdot10^{-11}\\) J.` },
+ { g:'Problema 3', id:'3a', p:2, cas:'MT01-C8 Anello sull\'asse + MT03-C6 V per integrazione diretta + MT03-C9 E = −∇V · svolto dal prof (lez. 4)',
+   sol:`Ogni dq dell'anello sta alla stessa distanza \\(\\sqrt{R^2+z^2}\\) da P:
+   \\[V(z) = \\int\\frac{k\\,dq}{\\sqrt{R^2+z^2}} = \\frac{kQ}{\\sqrt{R^2+z^2}}\\]
+   \\[E_z = -\\frac{dV}{dz} = \\frac{kQz}{(R^2+z^2)^{3/2}}\\]
+   Simmetria: per ogni dq ce n'è uno opposto sul diametro; le componenti ⊥ all'asse si elidono, restano quelle lungo z.` },
+ { g:'Problema 3', id:'3b', p:1, cas:'MT01-C8 Anello: massimo del campo sull\'asse',
+   sol:`\\(\\dfrac{dE}{dz} = 0 \\Rightarrow (R^2+z^2) - 3z^2 = 0 \\Rightarrow z = \\dfrac{R}{\\sqrt2} = 7{,}1\\) cm.
+   \\[E_{max} = \\frac{2kQ}{3\\sqrt3\\,R^2} = 1{,}38\\cdot10^{4}\\ \\text{V/m}\\]` },
+ { g:'Problema 3', id:'3c', p:1.5, cas:'MT03-C4 Moto con l\'energia + MT03-C3 E = 0 non implica V = 0',
+   sol:`\\(V(0) = kQ/R = 3596\\) V, \\(V(2R) = kQ/(\\sqrt5R) = 1608\\) V.
+   \\[T = (-q)[V(2R) - V(0)] = (-2\\cdot10^{-9})(1608 - 3596) = 3{,}98\\cdot10^{-6}\\ \\text{J}\\]
+   \\(v = \\sqrt{2T/m} = 0{,}20\\) m/s. La particella negativa è attratta verso l'anello (verso V più alto).<br>
+   In O: E = 0 (simmetria) ma <b>V = 3,6 kV ≠ 0</b>. E dipende da come V varia lì vicino, V dal campo lungo tutto il percorso fino all'infinito.` },
+ { g:'Problema 3', id:'3d', p:1.5, cas:'MT01-C8 Anello: comportamento vicino al centro + oscillazione (Fisica 1, come il dipolo in MT04-C6)',
+   sol:`Per \\(|z| \\ll R\\): \\(E_z \\approx \\dfrac{kQ}{R^3}z\\). Forza sulla carica −q: \\(F_z = -\\dfrac{kqQ}{R^3}z\\): una forza di richiamo proporzionale allo spostamento, come una molla ⇒ moto armonico.
+   \\[\\omega = \\sqrt{\\frac{kqQ}{mR^3}} = 1{,}90\\ \\text{rad/s}, \\qquad T = \\frac{2\\pi}{\\omega} = 3{,}3\\ \\text{s}\\]` },
+ { g:'Orale', id:'o1', p:2.5, cas:'MT02-C1 Angolo solido e flusso + MT02-C2 dimostrazione di Gauss',
+   sol:`Deve esserci (0,5 ciascuno): ① enunciato \\(\\Phi = q_{int}/\\varepsilon_0\\) per superficie chiusa ② flusso di una carica attraverso dA = \\(\\frac{q}{4\\pi\\varepsilon_0}d\\Omega\\) (dA cos θ / r²) ③ angolo solido totale 4π ⇒ \\(q/\\varepsilon_0\\) ④ carica esterna: ogni cono taglia la superficie due volte con flussi opposti ⇒ 0 ⑤ flusso nullo ≠ campo nullo (esempio: carica esterna, il campo c'è ma entra ed esce).` },
+ { g:'Orale', id:'o2', p:2.5, cas:'MT03-C1 Lavoro della forza di Coulomb + MT03-C3 E = 0 / V = 0 (frase d\'esame)',
+   sol:`① \\(dL = \\vec F\\cdot d\\vec l = F\\,dr\\) (conta solo lo spostamento radiale) ② \\(L = kq_1q_2(1/r_A - 1/r_B)\\): dipende solo dagli estremi ⇒ conservativa ③ \\(U = kq_1q_2/r\\) con U(∞) = 0 ④ E = 0 ⇏ V = 0: centro dell'anello, dentro un guscio carico ⑤ V = 0 ⇏ E = 0: baricentro di (q, q, −2q), piano equatoriale del dipolo; motivo: E locale (derivate), V globale.` },
+ { g:'Orale', id:'o3', p:2.5, cas:'MT04-C2 Potenziale del dipolo + MT04-C5 energia ed equilibrio + MT04-C6 coppia in campo uniforme',
+   sol:`① \\(V = \\frac{q}{4\\pi\\varepsilon_0}\\frac{r_- - r_+}{r_+r_-}\\) ② δ ≪ r: \\(r_- - r_+ \\approx \\delta\\cos\\theta\\), \\(r_+r_- \\approx r^2\\) ⇒ \\(V = \\frac{\\vec p\\cdot\\hat r}{4\\pi\\varepsilon_0 r^2}\\) ③ campo uniforme: forze uguali e opposte ⇒ non trasla ④ coppia \\(\\vec\\tau = \\vec p\\times\\vec E\\) (indipendente dal polo) ⇒ ruota ⑤ \\(U = -\\vec p\\cdot\\vec E\\): minimo per p ∥ E ⇒ equilibrio stabile (Fisica 1), antiparallelo instabile; attorno allo stabile oscilla.` },
+ { g:'Orale', id:'o4', p:2.5, cas:'MT03-C10 Rotore, Stokes, Maxwell dell\'elettrostatica + MT02-C9 divergenza e Gauss locale',
+   sol:`① \\(\\oint\\vec E\\cdot d\\vec A = q/\\varepsilon_0\\) e \\(\\oint\\vec E\\cdot d\\vec l = 0\\) ② forma locale \\(\\nabla\\cdot\\vec E = \\rho/\\varepsilon_0\\), \\(\\nabla\\times\\vec E = 0\\) ③ teorema della divergenza (flusso ↔ integrale della divergenza sul volume) ④ teorema di Stokes (circuitazione ↔ flusso del rotore) ⑤ rotore nullo = campo conservativo: il lavoro su un giro chiuso è zero, esiste V con \\(\\vec E = -\\nabla V\\); le linee di E non si chiudono su sé stesse.` }
+];
+const TIPI = [['', '— tipo di errore —'], ['T', 'Teoria'], ['R', 'Riconoscere il tipo'], ['C', 'Calcolo']];
+const KEY = 'fisica2:' + PROVA;
+let st = { punti:{}, tipo:{}, fine:null, fineOrale:null, aperta:false };
+try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const salva = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+
+// ---------- linguette ----------
+const tabs = [...document.querySelectorAll('nav.tabs button')];
+function mostra(t) {
+  tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.t === t));
+  document.querySelectorAll('section.tab').forEach(s => s.classList.toggle('on', s.id === t));
+  window.scrollTo(0, 0);
+}
+tabs.forEach(b => b.onclick = () => mostra(b.dataset.t));
+document.querySelectorAll('[data-vai]').forEach(b => b.onclick = () => mostra(b.dataset.vai));
+
+// ---------- timer ----------
+const elT = document.getElementById('timer');
+function avvia(minuti, campo) { st[campo] = Date.now() + minuti * 60000; salva(); tick(); }
+document.getElementById('avvia').onclick = () => { avvia(95, 'fine'); mostra('scritto'); };
+document.getElementById('avviaOrale').onclick = () => { avvia(35, 'fineOrale'); mostra('orale'); };
+function tick() {
+  const fine = st.fineOrale && st.fineOrale > (st.fine || 0) ? st.fineOrale : st.fine;
+  if (!fine) { elT.textContent = '--:--'; return; }
+  const resto = Math.round((fine - Date.now()) / 1000);
+  if (resto <= 0) {
+    elT.textContent = 'tempo!'; elT.classList.add('fine');
+    if (fine === st.fineOrale) apri();
+    return;
+  }
+  elT.classList.remove('fine');
+  elT.textContent = String(Math.floor(resto / 60)).padStart(2, '0') + ':' + String(resto % 60).padStart(2, '0');
+  document.getElementById('statoTimer').textContent = fine === st.fineOrale ? 'Orale in corso.' : 'Scritto in corso: allo scadere fai 5′ di pausa e poi avvia l\'orale.';
+}
+setInterval(tick, 1000); tick();
+
+// ---------- correzione ----------
+document.getElementById('hoFinito').onclick = () => { if (confirm('Aprire la correzione? Da qui in poi vedi le soluzioni.')) { apri(); mostra('corr'); } };
+function apri() {
+  if (!st.aperta) { st.aperta = true; salva(); }
+  document.getElementById('bloccata').hidden = true;
+  const c = document.getElementById('corrCorpo');
+  if (!c.hidden) return;
+  c.hidden = false;
+  disegna();
+}
+function disegna() {
+  const box = document.getElementById('voci');
+  let html = '', gruppo = '';
+  VOCI.forEach(v => {
+    if (v.g !== gruppo) { if (gruppo) html += '</div>'; gruppo = v.g; html += `<div class="card"><h2>${v.g}</h2>`; }
+    const opz = TIPI.map(([k, t]) => `<option value="${k}" ${st.tipo[v.id] === k ? 'selected' : ''}>${t}</option>`).join('');
+    html += `<div class="voce"><div class="tit"><span>${v.id}</span><span class="punti">max ${String(v.p).replace('.', ',')}</span></div>
+      <span class="cas">${v.cas}</span><div class="sol">${v.sol}</div>
+      <div class="ctrl"><label>punti <input type="number" min="0" max="${v.p}" step="0.5" data-id="${v.id}" value="${st.punti[v.id] ?? ''}"></label>
+      <select data-tipo="${v.id}">${opz}</select></div></div>`;
+  });
+  html += '</div>';
+  box.innerHTML = html;
+  box.querySelectorAll('input[data-id]').forEach(i => i.oninput = () => {
+    const v = VOCI.find(x => x.id === i.dataset.id);
+    let n = parseFloat(i.value.replace(',', '.'));
+    if (isNaN(n)) delete st.punti[v.id]; else st.punti[v.id] = Math.max(0, Math.min(v.p, n));
+    salva(); riepilogo();
+  });
+  box.querySelectorAll('select[data-tipo]').forEach(s => s.onchange = () => { st.tipo[s.dataset.tipo] = s.value; salva(); riepilogo(); });
+  riepilogo();
+  if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([box]);
+}
+function riepilogo() {
+  const tot = VOCI.reduce((s, v) => s + (st.punti[v.id] || 0), 0);
+  const fatti = VOCI.filter(v => st.punti[v.id] !== undefined).length;
+  const perse = { T: 0, R: 0, C: 0 }, cas = { T: [], R: [], C: [] };
+  VOCI.forEach(v => {
+    const t = st.tipo[v.id];
+    if (t && perse[t] !== undefined) { perse[t] += v.p - (st.punti[v.id] || 0); cas[t].push(v.id); }
+  });
+  const voto = Math.round(tot * 2) / 2;
+  const ok = voto >= 18;
+  const lode = voto >= 30 ? ' e lode' : '';
+  const testo = `Prova 1 Elettrostatica nel vuoto: ${String(voto).replace('.', ',')}/30${lode} (${fatti}/${VOCI.length} voci corrette). ` +
+    `Punti persi per teoria ${perse.T}, riconoscere il tipo ${perse.R}, calcolo ${perse.C}. ` +
+    `Voci: T ${cas.T.join(' ') || '-'} · R ${cas.R.join(' ') || '-'} · C ${cas.C.join(' ') || '-'}.`;
+  document.getElementById('riepilogo').innerHTML = `
+    <h2>Voto</h2>
+    <div class="big ${fatti === VOCI.length ? (ok ? 'esito-ok' : 'esito-no') : ''}">${String(voto).replace('.', ',')}/30${lode}</div>
+    <p class="totale">${fatti < VOCI.length ? `Mancano ${VOCI.length - fatti} voci da correggere.` : ok ? '✅ Superata (≥ 18).' : '❌ Non superata: domenica di riserva 29/12 sugli errori, lo dici a Francesco, 20 € in beneficenza oggi.'}</p>
+    <table class="gr"><tr><th>Tipo di errore</th><th>Punti persi</th><th>Voci</th><th>Recupero mirato</th></tr>
+    <tr><td>Teoria</td><td>${perse.T}</td><td>${cas.T.join(', ') || '–'}</td><td>rileggi la parte della dispensa e rifai la scheda del prof a libro chiuso</td></tr>
+    <tr><td>Riconoscere il tipo</td><td>${perse.R}</td><td>${cas.R.join(', ') || '–'}</td><td>carte «esercizio lampo» di quella casistica, tutte, due giorni di fila</td></tr>
+    <tr><td>Calcolo</td><td>${perse.C}</td><td>${cas.C.join(', ') || '–'}</td><td>rifai solo il conto, poi 2 esercizi simili della scheda di autoverifica</td></tr></table>
+    <h3>Griglia</h3>
+    <table class="gr"><tr><th>Parte</th><th>Punti</th></tr>
+    <tr><td>Problema 1 (Coulomb, baricentro, energia, dipolo, moto)</td><td>7</td></tr>
+    <tr><td>Problema 2 (sfera ρ ∝ r, Gauss, V a zone, protone, dipolo)</td><td>7</td></tr>
+    <tr><td>Problema 3 (anello: V, E, massimo, moto, oscillazioni)</td><td>6</td></tr>
+    <tr><td>Orale (4 domande × 2,5)</td><td>10</td></tr>
+    <tr><td><b>Totale</b></td><td><b>30</b></td></tr></table>
+    <p class="nota">Lode: 30 pieno con tutte le giustificazioni di segni e versi, e orale senza esitazioni.</p>
+    <p><button class="btn" id="copia">Copia il risultato</button> <span class="nota">e incollalo a Claude: aggiorna il registro.</span></p>`;
+  document.getElementById('copia').onclick = () => navigator.clipboard.writeText(testo).then(() => alert('Copiato.'));
+}
+if (st.aperta) apri();
+</script>
+</body></html>

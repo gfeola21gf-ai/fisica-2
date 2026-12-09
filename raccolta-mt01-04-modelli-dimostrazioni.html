@@ -1,0 +1,1162 @@
+<meta charset="utf-8">
+<title>Raccolta MT01-04 · modelli e dimostrazioni</title>
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icona-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7a1d30">
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js" defer></script>
+<style>
+/* Layout: una colonna da quaderno di studio (max ~68ch), blocchi etichettati come nel metodo dell'utente, laboratori a tutta colonna.
+   Tema unico chiaro, per scelta dell'utente: leggibile anche con il telefono in modalità scura. */
+:root {
+  --paper: #f5f7fa;
+  --card: #ffffff;
+  --ink: #18202e;
+  --muted: #5a6477;
+  --rule: #d8dee8;
+  --accent: #0f6e66;
+  --accent-soft: #e2f1ef;
+  --pos: #c43d2c;
+  --neg: #2563c9;
+  --formal: #eef1f7;
+  --warn: #9a5b00;
+  --warn-soft: #fbf1e1;
+  --f-body: "Literata", Georgia, "Times New Roman", serif;
+  --f-label: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--f-body); font-size: 17px; line-height: 1.62;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 64px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: 2.1rem; font-weight: 600; }
+h2 { font-size: 1.35rem; font-weight: 600; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; }
+section { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 16px; }
+.part { display: flex; flex-direction: column; gap: 36px; padding-top: 28px; border-top: 2px solid var(--ink); scroll-margin-top: 12px; }
+.part-head { display: flex; flex-direction: column; gap: 8px; }
+.part-n { font-family: var(--f-mono); font-size: .9rem; color: var(--accent); }
+.level { font-family: var(--f-label); font-size: .75rem; letter-spacing: .05em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+.eyebrow, .tag, .chip, summary, .btn, .readout dt, .step-n, nav a, .level {
+  font-family: var(--f-label); letter-spacing: .04em;
+}
+.eyebrow { font-size: .8rem; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.sub { color: var(--muted); }
+.tag {
+  align-self: flex-start; font-size: .72rem; text-transform: uppercase; font-weight: 600;
+  padding: 2px 8px; border-radius: 3px; background: var(--accent-soft); color: var(--accent);
+}
+.chip { font-size: .72rem; font-weight: 600; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; }
+.chip.lez { border-color: var(--accent); color: var(--accent); }
+ul, ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+.formal { background: var(--formal); border-left: 3px solid var(--ink); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.warnbox { background: var(--warn-soft); border-left: 3px solid var(--warn); padding: 14px 18px; }
+.warnbox li::marker { color: var(--warn); }
+/* Scheda del Dossier: prova sul quaderno, poi confronto con il professore */
+.scheda { border: 1.5px solid var(--rule); border-left: 4px solid var(--accent, #2f5d8a); border-radius: 8px; padding: 14px 18px; }
+.scheda .s-id { font-weight: 700; }
+.scheda .s-try { background: var(--warn-soft); padding: 8px 12px; border-radius: 6px; }
+.scheda details { margin-top: 8px; }
+.scheda .s-check li { list-style: "☐  "; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding-block: 2px; }
+nav ol { list-style: none; padding: 0; gap: 0; border-top: 1px solid var(--rule); }
+nav li { border-bottom: 1px solid var(--rule); }
+nav a { display: flex; gap: 12px; align-items: baseline; padding: 9px 2px; color: var(--ink); text-decoration: none; font-size: .95rem; }
+nav a:hover { color: var(--accent); }
+nav a span:first-child { font-family: var(--f-mono); color: var(--accent); min-width: 1.6em; }
+nav a span:nth-child(2) { flex: 1; min-width: 0; }
+nav a span:last-child { color: var(--muted); font-size: .78rem; white-space: nowrap; }
+.cover { list-style: none; padding: 0; gap: 8px; }
+.cover li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.cover li > span:first-child { flex: 1 1 16rem; min-width: 0; }
+.cover .grp { font-family: var(--f-label); font-weight: 600; font-size: .85rem; color: var(--muted); border: 0; padding: 8px 0 0; letter-spacing: .03em; }
+.chain { counter-reset: c; list-style: none; padding: 0; gap: 10px; }
+.chain li { counter-increment: c; display: grid; grid-template-columns: 1.8em 1fr; gap: 8px; }
+.chain li::before { content: counter(c); font-family: var(--f-mono); color: var(--accent); }
+.chain li > div { min-width: 0; }
+.step { display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.step-n { font-size: .78rem; text-transform: uppercase; color: var(--muted); font-weight: 600; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.why { color: var(--muted); font-size: .95rem; }
+.why b { color: var(--accent); font-family: var(--f-label); font-weight: 600; letter-spacing: .03em; }
+details { border: 1px solid var(--rule); border-radius: 6px; background: var(--card); }
+summary { cursor: pointer; padding: 12px 14px; font-weight: 600; font-size: .95rem; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "▸ "; color: var(--accent); }
+details[open] summary::before { content: "▾ "; }
+details > div { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 8px; }
+.links { list-style: none; padding: 0; gap: 10px; }
+.links li { display: grid; grid-template-columns: 5em 1fr; gap: 10px; }
+.links li > span:first-child { font-family: var(--f-label); font-size: .8rem; color: var(--accent); font-weight: 600; padding-top: .2em; }
+.links li > div { min-width: 0; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--f-label); font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+/* formulario finale */
+.fcard { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 14px; display: flex; flex-direction: column; gap: 4px; }
+.f-name { font-family: var(--f-label); font-size: .85rem; font-weight: 600; color: var(--accent); letter-spacing: .02em; }
+.f-eq { overflow-x: auto; transition: filter .2s; }
+.f-note { font-size: .88rem; color: var(--muted); }
+#formulario.quiz .f-eq { filter: blur(8px); cursor: pointer; }
+#formulario.quiz .f-eq.show { filter: none; }
+/* laboratori */
+.lab { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.lab canvas { width: 100%; height: auto; max-width: 100%; touch-action: none; border-radius: 4px; display: block; }
+#cv, #c2 { cursor: crosshair; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.controls label { font-family: var(--f-label); font-size: .85rem; color: var(--muted); display: flex; gap: 8px; align-items: center; flex: 1 1 14rem; min-width: 0; }
+.controls label.check { flex: 0 0 auto; }
+.controls input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }
+.controls input[type=checkbox] { accent-color: var(--accent); width: 1.1em; height: 1.1em; }
+.btn { font-size: .85rem; font-weight: 600; padding: 6px 12px; border-radius: 4px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
+.btn:hover { background: var(--accent-soft); }
+.btn.on { background: var(--accent); color: var(--card); }
+.btn:focus-visible, summary:focus-visible, input:focus-visible, nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 8px 16px; margin: 0; }
+.readout div { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dotted var(--rule); padding-bottom: 3px; }
+.readout dt { font-size: .82rem; color: var(--muted); }
+.readout dd { margin: 0; font-family: var(--f-mono); font-size: .88rem; font-variant-numeric: tabular-nums; }
+.readout .err dd { color: var(--accent); font-weight: 500; }
+.state { font-family: var(--f-label); font-weight: 600; color: var(--accent); }
+.legend { font-family: var(--f-label); font-size: .8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.dot { display: inline-block; width: .8em; height: .8em; border-radius: 50%; vertical-align: -1px; margin-right: 4px; }
+.flow { display: flex; flex-direction: column; gap: 6px; }
+.flow div { display: grid; grid-template-columns: 9.5em 1fr; gap: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+.flow div > span:first-child { font-family: var(--f-label); font-weight: 600; font-size: .88rem; }
+.flow div > span:last-child { min-width: 0; }
+.task { background: var(--card); border: 1px solid var(--ink); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+/* Avanzamento: piccolo riquadro fisso in basso a destra, uguale su ogni schermo (scelta dell'utente). */
+.rail { position: fixed; z-index: 5; right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  width: 9rem; display: flex; flex-direction: column; gap: 5px; padding: 6px 10px 8px; border-radius: 8px;
+  background: var(--card); border: 1px solid var(--rule); box-shadow: 0 2px 8px rgb(24 32 46 / .10);
+  font-family: var(--f-label); letter-spacing: .03em; font-size: .72rem; color: var(--muted); }
+.rail-pct { display: flex; gap: 6px; align-items: baseline; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rail-pct b { color: var(--accent); font-size: .9rem; font-weight: 600; }
+.vbar { position: relative; height: 4px; border-radius: 2px; background: var(--rule); overflow: hidden; }
+.vbar .fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 2px; background: var(--accent); transition: width .4s ease; }
+.vbar .read, .rail-list { display: none; }
+@media (prefers-reduced-motion: reduce) { .vbar .fill { transition: none; } }
+.done { align-self: flex-start; font-family: var(--f-label); font-size: .9rem; font-weight: 600; letter-spacing: .03em; padding: 9px 16px; border-radius: 6px; border: 1.5px solid var(--accent); background: var(--card); color: var(--accent); cursor: pointer; }
+.done:hover { background: var(--accent-soft); }
+.done.is-done { background: var(--accent); color: var(--card); }
+.done:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+footer { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 30rem) {
+  body { font-size: 16px; }
+  h1 { font-size: 1.7rem; }
+  .flow div, .links li { grid-template-columns: 1fr; gap: 2px; }
+}
+/* ===== Modalità libro: pagine fisse da sfogliare (Mac e iPad). Due pagine affiancate su schermo largo, una su schermo stretto. ===== */
+html { height: 100%; font-size: var(--fs, 16px); }
+body { height: 100%; overflow: hidden; padding: 0; font-size: calc(var(--fs, 16px) * 1.06); }
+.sheet { position: fixed; z-index: 1; top: calc(env(safe-area-inset-top, 0px) + 14px); bottom: calc(env(safe-area-inset-bottom, 0px) + 66px);
+  left: 50%; transform: translateX(-50%); width: min(1320px, calc(100vw - 28px)); box-sizing: border-box; padding: 28px 36px;
+  background: var(--card); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 6px 24px rgb(24 32 46 / .08); }
+.sheet main { display: block; max-width: none; margin: 0; height: 100%; overflow: hidden; column-fill: auto; column-rule: 1px solid var(--rule); touch-action: pinch-zoom; }
+.sheet header { display: block !important; }
+.sheet .part, .sheet section, .sheet .part-head { display: block; }
+.sheet main > * { margin: 0; }
+.sheet main > * + * { margin-top: 30px; }
+.sheet .part > * + * { margin-top: 26px; }
+.sheet section > * + *, .sheet header > * + *, .sheet .part-head > * + * { margin-top: 12px; }
+.sheet .part { break-before: column; border-top: 0; padding-top: 0; }
+.sheet .part-head { border-bottom: 2px solid var(--ink); padding-bottom: 12px; }
+.sheet h2, .sheet h3, .sheet .tag, .sheet .part-head, .sheet .step-n { break-after: avoid; }
+.sheet .formal, .sheet figure, .sheet .lab, .sheet details, .sheet .task, .sheet .warnbox, .sheet .tbl, .sheet mjx-container[display="true"],
+.sheet .fcard, .sheet .chain li, .sheet .cover li, .sheet .links li, .sheet .flow > div, .sheet .done, .sheet nav li { break-inside: avoid; }
+.sheet .lab canvas { margin: 0 auto; }
+.sheet .tag { display: table; }
+.toolbar { position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px max(12px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+  font-family: var(--f-label); letter-spacing: .03em; background: var(--paper); }
+.tb-btn { height: 40px; min-width: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--rule); background: var(--card); color: var(--ink);
+  font-family: var(--f-label); font-size: 14px; font-weight: 600; cursor: pointer; }
+.tb-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.tb-btn:disabled { opacity: .35; cursor: default; }
+.tb-btn.arrow { font-size: 20px; color: var(--accent); min-width: 52px; }
+.tb-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#pgNum { min-width: 10em; text-align: center; font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tb-sep { width: 1px; height: 26px; background: var(--rule); margin: 0 4px; }
+.toolbar .rail { position: static; width: auto; padding: 0; border: 0; background: none; box-shadow: none; flex-direction: row; align-items: center; gap: 8px; }
+.toolbar .rail-pct { font-size: 12px; }
+.toolbar .rail-pct b { font-size: 14px; }
+.toolbar .vbar { width: 56px; }
+/* ===================== STILE v2 (approvato 27/11/2026) ===================== */
+:root {
+  --c-def: #2557b8;  --c-def-soft: #eaf0fb;
+  --c-img: #7346b8;  --c-img-soft: #f2ecfa;
+  --c-fun: #1d7a46;  --c-fun-soft: #e7f4ec;
+  --c-ris: #a87900;  --c-ris-soft: #fff4cc;
+  --c-trap: #bf5a0c; --c-trap-soft: #fdeedd;
+  --c-prof: #b8322a; --c-prof-soft: #fbe8e6;
+  --c-calc: #4a5568;
+}
+/* titoli più netti */
+.sheet h2 { font-family: var(--f-label); font-size: 2.1rem; line-height: 1.1; letter-spacing: .01em; }
+.sheet h3 { font-family: var(--f-label); font-size: 1.25rem; }
+/* meno cornici: via la riga tra le colonne e la cornice del libro più leggera */
+
+.sheet { box-shadow: 0 4px 18px rgb(24 32 46 / .06); }
+/* pagina di apertura della parte */
+.sheet .part-head { border-bottom: 0; padding: 18% 0 18px; }
+.sheet .part-head .part-n { font-size: 1.1rem; }
+.sheet .part-head .level { font-size: .8rem; }
+.sheet .part > section:first-of-type { break-after: column; font-size: 1.25rem; line-height: 1.5;
+  border-left: 5px solid var(--accent); padding: 6px 0 6px 18px; }
+/* niente blocchi spezzati tra due pagine */
+.sheet p, .sheet li, .sheet .step, .sheet .newbox, .sheet .box-ris, .sheet .box-prof, .sheet figure, .sheet .scheda > p { break-inside: avoid; }
+/* blocchi colorati: etichetta colorata + filo a sinistra; sfondo solo dove serve */
+.sheet section.b { border-left: 4px solid var(--bc); padding-left: 16px; }
+.sheet section.b > .tag { background: var(--bs); color: var(--bc); }
+section.b-def { --bc: var(--c-def); --bs: var(--c-def-soft); }
+section.b-def .formal { background: var(--c-def-soft); border-left: 0; }
+section.b-img { --bc: var(--c-img); --bs: var(--c-img-soft); }
+section.b-fun { --bc: var(--c-fun); --bs: var(--c-fun-soft); }
+section.b-fun .chain li::before { color: var(--c-fun); }
+section.b-calc { --bc: var(--c-calc); --bs: #eef0f4; }
+section.b-trap { --bc: var(--c-trap); --bs: var(--c-trap-soft); }
+section.b-trap .warnbox { background: var(--c-trap-soft); border-left: 0; }
+section.b-q { --bc: #3b4cca; --bs: #eceefc; }
+section.b-link { --bc: #0f6e66; --bs: #e2f1ef; }
+/* risultato da ricordare */
+.box-ris { background: var(--c-ris-soft); border: 2px solid var(--c-ris); border-radius: 10px; padding: 16px 18px; text-align: center; }
+.box-ris .t { font-family: var(--f-label); font-weight: 600; color: var(--c-ris); letter-spacing: .05em; text-transform: uppercase; font-size: .8rem; }
+.box-ris mjx-container { font-size: 125%; }
+/* detto dal prof */
+.box-prof { background: var(--c-prof-soft); border-left: 5px solid var(--c-prof); border-radius: 6px; padding: 12px 16px; }
+.box-prof .t { font-family: var(--f-label); font-weight: 600; color: var(--c-prof); font-size: .85rem; letter-spacing: .04em; }
+.box-prof q { font-style: italic; }
+/* scheda: più evidente */
+.scheda { border: 2px solid var(--accent); border-left-width: 6px; background: #fbfdfd; }
+section.b-scheda { --bc: var(--accent); --bs: var(--accent-soft); border-left: 0 !important; padding-left: 0 !important; }
+.scheda .step { border-top: 1px solid var(--rule); padding-top: 12px; margin-top: 12px; }
+.scheda .step p + p, .scheda .step ul { margin-top: 8px; }
+.esito { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; font-family: var(--f-label); font-size: .9rem; }
+.esito button { border: 1.5px solid var(--rule); background: var(--card); border-radius: 18px; padding: 5px 12px; cursor: pointer; font: inherit; }
+.esito button.on { border-color: var(--ink); background: var(--ink); color: var(--card); }
+
+
+
+.sheet section.b-extra { --bc: #0f6e66; --bs: #e2f1ef; border-left: 4px solid var(--bc); padding-left: 16px; }
+.sheet section.b-extra > .tag { background: var(--bs); color: var(--bc); }
+.xbadge { font-family: var(--f-label); font-size: .7rem; font-weight: 600; color: #fff; background: #0f6e66; border-radius: 10px; padding: 2px 8px; }
+section.b-orale { --bc: var(--c-prof); --bs: var(--c-prof-soft); }
+section.b-orale .q { font-size: 1.12rem; font-style: italic; }
+.tempo { font-family: var(--f-label); font-size: .95rem; background: #f1f3f7; border-radius: 8px; padding: 10px 14px; break-inside: avoid; }
+.tempo input { width: 4.5em; font: inherit; padding: 3px 6px; border: 1.5px solid var(--rule); border-radius: 6px; }
+.tempo .nota { display: block; color: var(--muted); font-size: .78rem; margin-top: 4px; }
+
+/* 1. titoli dei passi visibili */
+.scheda .step-n { display: block; font-size: 1.05rem; text-transform: none; letter-spacing: .01em; color: var(--accent); font-weight: 600; }
+/* 2. le etichette a inizio paragrafo (Il ragionamento, L'idea…) sempre uguali e colorate */
+.scheda .step > p > b:first-child { font-family: var(--f-label); color: var(--accent); letter-spacing: .02em; }
+/* 3. il risultato di ogni passo in un riquadro chiaro */
+.scheda .step > mjx-container[display="true"]:last-of-type { background: #f4f6fa; border-radius: 8px; padding: 8px 6px; }
+/* 5. via le etichette di aggiornamento */
+.chip.new { display: none; }
+/* 6. interlinea un po' più ampia e formule in riga leggibili */
+.sheet main { line-height: 1.68; }
+.sheet mjx-container:not([display]) { font-size: 106%; }
+
+/* === schede «da studiare» e box «Detto dal prof» (27/11/2026) === */
+:root { --c-prof: #b8322a; --c-prof-soft: #fbe8e6; }
+.box-prof { background: var(--c-prof-soft); border-left: 5px solid var(--c-prof); border-radius: 6px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+.box-prof .t { font-family: var(--f-label); font-weight: 600; color: var(--c-prof); font-size: .85rem; letter-spacing: .04em; }
+.box-prof q { font-style: italic; }
+.box-prof p > b:first-child { font-family: var(--f-label); color: var(--c-prof); font-weight: 600; }
+section.b-scheda > .tag { background: var(--accent-soft); color: var(--accent); }
+.scheda { border: 2px solid var(--accent); border-left-width: 6px; background: #fbfdfd; display: flex; flex-direction: column; gap: 10px; }
+.scheda .step { border-top: 1px solid var(--rule); padding-top: 12px; margin-top: 4px; gap: 8px; }
+.scheda .step-n { display: block; font-size: 1.05rem; text-transform: none; letter-spacing: .01em; color: var(--accent); font-weight: 600; }
+.scheda .step > p > b:first-child { font-family: var(--f-label); color: var(--accent); letter-spacing: .02em; }
+.scheda .step > mjx-container[display="true"]:last-of-type { background: #f4f6fa; border-radius: 8px; padding: 8px 6px; }
+.scheda .step ul { padding-left: 1.2em; }
+.scheda mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+@media (max-width: 1300px) { .scheda mjx-container[display="true"] { font-size: 90%; } }
+.sheet .scheda .step > p, .sheet .scheda .step > ul, .sheet .box-prof, .sheet .scheda mjx-container[display="true"] { break-inside: avoid; }
+.esito { display: flex; gap: 8px; margin-top: 4px; flex-wrap: wrap; align-items: center; font-family: var(--f-label); font-size: .9rem; }
+.esito button { border: 1.5px solid var(--rule); background: var(--card); border-radius: 18px; padding: 5px 12px; cursor: pointer; font: inherit; }
+.esito button.on { border-color: var(--ink); background: var(--ink); color: var(--card); }
+
+/* salvataggio nel cloud (Supabase, tabella fisica2_dati) */
+#bCloud { min-width: 40px; }
+#bCloud.ok { color: var(--accent); border-color: var(--accent); }
+dialog#dlgCloud { border: 1px solid var(--rule); border-radius: 12px; padding: 20px 22px; max-width: 22rem; font-family: var(--f-label); color: var(--ink); }
+dialog#dlgCloud::backdrop { background: rgb(24 32 46 / .35); }
+dialog#dlgCloud form { display: flex; flex-direction: column; gap: 10px; }
+dialog#dlgCloud input { font: inherit; font-size: 16px; padding: 8px 10px; border: 1.5px solid var(--rule); border-radius: 8px; }
+dialog#dlgCloud .riga { display: flex; gap: 8px; justify-content: flex-end; }
+dialog#dlgCloud .msg { font-size: .85rem; color: var(--muted); min-height: 1.2em; }
+.sheet .task { break-inside: auto; }
+.sheet .task > figure, .sheet .task > p { break-inside: avoid; }
+
+/* ---- raccolta modelli e dimostrazioni (9/12/2026) ---- */
+section.b-voce { --bc: #1d7a4a; --bs: #e3f3ea; }
+section.b-voce.b-D { --bc: #3b4cca; --bs: #eceefc; }
+.v-tit { font-size: 1.12rem; margin: .2em 0 .4em; line-height: 1.3; }
+.v-n { display: inline-block; min-width: 1.6em; padding: 0 .35em; margin-right: .25em; border-radius: 6px; background: var(--bc); color: #fff;
+  font-family: var(--f-label); font-size: .9rem; text-align: center; }
+.logica .eti, .elenco .eti { font-family: var(--f-label); font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: .3em 0 .1em; }
+.logica ol { margin: .2em 0 .5em; padding-left: 1.3em; }
+.logica li { margin: .3em 0; }
+.elenco ol { margin: .2em 0 .6em; padding-left: 1.6em; font-size: .95rem; }
+.elenco a { color: inherit; text-decoration: none; border-bottom: 1px dotted var(--rule); }
+details.svolg > summary .fonte { font-weight: 400; color: var(--muted); font-size: .85em; }
+.b-voce .nota, #quadro .nota { font-size: .88rem; color: var(--muted); }
+</style>
+
+<div class="sheet">
+<main>
+
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <span class="eyebrow">Elettrostatica nel vuoto · MT01-MT04 · Lezioni 2-12 · Raccolta per la mappa mentale e per il ripasso</span>
+    <h1>Modelli e dimostrazioni</h1>
+    <p class="sub">Tutti i modelli e le dimostrazioni svolti a lezione, nell'ordine delle lezioni: 41 voci (12 dimostrazioni, 29 modelli). Per ognuno il titolo, i passaggi logici (il perché di ogni passo: da qui fai la mappa mentale), il risultato e lo svolgimento completo, chiuso finché non lo apri. Tempo: circa 5 h 28 se le ripassi tutte (~8 min a voce).</p>
+  </header>
+
+  <aside class="rail" id="prog" aria-label="Avanzamento">
+    <div class="rail-pct"><b id="pgPct">0%</b><span id="pgMin"></span></div>
+    <div class="rail-body">
+      <div class="vbar" aria-hidden="true"><div class="read" id="pgRead"></div><div class="fill" id="pgFill"></div></div>
+      <ol class="rail-list" id="pgList"></ol>
+    </div>
+  </aside>
+
+  <nav aria-label="Indice">
+    <ol>
+      <li><a href="#quadro"><span>·</span><span>Come si usa la raccolta</span><span>3 min</span></a></li>
+      <li><a href="#s1"><span>1</span><span>MT01 · Principi: Coulomb, campo, distribuzioni continue</span><span>64 min</span></a></li><li><a href="#s2"><span>2</span><span>MT02 · Angolo solido, Gauss, divergenza</span><span>104 min</span></a></li><li><a href="#s3"><span>3</span><span>MT03 · Energia, potenziale, Maxwell</span><span>96 min</span></a></li><li><a href="#s4"><span>4</span><span>MT04 · Il dipolo</span><span>32 min</span></a></li><li><a href="#s5"><span>5</span><span>Lez. 12 · Esercitazione (prof. Paoloni) · MT03</span><span>32 min</span></a></li>
+    </ol>
+  </nav>
+
+  <section id="quadro" data-part="Come si usa">
+    <span class="tag">Come si usa</span>
+    <h2>Una voce = un ramo della mappa</h2>
+    <ol>
+      <li><b>Leggi il titolo</b> e prova a dire a voce i passaggi, prima di guardarli.</li>
+      <li><b>Passaggi logici</b>: sono aperti. Ogni riga ha in grassetto il passo e dopo il trattino il <i>perché</i>. Le parole in grassetto sono le parole chiave per i rami della tua mappa alla Buzan.</li>
+      <li><b>Svolgimento completo del prof</b>: è chiuso. Aprilo solo se un passaggio non ti torna o per scriverlo nel Dossier.</li>
+      <li><b>Lo sai ripetere?</b> Segna ✅ ⚠️ ❌: le voci con ⚠️ e ❌ sono il ripasso della volta dopo.</li>
+    </ol>
+    <p>Le stesse voci sono anche <b>carte per il ripasso</b> (davanti il titolo, dietro i passaggi logici): pagina «Carte dimostrazioni MT01-04» nella biblioteca.</p>
+    <p class="nota">Fonti: registrazioni delle lez. 2-11 (passaggi del prof, in ordine), schede della dispensa MT04 per il dipolo, la tua mappa per la lez. 12 (esercitazione del prof. Paoloni, senza video). Gli esercizi «d'esame» non svolti come modello a lezione sono nelle schede di autoverifica.</p>
+  </section>
+<div class="part" id="s1" data-part="1 · MT01 Principi"><div class="part-head"><span class="part-n">1 / 5</span><h2>MT01 · Principi: Coulomb, campo, distribuzioni continue</h2><span class="level">lez. 2-4 · 8 voci (1 D, 7 M) · 64 minuti</span></div><div class="elenco"><p class="eti">In questa parte</p><ol start="1"><li><a href="#v1">D · Forza di Coulomb in componenti e sovrapposizione</a></li><li><a href="#v2">M · Tre cariche ai vertici di un triangolo equilatero: forza su q₃ (es. 2.1)</a></li><li><a href="#v3">M · Tre cariche al triangolo: campo nel baricentro (es. 3.1)</a></li><li><a href="#v4">M · Sbarretta λ uniforme: campo sul prolungamento (es. 3.2)</a></li><li><a href="#v5">M · Filo infinito: campo a distanza d (coppie simmetriche, integrale in θ)</a></li><li><a href="#v6">M · Filo finito: campo in un punto dell'asse di simmetria</a></li><li><a href="#v7">M · Anello carico: campo sull'asse</a></li><li><a href="#v8">M · Disco carico: campo sull'asse e limite dello strato infinito</a></li></ol></div><section class="b b-voce b-D" id="v1"><span class="tag">Dimostrazione · MT01 · lez. 2, min 22-52</span><h3 class="v-tit"><span class="v-n">1</span> Forza di Coulomb in componenti e sovrapposizione</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Sistema di coordinate</b> — serve per rappresentare i vettori con numeri (componenti).</li><li><b>Vettore posizione relativa</b> \(\vec r_{12} = \vec r_1 - \vec r_2\) — la forza su \(q_1\) è diretta lungo la congiungente, da 2 verso 1.</li><li><b>Coseni direttori</b> \((x_1-x_2)/r_{12}\) — proiettano il modulo sugli assi: un'equazione vettoriale = tre scalari.</li><li><b>Sovrapposizione</b> — con più cariche si sommano le forze come vettori, cioè componente per componente (mai i moduli).</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ F_{12,x} = \frac{q_1q_2}{4\pi\varepsilon_0 r_{12}^2}\,\frac{x_1-x_2}{r_{12}} \]\[ F_x^{tot} = \sum_j F_{1j,x} \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · La legge vettoriale</span><p><b>Il ragionamento.</b> Convenzione del prof: \(\vec F_{12}\) è la forza su \(q_1\) dovuta a \(q_2\); \(\hat r_{12}\) va da 2 a 1.</p>\[ \vec F_{12} = \frac{q_1q_2}{4\pi\varepsilon_0\,r_{12}^2}\,\hat r_{12}, \qquad \hat r_{12} = \frac{\vec r_1-\vec r_2}{|\vec r_1-\vec r_2|} \]</div><div class="step"><span class="step-n">Passo 2 · Il modulo della distanza</span><p><b>Il ragionamento.</b> Teorema di Pitagora in tre dimensioni sulle differenze delle coordinate.</p>\[ r_{12} = \sqrt{(x_1-x_2)^2+(y_1-y_2)^2+(z_1-z_2)^2} \]</div><div class="step"><span class="step-n">Passo 3 · Le componenti</span><p><b>Il ragionamento.</b> La componente x di un versore è il coseno dell'angolo con l'asse x: \(\cos\theta_x = (x_1-x_2)/r_{12}\).</p>\[\begin{aligned}
+F_{12,x} &amp;= |\vec F_{12}|\cos\theta_x \\[1pt] &amp;\qquad {\small\color{gray}{\text{(proiezione su x)}}} \\[9pt]
+ &amp;= \frac{q_1q_2}{4\pi\varepsilon_0 r_{12}^2}\cdot\frac{x_1-x_2}{r_{12}} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(coseno direttore)}}} \\[9pt]
+F_{12,y} &amp;= \frac{q_1q_2}{4\pi\varepsilon_0 r_{12}^2}\cdot\frac{y_1-y_2}{r_{12}} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(idem per y (e per z))}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 4 · Più cariche: sovrapposizione</span><p><b>Il ragionamento.</b> Ogni carica agisce come se le altre non ci fossero; la componente x della somma è la somma delle componenti x.</p>\[\begin{aligned}
+\vec F_1 &amp;= \sum_{j\ne1}\vec F_{1j} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(principio di sovrapposizione)}}} \\[9pt]
+F_{1,x} &amp;= \sum_{j\ne1}\frac{q_1q_j}{4\pi\varepsilon_0 r_{1j}^2}\cdot\frac{x_1-x_j}{r_{1j}} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(componente per componente)}}}
+\end{aligned}\]</div></div></div></details><div class="esito" data-id="rac0104-v1">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v2"><span class="tag">Modello · MT01 · lez. 2, min 55-68</span><h3 class="v-tit"><span class="v-n">2</span> Tre cariche ai vertici di un triangolo equilatero: forza su q₃ (es. 2.1)</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Coordinate nel piano delle cariche</b>, con \(q_1, q_2\) sulla base e \(q_3\) in alto — la figura è simmetrica rispetto all'asse y.</li><li><b>Due forze di uguale modulo</b> \(kq^2/l^2\) — stesse cariche, stessa distanza l.</li><li><b>Componenti x opposte</b> — per simmetria si elidono.</li><li><b>Componenti y concordi</b> — si sommano: \(2F\sin 60°\).</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ \vec F_3 = \sqrt3\,\frac{q^2}{4\pi\varepsilon_0\,l^2}\,\hat j \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Geometria</span><p><b>Il ragionamento.</b> Lato l, \(q_1 = q_2 = q_3 = q\) (1 μC). \(q_1 = (-l/2, 0)\), \(q_2 = (l/2, 0)\), \(q_3 = (0, \tfrac{\sqrt3}{2}l)\): ogni coppia è a distanza l.</p></div><div class="step"><span class="step-n">Passo 2 · I due moduli</span><p><b>Il ragionamento.</b> Coulomb per ciascuna coppia.</p>\[ |\vec F_{31}| = |\vec F_{32}| = \frac{q^2}{4\pi\varepsilon_0 l^2} \equiv F \]</div><div class="step"><span class="step-n">Passo 3 · Componenti</span><p><b>Il ragionamento.</b> Ogni forza è repulsiva, lungo il lato, inclinata di 60° sull'orizzontale.</p>\[\begin{aligned}
+F_{31,x} &amp;= F\cos60° = +\tfrac12F \\[1pt] &amp;\qquad {\small\color{gray}{\text{(da q₁ verso q₃: verso destra)}}} \\[9pt]
+F_{32,x} &amp;= -F\cos60° = -\tfrac12F \\[1pt] &amp;\qquad {\small\color{gray}{\text{(da q₂ verso q₃: verso sinistra)}}} \\[9pt]
+F_{3,x} &amp;= 0 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(si elidono)}}} \\[9pt]
+F_{3,y} &amp;= 2F\sin60° = \sqrt3\,F \\[1pt] &amp;\qquad {\small\color{gray}{\text{(si sommano)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 4 · Numeri</span><p><b>Il ragionamento.</b> Con q = 1 μC e l = 1 m.</p>\[ F_3 = \sqrt3\cdot 9\cdot10^9\cdot\frac{(10^{-6})^2}{1^2} \approx 1{,}6\cdot10^{-2}\ \text{N} \]</div></div></div></details><div class="esito" data-id="rac0104-v2">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v3"><span class="tag">Modello · MT01 · lez. 3, min 37-51</span><h3 class="v-tit"><span class="v-n">3</span> Tre cariche al triangolo: campo nel baricentro (es. 3.1)</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Prima la simmetria</b> — il baricentro «vede» tre cariche uguali alla stessa distanza, a 120° l'una dall'altra: ci si aspetta E = 0.</li><li><b>Distanza dal baricentro</b> \(\tfrac23 h = l/\sqrt3\) — tre campi di uguale modulo.</li><li><b>Componenti</b> — ognuna è ≠ 0, ma le somme \(E_x\) ed \(E_y\) sono nulle; \(E_z = 0\) perché tutto sta nel piano.</li><li><b>Conferma col calcolo</b> — la simmetria dà il risultato atteso, il calcolo lo verifica.</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ \vec E(\text{baricentro}) = 0 \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Distanza</span><p><b>Il ragionamento.</b> Altezza \(h = \tfrac{\sqrt3}{2}l\); il baricentro sta a \(\tfrac23 h\) dal vertice.</p>\[\begin{aligned}
+r &amp;= \tfrac23\cdot\tfrac{\sqrt3}{2}l = \frac{l}{\sqrt3} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(baricentro a 2/3 dell'altezza)}}} \\[9pt]
+|\vec E_i| &amp;= \frac{q}{4\pi\varepsilon_0 r^2} = \frac{3q}{4\pi\varepsilon_0 l^2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(r² = l²/3)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Le direzioni</span><p><b>Il ragionamento.</b> Ogni campo esce dalla sua carica (q > 0): da \(q_1\) in basso a sinistra il campo punta a 30° sopra l'orizzontale verso destra, da \(q_2\) a 30° verso sinistra, da \(q_3\) verso il basso.</p>\[\begin{aligned}
+E_x &amp;= E\cos30° - E\cos30° + 0 = 0 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(componenti x)}}} \\[9pt]
+E_y &amp;= E\sin30° + E\sin30° - E = 0 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(sin 30° = 1/2)}}} \\[9pt]
+E_z &amp;= 0 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(tutto nel piano)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 3 · Compito lasciato dal prof</span><p><b>Il ragionamento.</b> Rifare nel punto medio di un lato: lì i campi delle due cariche del lato si elidono e resta solo quello della terza.</p></div></div></div></details><div class="esito" data-id="rac0104-v3">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v4"><span class="tag">Modello · MT01 · lez. 3, min 72-86 · lez. 4, min 0-5</span><h3 class="v-tit"><span class="v-n">4</span> Sbarretta λ uniforme: campo sul prolungamento (es. 3.2)</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Elemento dq = λ dx</b> — la sbarretta è una somma di cariche puntiformi.</li><li><b>Tutti i dE sono paralleli</b> all'asse — P sta sul prolungamento: \(E_y = E_z = 0\) (cos 90°), resta un solo integrale.</li><li><b>Distanza variabile</b> \(d + L - x\) — dipende dalla posizione dell'elemento.</li><li><b>Sostituzione</b> \(\xi = d + L - x\) con gli estremi aggiornati — integrale di \(1/\xi^2\).</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ E_x = \frac{\lambda}{4\pi\varepsilon_0}\left(\frac1d - \frac1{d+L}\right) = \frac{\lambda L}{4\pi\varepsilon_0\,d(d+L)} \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Impostazione</span><p><b>Il ragionamento.</b> Sbarretta da x = 0 a x = L; P sull'asse x a distanza d dall'estremo, cioè in x = L + d.</p>\[ dE_x = \frac{\lambda\,dx}{4\pi\varepsilon_0\,(d+L-x)^2}, \qquad dE_y = dE_z = 0 \]</div><div class="step"><span class="step-n">Passo 2 · Cambio di variabile</span><p><b>Il ragionamento.</b> Se cambio variabile devo cambiare anche gli estremi.</p>\[\begin{aligned}
+\xi &amp;= d+L-x \;\Rightarrow\; d\xi = -dx \\[1pt] &amp;\qquad {\small\color{gray}{\text{(sostituzione)}}} \\[9pt]
+x = 0 &amp;= \xi = d+L;\quad x = L \Rightarrow \xi = d \\[1pt] &amp;\qquad {\small\color{gray}{\text{(nuovi estremi)}}} \\[9pt]
+E_x &amp;= \frac{\lambda}{4\pi\varepsilon_0}\int_{d+L}^{d}\frac{-d\xi}{\xi^2} = \frac{\lambda}{4\pi\varepsilon_0}\int_{d}^{d+L}\frac{d\xi}{\xi^2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(il segno − scambia gli estremi)}}} \\[9pt]
+ &amp;= \frac{\lambda}{4\pi\varepsilon_0}\left[-\frac1\xi\right]_d^{d+L} = \frac{\lambda}{4\pi\varepsilon_0}\left(\frac1d - \frac1{d+L}\right) \\[1pt] &amp;\qquad {\small\color{gray}{\text{(primitiva di 1/ξ²)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 3 · Controlli</span><p><b>Il ragionamento.</b> Se λ &lt; 0 il campo cambia verso. Molto lontano (d ≫ L) torna il campo di una carica puntiforme \(Q = \lambda L\).</p>\[ d \gg L:\quad E_x \approx \frac{\lambda L}{4\pi\varepsilon_0 d^2} = \frac{Q}{4\pi\varepsilon_0 d^2} \]</div></div></div></details><div class="esito" data-id="rac0104-v4">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v5"><span class="tag">Modello · MT01 · lez. 4, min 13-33</span><h3 class="v-tit"><span class="v-n">5</span> Filo infinito: campo a distanza d (coppie simmetriche, integrale in θ)</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Coppie di elementi simmetrici</b> rispetto al piede della perpendicolare — le componenti parallele al filo si elidono: resta solo quella perpendicolare.</li><li><b>Contributo di una coppia</b> \(2\,dE\cos\theta\).</li><li><b>Geometria</b> \(dl = r\,d\theta/\cos\theta\), \(r = d/\cos\theta\) — tutto in funzione dell'unica variabile θ.</li><li><b>θ da 0 a π/2</b> — le coppie coprono già tutto il filo (non fino a π!).</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ E = \frac{\lambda}{2\pi\varepsilon_0\,d}\ \ \text{radiale, uscente se } \lambda > 0 \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · La coppia</span><p><b>Il ragionamento.</b> Due elementi dl alla stessa distanza r da P, simmetrici: stessi moduli, componenti lungo il filo opposte.</p>\[\begin{aligned}
+dE_1 = dE_2 &amp;= \frac{\lambda\,dl}{4\pi\varepsilon_0 r^2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(Coulomb per dq = λdl)}}} \\[9pt]
+dE_\perp &amp;= 2\,dE\cos\theta \\[1pt] &amp;\qquad {\small\color{gray}{\text{(le componenti parallele si elidono)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Una sola variabile</span><p><b>Il ragionamento.</b> θ = angolo tra la perpendicolare e la congiungente; l = distanza dell'elemento dal piede.</p>\[\begin{aligned}
+l &amp;= d\tan\theta \;\Rightarrow\; dl = \frac{d\,d\theta}{\cos^2\theta} = \frac{r\,d\theta}{\cos\theta} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(derivata di tan θ, con r = d/cos θ)}}} \\[9pt]
+dE_\perp &amp;= 2\,\frac{\lambda}{4\pi\varepsilon_0 r^2}\cdot\frac{r\,d\theta}{\cos\theta}\cdot\cos\theta = \frac{2\lambda\,d\theta}{4\pi\varepsilon_0 r} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(semplifico cos θ)}}} \\[9pt]
+ &amp;= \frac{2\lambda\cos\theta\,d\theta}{4\pi\varepsilon_0 d} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(sostituisco 1/r = cos θ / d)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 3 · Integrale</span><p><b>Il ragionamento.</b> Le coppie coprono tutto il filo per θ da 0 a π/2.</p>\[\begin{aligned}
+E &amp;= \frac{2\lambda}{4\pi\varepsilon_0 d}\int_0^{\pi/2}\cos\theta\,d\theta = \frac{2\lambda}{4\pi\varepsilon_0 d}\cdot 1 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(primitiva sin θ)}}} \\[9pt]
+ &amp;= \frac{\lambda}{2\pi\varepsilon_0 d} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(semplifico)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 4 · Verso</span><p><b>Il ragionamento.</b> Uscente se λ > 0, entrante se λ &lt; 0; simmetria radiale attorno al filo (vale se d è molto minore della lunghezza).</p></div></div></div></details><div class="esito" data-id="rac0104-v5">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v6"><span class="tag">Modello · MT01 · lez. 4, min 33-37</span><h3 class="v-tit"><span class="v-n">6</span> Filo finito: campo in un punto dell'asse di simmetria</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Stesso metodo del filo infinito</b> — P sull'asse, le coppie simmetriche esistono ancora.</li><li><b>Cambia solo l'estremo</b>: θ arriva ad \(\alpha_1 = \arctan\frac{l/2}{d}\), l'angolo sotto cui si vede la metà del filo.</li><li><b>Se P non è sull'asse</b> le due parti sono diverse: le coppie non bastano, si sommano i singoli elementi (componenti x e y).</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ E = \frac{\lambda}{2\pi\varepsilon_0 d}\sin\alpha_1 = \frac{\lambda}{2\pi\varepsilon_0 d}\cdot\frac{l/2}{\sqrt{d^2 + l^2/4}} \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Integrale</span><p><b>Il ragionamento.</b> Stessa \(dE_\perp\) del filo infinito.</p>\[\begin{aligned}
+E &amp;= \frac{2\lambda}{4\pi\varepsilon_0 d}\int_0^{\alpha_1}\cos\theta\,d\theta = \frac{\lambda}{2\pi\varepsilon_0 d}\sin\alpha_1 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(primitiva sin θ)}}} \\[9pt]
+\sin\alpha_1 &amp;= \frac{l/2}{\sqrt{d^2+l^2/4}} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(cateto opposto / ipotenusa)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Controllo</span><p><b>Il ragionamento.</b> Filo lunghissimo: \(\alpha_1 \to \pi/2\), \(\sin\alpha_1 \to 1\) e torna il filo infinito.</p></div></div></div></details><div class="esito" data-id="rac0104-v6">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v7"><span class="tag">Modello · MT01 · lez. 4, min 41-55</span><h3 class="v-tit"><span class="v-n">7</span> Anello carico: campo sull'asse</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>λ = Q/2πR</b> — carica distribuita uniformemente sulla circonferenza.</li><li><b>Coppie diametralmente opposte</b> — le componenti trasversali si elidono: resta la componente lungo l'asse.</li><li><b>Tutti gli elementi alla stessa distanza</b> \(\sqrt{d^2+R^2}\) e allo stesso angolo — l'integrale è solo la somma delle cariche.</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ E = \frac{Q\,d}{4\pi\varepsilon_0\,(d^2+R^2)^{3/2}}\ \ \text{lungo l'asse} \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Elemento</span><p><b>Il ragionamento.</b> Ogni dq vede P alla distanza \(r = \sqrt{d^2+R^2}\); il coseno dell'angolo con l'asse è \(d/r\).</p>\[\begin{aligned}
+dE_{asse} &amp;= \frac{dq}{4\pi\varepsilon_0 r^2}\cdot\frac{d}{r} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(proiezione sull'asse)}}} \\[9pt]
+ &amp;= \frac{d\,dq}{4\pi\varepsilon_0 (d^2+R^2)^{3/2}} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(r³ = (d²+R²)³ᐟ²)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Integrale</span><p><b>Il ragionamento.</b> d ed R sono costanti: si integra solo dq.</p>\[\begin{aligned}
+E &amp;= \frac{d}{4\pi\varepsilon_0 (d^2+R^2)^{3/2}}\int dq = \frac{Q\,d}{4\pi\varepsilon_0 (d^2+R^2)^{3/2}} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(∫dq = Q)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 3 · Controlli</span><p><b>Il ragionamento.</b> Nel centro (d = 0) E = 0; molto lontano \(E \to Q/4\pi\varepsilon_0 d^2\), come una carica puntiforme.</p></div></div></div></details><div class="esito" data-id="rac0104-v7">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v8"><span class="tag">Modello · MT01 · lez. 4, min 57-72</span><h3 class="v-tit"><span class="v-n">8</span> Disco carico: campo sull'asse e limite dello strato infinito</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Disco = somma di anelli</b> di raggio r e spessore dr — riuso il risultato dell'anello.</li><li><b>dq = σ·2πr dr</b> — area della corona circolare sottile.</li><li><b>Sostituzione</b> \(u = d^2 + r^2\), aggiornando gli estremi — integrale di \(u^{-3/2}\).</li><li><b>Raggio → ∞</b> — strato singolo: \(\sigma/2\varepsilon_0\), uguale a ogni distanza.</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ E = \frac{\sigma}{2\varepsilon_0}\left(1 - \frac{d}{\sqrt{d^2+\rho^2}}\right) \xrightarrow{\rho\to\infty} \frac{\sigma}{2\varepsilon_0} \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · L'anello elementare</span><p><b>Il ragionamento.</b> Disco di raggio ρ, σ = Q/πρ². Anello tra r e r + dr.</p>\[ dE = \frac{d\cdot\sigma\,2\pi r\,dr}{4\pi\varepsilon_0\,(d^2+r^2)^{3/2}} = \frac{\sigma d}{2\varepsilon_0}\cdot\frac{r\,dr}{(d^2+r^2)^{3/2}} \]</div><div class="step"><span class="step-n">Passo 2 · Sostituzione</span><p><b>Il ragionamento.</b> Se cambio la variabile devo cambiare gli estremi.</p>\[\begin{aligned}
+u &amp;= d^2+r^2 \;\Rightarrow\; du = 2r\,dr \\[1pt] &amp;\qquad {\small\color{gray}{\text{(sostituzione)}}} \\[9pt]
+r: 0\to\rho &amp;= u: d^2 \to d^2+\rho^2 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(nuovi estremi)}}} \\[9pt]
+E &amp;= \frac{\sigma d}{4\varepsilon_0}\int_{d^2}^{d^2+\rho^2}u^{-3/2}\,du = \frac{\sigma d}{4\varepsilon_0}\left[-2u^{-1/2}\right]_{d^2}^{d^2+\rho^2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(r dr = du/2)}}} \\[9pt]
+ &amp;= \frac{\sigma d}{2\varepsilon_0}\left(\frac1d - \frac1{\sqrt{d^2+\rho^2}}\right) = \frac{\sigma}{2\varepsilon_0}\left(1 - \frac{d}{\sqrt{d^2+\rho^2}}\right) \\[1pt] &amp;\qquad {\small\color{gray}{\text{(raccolgo 1/d)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 3 · Strato singolo</span><p><b>Il ragionamento.</b> Disco grandissimo rispetto a d: la frazione va a zero.</p>\[ \rho \gg d:\quad E = \frac{\sigma}{2\varepsilon_0}\ \ \perp \text{ allo strato, indipendente da } d \]</div></div></div></details><div class="esito" data-id="rac0104-v8">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><div class="tempo">⏱ Stima <b>64 min</b> · tu: <input type="number" min="0" step="5" inputmode="numeric" data-id="rac0104-s1" aria-label="Minuti impiegati"> min</div><button class="done" data-sec="s1" data-min="64" type="button">Segna “1 · MT01 Principi” come fatto</button></div>
+<div class="part" id="s2" data-part="2 · MT02 Gauss"><div class="part-head"><span class="part-n">2 / 5</span><h2>MT02 · Angolo solido, Gauss, divergenza</h2><span class="level">lez. 4-7 · 13 voci (3 D, 10 M) · 104 minuti</span></div><div class="elenco"><p class="eti">In questa parte</p><ol start="9"><li><a href="#v9">D · Angolo solido e «angolo solido giro» 4π</a></li><li><a href="#v10">D · Teorema di Gauss (via angolo solido)</a></li><li><a href="#v11">M · Carica puntiforme con Gauss</a></li><li><a href="#v12">M · Filo infinito con Gauss</a></li><li><a href="#v13">M · Strato singolo σ con Gauss</a></li><li><a href="#v14">M · Doppio strato +σ, −σ</a></li><li><a href="#v15">M · Sfera con ρ uniforme: campo dentro e fuori</a></li><li><a href="#v16">M · Sfera con ρ = kr (non uniforme): gusci infinitesimi</a></li><li><a href="#v17">M · Guscio sferico σ uniforme</a></li><li><a href="#v18">M · Cilindro indefinito con ρ uniforme</a></li><li><a href="#v19">D · Teorema della divergenza → Gauss in forma locale</a></li><li><a href="#v20">M · Campo E = kx² î: carica nel parallelepipedo, globale e locale (es. 7.1)</a></li><li><a href="#v21">M · Divergenza del campo della sfera ρ: fuori e dentro (es. 7.2)</a></li></ol></div><section class="b b-voce b-D" id="v9"><span class="tag">Dimostrazione · MT02 · lez. 4, min 72-86</span><h3 class="v-tit"><span class="v-n">9</span> Angolo solido e «angolo solido giro» 4π</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Angolo solido</b> = angolo piano ruotato attorno a un asse (un cono): \(\Omega = A_\perp/r^2\), adimensionale (steradiante).</li><li><b>Superficie inclinata</b> di θ: conta solo la parte perpendicolare, \(A_\perp = A\cos\theta\).</li><li><b>Sfera vista dal centro</b>: tutta la superficie è ⊥ al raggio ⇒ \(\Omega = 4\pi R^2/R^2 = 4\pi\).</li><li><b>Da qualsiasi punto interno</b> a qualsiasi superficie chiusa: sempre 4π (enunciato, non dimostrato).</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ d\Omega = \frac{dA\cos\theta}{r^2} \]\[ \oint d\Omega = 4\pi \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Definizione</span><p><b>Il ragionamento.</b> Come l'angolo piano è arco/raggio, l'angolo solido è area perpendicolare/raggio².</p>\[\begin{aligned}
+d\Omega &amp;= \frac{dA_\perp}{r^2} = \frac{dA\cos\theta}{r^2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(A⊥ = A cos θ)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Sfera dal centro</span><p><b>Il ragionamento.</b> Ogni elemento della sfera è perpendicolare al raggio (cos θ = 1) e a distanza R.</p>\[\begin{aligned}
+\Omega &amp;= \oint\frac{dA}{R^2} = \frac{1}{R^2}\oint dA \\[1pt] &amp;\qquad {\small\color{gray}{\text{(R costante)}}} \\[9pt]
+ &amp;= \frac{4\pi R^2}{R^2} = 4\pi \\[1pt] &amp;\qquad {\small\color{gray}{\text{(area della sfera)}}}
+\end{aligned}\]</div></div></div></details><div class="esito" data-id="rac0104-v9">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-D" id="v10"><span class="tag">Dimostrazione · MT02 · lez. 5, min 14-46</span><h3 class="v-tit"><span class="v-n">10</span> Teorema di Gauss (via angolo solido)</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Flusso di una carica puntiforme</b> attraverso una superficie chiusa qualsiasi: \(\hat r\cdot\hat n\,dS/r^2\) è proprio \(d\Omega\).</li><li><b>Sommo gli angoli solidi</b>: da dentro valgono 4π ⇒ \(\Phi = q/\varepsilon_0\), qualunque forma abbia la superficie.</li><li><b>Più cariche</b>: il flusso della somma è la somma dei flussi ⇒ somma algebrica delle cariche interne.</li><li><b>Verifica</b>: sfera centrata sulla carica (cos θ = 1); oppure le linee: deformare la superficie non cambia quante ne escono.</li><li><b>Carica esterna</b>: ogni cono dΩ taglia la superficie due volte, con −dΩ ed +dΩ ⇒ flusso nullo.</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ \Phi(\vec E) = \oint_S \vec E\cdot\hat n\,dS = \frac{q_{int}}{\varepsilon_0} \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Flusso elementare</span><p><b>Il ragionamento.</b> Il campo della carica è radiale; il prodotto scalare con la normale proietta dS sulla direzione ⊥ al raggio.</p>\[\begin{aligned}
+d\Phi &amp;= \vec E\cdot\hat n\,dS = \frac{q}{4\pi\varepsilon_0}\,\frac{\hat r\cdot\hat n\,dS}{r^2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(campo di q)}}} \\[9pt]
+ &amp;= \frac{q}{4\pi\varepsilon_0}\,\frac{dS_\perp}{r^2} = \frac{q}{4\pi\varepsilon_0}\,d\Omega \\[1pt] &amp;\qquad {\small\color{gray}{\text{(definizione di dΩ)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Carica interna</span><p><b>Il ragionamento.</b> Dall'interno l'angolo solido totale è 4π, qualunque sia la superficie.</p>\[\begin{aligned}
+\Phi &amp;= \frac{q}{4\pi\varepsilon_0}\oint d\Omega = \frac{q}{4\pi\varepsilon_0}\cdot4\pi = \frac{q}{\varepsilon_0} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(angolo solido giro)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 3 · Più cariche</span><p><b>Il ragionamento.</b> Sovrapposizione: il campo è la somma dei campi, il flusso è lineare.</p>\[ \Phi = \sum_j \frac{q_j}{\varepsilon_0}\quad\text{(somma algebrica delle cariche interne)} \]</div><div class="step"><span class="step-n">Passo 4 · Verifica col caso semplice</span><p><b>Il ragionamento.</b> Sfera di raggio R centrata sulla carica: E costante e parallelo a n̂.</p>\[\begin{aligned}
+\Phi &amp;= E\cdot4\pi R^2 = \frac{q}{4\pi\varepsilon_0R^2}\cdot4\pi R^2 = \frac{q}{\varepsilon_0} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(cos θ = 1)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 5 · Carica esterna</span><p><b>Il ragionamento.</b> Un cono dΩ con vertice nella carica entra nella superficie e poi esce: dove entra cos θ &lt; 0 (−dΩ), dove esce cos θ > 0 (+dΩ).</p>\[ d\Phi_{entrata} + d\Phi_{uscita} = \frac{q}{4\pi\varepsilon_0}(-d\Omega + d\Omega) = 0 \;\Rightarrow\; \Phi = 0 \]</div><div class="step"><span class="step-n">Passo 6 · Attenzione</span><p><b>Il ragionamento.</b> Flusso nullo non vuol dire campo nullo. Il risultato dipende dalla legge \(1/r^2\) (vale anche per la gravità).</p></div></div></div></details><div class="esito" data-id="rac0104-v10">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v11"><span class="tag">Modello · MT02 · lez. 5, min 56-64</span><h3 class="v-tit"><span class="v-n">11</span> Carica puntiforme con Gauss</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Simmetria sferica</b> ⇒ campo radiale: direzione e verso li dà la simmetria, non Gauss.</li><li><b>Gaussiana sferica</b> concentrica: su di essa E è costante e parallelo alla normale.</li><li><b>Gauss dà solo il modulo</b>: \(E\cdot4\pi r^2 = q/\varepsilon_0\).</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ E = \frac{q}{4\pi\varepsilon_0 r^2}\,\hat r \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Simmetria</span><p><b>Il ragionamento.</b> Ruotando attorno alla carica nulla cambia: il campo può solo essere radiale e dipendere da r.</p></div><div class="step"><span class="step-n">Passo 2 · Gauss</span><p><b>Il ragionamento.</b> Gaussiana sferica di raggio r.</p>\[\begin{aligned}
+\oint\vec E\cdot\hat n\,dS &amp;= E(r)\cdot4\pi r^2 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(E costante sulla sfera)}}} \\[9pt]
+E(r) &amp;= \frac{q}{4\pi\varepsilon_0 r^2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(= q/ε₀, risolvo)}}}
+\end{aligned}\]</div></div></div></details><div class="esito" data-id="rac0104-v11">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v12"><span class="tag">Modello · MT02 · lez. 5, min 65-76</span><h3 class="v-tit"><span class="v-n">12</span> Filo infinito con Gauss</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Simmetria cilindrica</b> ⇒ E radiale, uguale a pari distanza dal filo.</li><li><b>Gaussiana cilindrica</b> coassiale, raggio d e lunghezza l: sulle basi il flusso è nullo (90°), conta solo la superficie laterale.</li><li><b>Carica interna λl</b> ⇒ in una riga lo stesso risultato del «calcolo infinito» della lez. 4.</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ E = \frac{\lambda}{2\pi\varepsilon_0 d}\,\hat r \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Flusso</span><p><b>Il ragionamento.</b> Basi: E parallelo alla superficie, cos 90° = 0. Laterale: E ∥ n̂ e costante.</p>\[\begin{aligned}
+\Phi &amp;= E\cdot2\pi d\,l \\[1pt] &amp;\qquad {\small\color{gray}{\text{(solo la superficie laterale)}}} \\[9pt]
+ &amp;= \frac{\lambda l}{\varepsilon_0} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(carica interna)}}} \\[9pt]
+E &amp;= \frac{\lambda}{2\pi\varepsilon_0 d} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(semplifico l)}}}
+\end{aligned}\]</div></div></div></details><div class="esito" data-id="rac0104-v12">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v13"><span class="tag">Modello · MT02 · lez. 5, min 76-86</span><h3 class="v-tit"><span class="v-n">13</span> Strato singolo σ con Gauss</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Simmetria piana</b> ⇒ E perpendicolare al piano e indipendente dalla distanza (il piano è uguale ovunque).</li><li><b>Parallelepipedo (o cilindro) a cavallo</b> dello strato: flusso solo dalle due basi, uscente da entrambi i lati.</li><li><b>Carica interna σA</b> ⇒ \(2EA = \sigma A/\varepsilon_0\).</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ E = \frac{\sigma}{2\varepsilon_0}\ \ \perp\text{ al piano, uscente da entrambi i lati se }\sigma>0 \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Gauss</span><p><b>Il ragionamento.</b> Basi di area A ai due lati, facce laterali parallele al campo.</p>\[\begin{aligned}
+\Phi &amp;= EA + EA = 2EA \\[1pt] &amp;\qquad {\small\color{gray}{\text{(due basi)}}} \\[9pt]
+ &amp;= \frac{\sigma A}{\varepsilon_0} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(carica interna)}}} \\[9pt]
+E &amp;= \frac{\sigma}{2\varepsilon_0} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(semplifico A)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Confronto</span><p><b>Il ragionamento.</b> Guarda caso, lo stesso risultato del disco con raggio → ∞.</p></div></div></div></details><div class="esito" data-id="rac0104-v13">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v14"><span class="tag">Modello · MT02 · lez. 6, min 3-10</span><h3 class="v-tit"><span class="v-n">14</span> Doppio strato +σ, −σ</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Sovrapposizione</b> di due strati singoli: ciascuno dà σ/2ε₀ da entrambi i lati.</li><li><b>Fuori</b> i due campi hanno verso opposto ⇒ si elidono.</li><li><b>Dentro</b> hanno lo stesso verso (dal + al −) ⇒ si sommano: σ/ε₀.</li><li><b>Vale anche per strati finiti</b> molto vicini: è la base del condensatore piano.</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ E_{dentro} = \frac{\sigma}{\varepsilon_0}\ \ \text{(dal + al −)}, \]\[ E_{fuori} = 0 \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Tre zone</span><p><b>Il ragionamento.</b> +σ: campo uscente da entrambi i lati; −σ: campo entrante da entrambi i lati.</p>\[\begin{aligned}
+E_{sinistra} &amp;= \frac{\sigma}{2\varepsilon_0} - \frac{\sigma}{2\varepsilon_0} = 0 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(versi opposti)}}} \\[9pt]
+E_{in\ mezzo} &amp;= \frac{\sigma}{2\varepsilon_0} + \frac{\sigma}{2\varepsilon_0} = \frac{\sigma}{\varepsilon_0} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(stesso verso)}}} \\[9pt]
+E_{destra} &amp;= 0 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(versi opposti)}}}
+\end{aligned}\]</div></div></div></details><div class="esito" data-id="rac0104-v14">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v15"><span class="tag">Modello · MT02 · lez. 6, min 10-26</span><h3 class="v-tit"><span class="v-n">15</span> Sfera con ρ uniforme: campo dentro e fuori</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Simmetria sferica</b> ⇒ campo radiale; gaussiana sferica concentrica di raggio r.</li><li><b>Dentro (r &lt; R)</b>: conta solo la carica nella sfera di raggio r, \(\rho\tfrac43\pi r^3\) ⇒ E cresce con r.</li><li><b>Fuori (r ≥ R)</b>: c'è tutta la carica Q ⇒ come una carica puntiforme nel centro (equivalenza).</li><li><b>Grafico</b>: lineare fino a R, poi \(1/r^2\); continuo in R.</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ E = \frac{\rho\,r}{3\varepsilon_0}\ (r&lt;R), \]\[ E = \frac{Q}{4\pi\varepsilon_0 r^2}\ (r\ge R) \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Dentro</span><p><b>Il ragionamento.</b> La carica interna cresce come r³, la superficie come r².</p>\[\begin{aligned}
+E\cdot4\pi r^2 &amp;= \frac{1}{\varepsilon_0}\,\rho\,\frac43\pi r^3 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(Gauss)}}} \\[9pt]
+E &amp;= \frac{\rho\,r}{3\varepsilon_0} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(divido per 4πr²)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Fuori</span><p><b>Il ragionamento.</b> La gaussiana racchiude tutta la carica.</p>\[\begin{aligned}
+E\cdot4\pi r^2 &amp;= \frac{Q}{\varepsilon_0},\quad Q = \rho\,\tfrac43\pi R^3 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(Gauss)}}} \\[9pt]
+E &amp;= \frac{Q}{4\pi\varepsilon_0 r^2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(divido)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 3 · Continuità in R</span><p><b>Il ragionamento.</b> Le due formule danno lo stesso valore sulla superficie.</p>\[ \frac{\rho R}{3\varepsilon_0} = \frac{\rho\frac43\pi R^3}{4\pi\varepsilon_0 R^2}\ \checkmark \]</div></div></div></details><div class="esito" data-id="rac0104-v15">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v16"><span class="tag">Modello · MT02 · lez. 6, min 26-33</span><h3 class="v-tit"><span class="v-n">16</span> Sfera con ρ = kr (non uniforme): gusci infinitesimi</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Stessa simmetria</b> ⇒ stessa gaussiana sferica.</li><li><b>La carica interna non è ρ·volume</b>: ρ cambia con r ⇒ si integra.</li><li><b>Volume elementare = guscio</b> \(4\pi r^2dr\): dentro il guscio r è costante, quindi lo è anche ρ.</li><li><b>Dentro</b> E cresce come \(r^2\); fuori come una carica puntiforme con \(Q = \pi kR^4\).</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ q(r) = \pi k r^4,\quad E = \frac{k r^2}{4\varepsilon_0}\ (r&lt;R), \quad E = \frac{kR^4}{4\varepsilon_0 r^2}\ (r\ge R) \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Carica interna</span><p><b>Il ragionamento.</b> Bisogna scegliere un volume elementare dove la coordinata r resta costante: il guscio sferico.</p>\[\begin{aligned}
+dq &amp;= \rho(r)\,4\pi r^2\,dr = 4\pi k\,r^3\,dr \\[1pt] &amp;\qquad {\small\color{gray}{\text{(guscio di spessore dr)}}} \\[9pt]
+q(r) &amp;= \int_0^r 4\pi k\,r'^3\,dr' = \pi k\,r^4 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(primitiva r⁴/4)}}} \\[9pt]
+Q &amp;= \pi k R^4 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(r = R)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Gauss</span><p><b>Il ragionamento.</b> Dentro e fuori.</p>\[\begin{aligned}
+E\cdot4\pi r^2 &amp;= \frac{\pi k r^4}{\varepsilon_0} \Rightarrow E = \frac{k r^2}{4\varepsilon_0} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(r &lt; R)}}} \\[9pt]
+E\cdot4\pi r^2 &amp;= \frac{\pi k R^4}{\varepsilon_0} \Rightarrow E = \frac{kR^4}{4\varepsilon_0 r^2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(r ≥ R)}}}
+\end{aligned}\]</div></div></div></details><div class="esito" data-id="rac0104-v16">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v17"><span class="tag">Modello · MT02 · lez. 6, min 33-43</span><h3 class="v-tit"><span class="v-n">17</span> Guscio sferico σ uniforme</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Gaussiana interna</b>: nessuna carica dentro ⇒ flusso nullo; con la simmetria sferica ⇒ E = 0 dentro.</li><li><b>Perché fisicamente</b>: da un punto interno, due elementi opposti visti sotto lo stesso dΩ hanno cariche \(\sigma r_1^2d\Omega\) e \(\sigma r_2^2d\Omega\): i loro campi sono uguali e opposti.</li><li><b>Fuori</b>: come la sfera piena e come la carica puntiforme.</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ E = 0\ (r&lt;R), \]\[ E = \frac{Q}{4\pi\varepsilon_0 r^2}\ (r>R),\quad Q = 4\pi R^2\sigma \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Dentro con Gauss</span>\[\begin{aligned}
+E\cdot4\pi r^2 &amp;= \frac{0}{\varepsilon_0} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(nessuna carica interna)}}} \\[9pt]
+E &amp;= 0 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(simmetria sferica: E uguale su tutta la gaussiana)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · La spiegazione con dΩ</span><p><b>Il ragionamento.</b> Il cono dΩ dal punto P taglia il guscio in due elementi, a distanze \(r_1\) e \(r_2\).</p>\[\begin{aligned}
+dE_1 &amp;= \frac{\sigma r_1^2\,d\Omega}{4\pi\varepsilon_0 r_1^2} = \frac{\sigma\,d\Omega}{4\pi\varepsilon_0} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(carica dell'elemento: σ r₁² dΩ)}}} \\[9pt]
+dE_2 &amp;= \frac{\sigma\,d\Omega}{4\pi\varepsilon_0} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(idem)}}} \\[9pt]
+dE_1 - dE_2 &amp;= 0 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(versi opposti)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 3 · Fuori</span>\[ E\cdot4\pi r^2 = \frac{Q}{\varepsilon_0} \Rightarrow E = \frac{Q}{4\pi\varepsilon_0 r^2} \]</div></div></div></details><div class="esito" data-id="rac0104-v17">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v18"><span class="tag">Modello · MT02 · lez. 6, min 43-50</span><h3 class="v-tit"><span class="v-n">18</span> Cilindro indefinito con ρ uniforme</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Simmetria cilindrica</b> ⇒ E radiale; gaussiana cilindrica coassiale di raggio r e lunghezza l, basi a flusso nullo.</li><li><b>Dentro</b>: carica \(\rho\pi r^2 l\) ⇒ E cresce con r.</li><li><b>Fuori</b>: carica \(\rho\pi R^2 l\) ⇒ come un filo con \(\lambda = \rho\pi R^2\) (trabocchetto: non va come \(1/r^2\)).</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ E = \frac{\rho r}{2\varepsilon_0}\ (r&lt;R), \]\[ E = \frac{\rho R^2}{2\varepsilon_0 r}\ (r\ge R) \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Dentro</span>\[\begin{aligned}
+E\cdot2\pi r\,l &amp;= \frac{\rho\,\pi r^2 l}{\varepsilon_0} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(Gauss, solo superficie laterale)}}} \\[9pt]
+E &amp;= \frac{\rho r}{2\varepsilon_0} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(semplifico)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Fuori</span>\[\begin{aligned}
+E\cdot2\pi r\,l &amp;= \frac{\rho\,\pi R^2 l}{\varepsilon_0} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(tutta la carica del tratto l)}}} \\[9pt]
+E &amp;= \frac{\rho R^2}{2\varepsilon_0 r} = \frac{\lambda}{2\pi\varepsilon_0 r} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(λ = ρπR²)}}}
+\end{aligned}\]</div></div></div></details><div class="esito" data-id="rac0104-v18">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-D" id="v19"><span class="tag">Dimostrazione · MT02 · lez. 6, min 51-78</span><h3 class="v-tit"><span class="v-n">19</span> Teorema della divergenza → Gauss in forma locale</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Divergenza</b> \(\nabla\cdot\vec E = \partial_xE_x + \partial_yE_y + \partial_zE_z\): misura se in un punto «partono» linee (sorgente) o «arrivano» (pozzo).</li><li><b>Teorema della divergenza</b>: il flusso uscente da S = integrale della divergenza nel volume τ racchiuso (attenzione ai domini).</li><li><b>Uguaglio con Gauss</b>: anche il flusso = \(\frac1{\varepsilon_0}\int_\tau\rho\,d\tau\).</li><li><b>Vale per ogni volume</b> ⇒ gli integrali possono essere uguali sempre solo se le funzioni integrande sono uguali.</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ \nabla\cdot\vec E = \frac{\rho}{\varepsilon_0} \]\[ (\text{1ª equazione di Maxwell, forma locale}) \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Due espressioni dello stesso flusso</span><p><b>Il ragionamento.</b> Stessa superficie chiusa S che racchiude il volume τ.</p>\[\begin{aligned}
+\oint_S\vec E\cdot\hat n\,dS &amp;= \int_\tau\nabla\cdot\vec E\,d\tau \\[1pt] &amp;\qquad {\small\color{gray}{\text{(teorema della divergenza)}}} \\[9pt]
+\oint_S\vec E\cdot\hat n\,dS &amp;= \frac{q_{int}}{\varepsilon_0} = \frac1{\varepsilon_0}\int_\tau\rho\,d\tau \\[1pt] &amp;\qquad {\small\color{gray}{\text{(teorema di Gauss)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Uguaglio</span><p><b>Il ragionamento.</b> Per ogni volume τ, anche piccolissimo attorno a un punto.</p>\[\begin{aligned}
+\int_\tau\nabla\cdot\vec E\,d\tau &amp;= \int_\tau\frac{\rho}{\varepsilon_0}\,d\tau\quad\forall\tau \\[1pt] &amp;\qquad {\small\color{gray}{\text{(confronto)}}} \\[9pt]
+\nabla\cdot\vec E &amp;= \frac{\rho}{\varepsilon_0} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(integrande uguali)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 3 · Significato</span><p><b>Il ragionamento.</b> La divergenza è ≠ 0 solo dove c'è carica. Per B, con linee chiuse, \(\nabla\cdot\vec B = 0\): non esistono sorgenti magnetiche.</p></div></div></div></details><div class="esito" data-id="rac0104-v19">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v20"><span class="tag">Modello · MT02 · lez. 7, min 5-18</span><h3 class="v-tit"><span class="v-n">20</span> Campo E = kx² î: carica nel parallelepipedo, globale e locale (es. 7.1)</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Gauss globale</b>: E ha solo la componente x ⇒ flusso solo dalle facce ⊥ a x; in x = 0 il campo è nullo ⇒ resta la faccia in x = L.</li><li><b>Gauss locale</b>: \(\rho = \varepsilon_0\,\partial E_x/\partial x\) ⇒ dice anche <i>dove</i> sta la carica (cresce con x).</li><li><b>Ricontrollo</b>: integro ρ con la fetta \(ab\,dx\), dove x è costante ⇒ stessa carica.</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ q_{int} = \varepsilon_0 k L^2 ab, \]\[ \rho(x) = 2\varepsilon_0 k x \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Globale</span><p><b>Il ragionamento.</b> Parallelepipedo tra x = 0 e x = L, facce a × b.</p>\[\begin{aligned}
+\Phi &amp;= E_x(L)\,ab - E_x(0)\,ab = kL^2ab \\[1pt] &amp;\qquad {\small\color{gray}{\text{(facce laterali: E parallelo)}}} \\[9pt]
+q_{int} &amp;= \varepsilon_0 k L^2 ab \\[1pt] &amp;\qquad {\small\color{gray}{\text{(Gauss)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Locale</span>\[\begin{aligned}
+\rho &amp;= \varepsilon_0\left(\frac{\partial E_x}{\partial x} + 0 + 0\right) = 2\varepsilon_0 k x \\[1pt] &amp;\qquad {\small\color{gray}{\text{(∇·E = ρ/ε₀)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 3 · Ricontrollo</span><p><b>Il ragionamento.</b> La fetta di spessore dx ha x costante.</p>\[\begin{aligned}
+q &amp;= \int_0^L 2\varepsilon_0 k x\,ab\,dx = 2\varepsilon_0 k ab\,\frac{L^2}{2} = \varepsilon_0 k L^2 ab \\[1pt] &amp;\qquad {\small\color{gray}{\text{(dτ = ab dx)}}}
+\end{aligned}\]</div></div></div></details><div class="esito" data-id="rac0104-v20">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v21"><span class="tag">Modello · MT02 · lez. 7, min 18-31</span><h3 class="v-tit"><span class="v-n">21</span> Divergenza del campo della sfera ρ: fuori e dentro (es. 7.2)</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Senza calcoli</b>: fuori non c'è carica ⇒ divergenza 0; dentro c'è ρ ⇒ ρ/ε₀.</li><li><b>Fuori</b>: \(E_x = \frac{Q}{4\pi\varepsilon_0}\frac{x}{r^3}\) (coseno direttore x/r); le tre derivate non sono nulle ma la loro somma sì.</li><li><b>Dentro</b>: \(\vec E = \frac{\rho}{3\varepsilon_0}\vec r\) ⇒ ogni derivata vale ρ/3ε₀ ⇒ somma ρ/ε₀: verifica della 1ª equazione di Maxwell.</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ \nabla\cdot\vec E = 0\ (\text{fuori}), \]\[ \nabla\cdot\vec E = \frac{\rho}{\varepsilon_0}\ (\text{dentro}) \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Fuori</span><p><b>Il ragionamento.</b> Derivata del prodotto \(x\cdot r^{-3}\), con \(\partial r/\partial x = x/r\).</p>\[\begin{aligned}
+\frac{\partial E_x}{\partial x} &amp;= \frac{Q}{4\pi\varepsilon_0}\left(\frac1{r^3} - \frac{3x^2}{r^5}\right) \\[1pt] &amp;\qquad {\small\color{gray}{\text{(regola del prodotto)}}} \\[9pt]
+\nabla\cdot\vec E &amp;= \frac{Q}{4\pi\varepsilon_0}\left(\frac3{r^3} - \frac{3(x^2+y^2+z^2)}{r^5}\right) = 0 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(sommo x, y, z: x²+y²+z² = r²)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Dentro</span>\[\begin{aligned}
+E_x &amp;= \frac{\rho}{3\varepsilon_0}x \Rightarrow \frac{\partial E_x}{\partial x} = \frac{\rho}{3\varepsilon_0} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(idem y, z)}}} \\[9pt]
+\nabla\cdot\vec E &amp;= 3\cdot\frac{\rho}{3\varepsilon_0} = \frac{\rho}{\varepsilon_0} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(somma)}}}
+\end{aligned}\]</div></div></div></details><div class="esito" data-id="rac0104-v21">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><div class="tempo">⏱ Stima <b>104 min</b> · tu: <input type="number" min="0" step="5" inputmode="numeric" data-id="rac0104-s2" aria-label="Minuti impiegati"> min</div><button class="done" data-sec="s2" data-min="104" type="button">Segna “2 · MT02 Gauss” come fatto</button></div>
+<div class="part" id="s3" data-part="3 · MT03 Potenziale"><div class="part-head"><span class="part-n">3 / 5</span><h2>MT03 · Energia, potenziale, Maxwell</h2><span class="level">lez. 7-10 · 12 voci (5 D, 7 M) · 96 minuti</span></div><div class="elenco"><p class="eti">In questa parte</p><ol start="22"><li><a href="#v22">D · Lavoro della forza di Coulomb ed energia potenziale U</a></li><li><a href="#v23">M · Due cariche lasciate libere: velocità finali (es. 7.3)</a></li><li><a href="#v24">D · Dall'energia alla forza: F = −∇U in componenti</a></li><li><a href="#v25">D · Il potenziale elettrico e la relazione V–E</a></li><li><a href="#v26">D · Il campo è perpendicolare alle superfici equipotenziali</a></li><li><a href="#v27">M · Fettuccia infinita σ: campo nel suo piano (es. 8.1)</a></li><li><a href="#v28">M · Potenziale della sfera ρ uniforme: nel centro (due modi) e fuori (es. 9.1)</a></li><li><a href="#v29">M · Potenziale del guscio sferico σ: centro, dentro, fuori (es. 9.2)</a></li><li><a href="#v30">M · Potenziale della sbarretta sul prolungamento, due modi (es. 9.3)</a></li><li><a href="#v31">M · Corona sferica ρ uniforme: V nel centro, due modi (es. 9.4)</a></li><li><a href="#v32">D · Equazioni di Maxwell dell'elettrostatica (divergenza e rotore)</a></li><li><a href="#v33">M · Due pendolini carichi: equilibrio e angolo di inversione (es. 10.1)</a></li></ol></div><section class="b b-voce b-D" id="v22"><span class="tag">Dimostrazione · MT03 · lez. 7, min 32-66</span><h3 class="v-tit"><span class="v-n">22</span> Lavoro della forza di Coulomb ed energia potenziale U</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Coulomb è una forza centrale</b> (come la gravità) ⇒ ci aspettiamo che sia conservativa.</li><li><b>dL = F⃗·ds⃗</b>: \(\hat r\cdot d\vec s = ds\cos\theta = dr\) — conta solo la proiezione dello spostamento sulla congiungente.</li><li><b>Integro 1/r²</b> fra \(r_i\) e \(r_f\) ⇒ il lavoro dipende solo dagli estremi, non dalla traiettoria: è un risultato.</li><li><b>U(r)</b> definita a meno di una costante; con U(∞) = 0 è il lavoro del campo per portare la carica da P all'infinito.</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ L_{i\to f} = \frac{q_1q_2}{4\pi\varepsilon_0}\left(\frac1{r_i} - \frac1{r_f}\right) = U_i - U_f, \]\[ U(r) = \frac{q_1q_2}{4\pi\varepsilon_0 r} \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Lavoro elementare</span><p><b>Il ragionamento.</b> Moltiplicando scalarmente un vettore per un versore si ottiene la proiezione.</p>\[\begin{aligned}
+dL &amp;= \vec F\cdot d\vec s = \frac{q_1q_2}{4\pi\varepsilon_0 r^2}\,\hat r\cdot d\vec s \\[1pt] &amp;\qquad {\small\color{gray}{\text{(definizione di lavoro)}}} \\[9pt]
+ &amp;= \frac{q_1q_2}{4\pi\varepsilon_0 r^2}\,dr \\[1pt] &amp;\qquad {\small\color{gray}{\text{(r̂·ds = ds cos θ = dr)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Integro</span>\[\begin{aligned}
+L &amp;= \frac{q_1q_2}{4\pi\varepsilon_0}\int_{r_i}^{r_f}\frac{dr}{r^2} = \frac{q_1q_2}{4\pi\varepsilon_0}\left[-\frac1r\right]_{r_i}^{r_f} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(primitiva di 1/r²)}}} \\[9pt]
+ &amp;= \frac{q_1q_2}{4\pi\varepsilon_0}\left(\frac1{r_i} - \frac1{r_f}\right) \\[1pt] &amp;\qquad {\small\color{gray}{\text{(non dipende dalla traiettoria)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 3 · Energia potenziale</span><p><b>Il ragionamento.</b> Forza conservativa ⇒ \(L = U_i - U_f\). U è nota a meno di una costante; scelgo U(∞) = 0. r = distanza fra le cariche (radice delle differenze delle coordinate).</p>\[ U(r) = \frac{q_1q_2}{4\pi\varepsilon_0\,r} \]</div><div class="step"><span class="step-n">Passo 4 · Significato</span><p><b>Il ragionamento.</b> Stesso segno: U massima a contatto, 0 all'infinito; segni opposti: negativa. U(P) = lavoro esterno per portare la carica dall'infinito a P = energia per creare la configurazione (solo l'interazione). Lavoro esterno contro il campo: \(L_{est} = +\Delta U\).</p></div></div></div></details><div class="esito" data-id="rac0104-v22">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v23"><span class="tag">Modello · MT03 · lez. 7, min 66-77</span><h3 class="v-tit"><span class="v-n">23</span> Due cariche lasciate libere: velocità finali (es. 7.3)</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>1ª equazione: energia</b> — \(L = \Delta T_{tot}\) con \(L = U_i - U_f\), che dipende solo dalla distanza relativa; all'infinito U = 0.</li><li><b>2ª equazione: quantità di moto</b> — forze reciproche e niente forze esterne ⇒ \(\vec p_{tot}\) si conserva (= 0, partono ferme).</li><li><b>Due equazioni, due incognite</b> — si ricava una velocità e poi l'altra.</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ m_1v_1 = m_2v_2, \]\[ \frac{q_1q_2}{4\pi\varepsilon_0 d} = \tfrac12m_1v_1^2 + \tfrac12m_2v_2^2 \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Energia</span><p><b>Il ragionamento.</b> Da ferme a distanza d, fino a distanza infinita.</p>\[\begin{aligned}
+U_i - U_f &amp;= \frac{q_1q_2}{4\pi\varepsilon_0 d} - 0 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(U(∞) = 0)}}} \\[9pt]
+ &amp;= \tfrac12m_1v_1^2 + \tfrac12m_2v_2^2 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(teorema dell'energia cinetica)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Quantità di moto</span><p><b>Il ragionamento.</b> \(\vec F_{12} = -\vec F_{21}\).</p>\[ m_2v_2 - m_1v_1 = 0 \;\Rightarrow\; v_1 = \frac{m_2}{m_1}v_2 \]</div><div class="step"><span class="step-n">Passo 3 · Risolvo</span>\[\begin{aligned}
+\frac{q_1q_2}{4\pi\varepsilon_0 d} &amp;= \tfrac12 m_2 v_2^2\left(\frac{m_2}{m_1} + 1\right) \\[1pt] &amp;\qquad {\small\color{gray}{\text{(sostituisco v₁)}}} \\[9pt]
+v_2 &amp;= \sqrt{\frac{2\,q_1q_2\,m_1}{4\pi\varepsilon_0\,d\,m_2(m_1+m_2)}} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(isolo v₂)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 4 · Numeri del prof</span><p><b>Il ragionamento.</b> Con i dati dati in aula il prof ottiene \(v \approx 3{,}8\cdot10^7\) m/s.</p></div></div></div></details><div class="esito" data-id="rac0104-v23">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-D" id="v24"><span class="tag">Dimostrazione · MT03 · lez. 8, min 2-23</span><h3 class="v-tit"><span class="v-n">24</span> Dall'energia alla forza: F = −∇U in componenti</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Relazione inversa</b> del lavoro: \(F_x = -\partial U/\partial x\), calcolata nella posizione del corpo su cui agisce la forza.</li><li><b>U dipende dalle coordinate di entrambe</b> le cariche: per la forza su \(q_1\) derivo rispetto a \(x_1\).</li><li><b>Derivata della funzione composta</b> \([\ldots]^{-1/2}\) ⇒ ritrovo Coulomb con il coseno direttore.</li><li><b>Tre o più cariche</b>: U = somma sulle coppie; i termini senza \(q_1\) hanno derivata nulla.</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ F_{1x} = -\frac{\partial U}{\partial x_1} = \frac{q_1q_2}{4\pi\varepsilon_0 r_{12}^2}\cdot\frac{x_1-x_2}{r_{12}} \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · U in coordinate</span>\[ U = \frac{q_1q_2}{4\pi\varepsilon_0}\left[(x_1-x_2)^2+(y_1-y_2)^2+(z_1-z_2)^2\right]^{-1/2} \]</div><div class="step"><span class="step-n">Passo 2 · Derivo rispetto a x₁</span><p><b>Il ragionamento.</b> Funzione composta: derivata esterna × derivata interna.</p>\[\begin{aligned}
+\frac{\partial U}{\partial x_1} &amp;= \frac{q_1q_2}{4\pi\varepsilon_0}\left(-\tfrac12\right)\left[\ldots\right]^{-3/2}\cdot2(x_1-x_2) \\[1pt] &amp;\qquad {\small\color{gray}{\text{(catena)}}} \\[9pt]
+ &amp;= -\frac{q_1q_2}{4\pi\varepsilon_0}\,\frac{x_1-x_2}{r_{12}^3} \\[1pt] &amp;\qquad {\small\color{gray}{\text{([…]³ᐟ² = r³)}}} \\[9pt]
+F_{1x} = -\frac{\partial U}{\partial x_1} &amp;= \frac{q_1q_2}{4\pi\varepsilon_0 r_{12}^2}\cdot\frac{x_1-x_2}{r_{12}} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(è la componente x di Coulomb)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 3 · Sistemi di cariche</span><p><b>Il ragionamento.</b> Il ½ perché ogni coppia è contata due volte.</p>\[ U = \sum_{coppie}\frac{q_iq_j}{4\pi\varepsilon_0 r_{ij}} = \frac12\sum_i\sum_{j\ne i}\frac{q_iq_j}{4\pi\varepsilon_0 r_{ij}} \]</div></div></div></details><div class="esito" data-id="rac0104-v24">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-D" id="v25"><span class="tag">Dimostrazione · MT03 · lez. 8, min 29-61</span><h3 class="v-tit"><span class="v-n">25</span> Il potenziale elettrico e la relazione V–E</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Carica di prova tra due sorgenti</b>, da \(P_i\) a \(P_f\): \(L = -\Delta U_2 - \Delta U_3\).</li><li><b>Energia per unità di carica</b>: \(\Delta V = -\lim L/q_p\) (q_p piccola, non deve spostare le sorgenti) ⇒ \(V = q/4\pi\varepsilon_0 r\).</li><li><b>Più sorgenti</b>: V si somma come numeri con segno; continuo: un solo integrale scalare \(\int\rho\,d\tau/4\pi\varepsilon_0 r\).</li><li><b>Globale</b>: \(\int_i^f\vec E\cdot d\vec s = V_i - V_f\). <b>Locale</b>: \(\vec E = -\nabla V\) — un integrale e tre derivate invece di tre integrali.</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ V(P) = \sum_i\frac{q_i}{4\pi\varepsilon_0 r_i}, \]\[ \int_i^f\vec E\cdot d\vec s = V_i - V_f, \]\[ \vec E = -\nabla V \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Lavoro sulla carica di prova</span><p><b>Il ragionamento.</b> Ogni sorgente fa un lavoro pari a meno la variazione della sua energia di interazione.</p>\[ L = -\Delta U_2 - \Delta U_3 \]</div><div class="step"><span class="step-n">Passo 2 · Definizione di V</span><p><b>Il ragionamento.</b> Divido per \(q_p\) e cambio segno.</p>\[\begin{aligned}
+\Delta V &amp;= -\lim_{q_p\to0}\frac{L}{q_p} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(definizione)}}} \\[9pt]
+V(P) &amp;= \frac{U(P)}{q_p} = \frac{q}{4\pi\varepsilon_0 r} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(una sorgente puntiforme)}}} \\[9pt]
+V(P) &amp;= V_2(P) + V_3(P) \\[1pt] &amp;\qquad {\small\color{gray}{\text{(più sorgenti)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 3 · Distribuzioni</span><p><b>Il ragionamento.</b> Somma di numeri con segno (il campo invece richiede vettori).</p>\[ V(P) = \int\frac{\rho\,d\tau}{4\pi\varepsilon_0 r} \]</div><div class="step"><span class="step-n">Passo 4 · Relazione globale e locale</span><p><b>Il ragionamento.</b> Il lavoro per unità di carica non dipende dalla traiettoria; per uno spostamento infinitesimo \(dV = -\vec E\cdot d\vec s\).</p>\[\begin{aligned}
+\int_i^f\vec E\cdot d\vec s &amp;= V_i - V_f \\[1pt] &amp;\qquad {\small\color{gray}{\text{(globale)}}} \\[9pt]
+dV &amp;= \frac{\partial V}{\partial x}dx + \frac{\partial V}{\partial y}dy + \frac{\partial V}{\partial z}dz = -\vec E\cdot d\vec s \\[1pt] &amp;\qquad {\small\color{gray}{\text{(differenziale totale)}}} \\[9pt]
+\vec E &amp;= -\frac{\partial V}{\partial x}\hat i - \frac{\partial V}{\partial y}\hat j - \frac{\partial V}{\partial z}\hat k = -\nabla V \\[1pt] &amp;\qquad {\small\color{gray}{\text{(locale)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 5 · Attenzione</span><p><b>Il ragionamento.</b> \(q_pV\) non è l'energia totale: manca l'interazione tra le sorgenti stesse.</p></div></div></div></details><div class="esito" data-id="rac0104-v25">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-D" id="v26"><span class="tag">Dimostrazione · MT03 · lez. 8, min 62-77</span><h3 class="v-tit"><span class="v-n">26</span> Il campo è perpendicolare alle superfici equipotenziali</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Equipotenziale</b>: V(x, y, z) = costante, un'equazione fra le coordinate = una superficie.</li><li><b>Spostamento sulla superficie</b> \(d\vec s_\parallel\) ⇒ dV = 0.</li><li><b>dV = −E⃗·ds⃗∥ = 0</b> per ogni spostamento sulla superficie ⇒ E ⊥ superficie, per <i>qualsiasi</i> distribuzione.</li><li><b>Equipotenziali più fitte</b> (a salti uguali di V) ⇒ campo più intenso.</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ \vec E \perp \text{superfici equipotenziali} \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Dimostrazione</span>\[\begin{aligned}
+dV &amp;= -\vec E\cdot d\vec s_\parallel \\[1pt] &amp;\qquad {\small\color{gray}{\text{(relazione locale)}}} \\[9pt]
+ &amp;= 0 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(V costante sulla superficie)}}} \\[9pt]
+\vec E\cdot d\vec s_\parallel = 0\ \forall\,d\vec s_\parallel &amp;= \vec E\perp\text{superficie} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(prodotto scalare nullo)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Esempio</span><p><b>Il ragionamento.</b> Carica puntiforme: equipotenziali sferiche, campo radiale ⊥ alle sfere.</p></div></div></div></details><div class="esito" data-id="rac0104-v26">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v27"><span class="tag">Modello · MT03 · lez. 8, min 77-87</span><h3 class="v-tit"><span class="v-n">27</span> Fettuccia infinita σ: campo nel suo piano (es. 8.1)</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Fettuccia = somma di fili infiniti</b> di larghezza dx, con \(\lambda = \sigma\,dx\) — riuso il filo.</li><li><b>Distanza del filo da P</b>: d + x (x misurata dal bordo vicino).</li><li><b>Tutti i dE sono paralleli e concordi</b> (lungo −î) ⇒ il modulo della somma è la somma dei moduli.</li><li><b>Integro 1/(d+x)</b> ⇒ logaritmo.</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ E = \frac{\sigma}{2\pi\varepsilon_0}\,\ln\frac{d+a}{d} \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Il filo elementare</span><p><b>Il ragionamento.</b> "Infinita" vuol dire distanze molto minori della lunghezza.</p>\[ dE = \frac{\sigma\,dx}{2\pi\varepsilon_0\,(d+x)} \]</div><div class="step"><span class="step-n">Passo 2 · Integro</span>\[\begin{aligned}
+E &amp;= \frac{\sigma}{2\pi\varepsilon_0}\int_0^a\frac{dx}{d+x} = \frac{\sigma}{2\pi\varepsilon_0}\left[\ln(d+x)\right]_0^a \\[1pt] &amp;\qquad {\small\color{gray}{\text{(primitiva logaritmo)}}} \\[9pt]
+ &amp;= \frac{\sigma}{2\pi\varepsilon_0}\ln\frac{d+a}{d} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(differenza di logaritmi)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 3 · Attenzione</span><p><b>Il ragionamento.</b> Modulo della somma = somma dei moduli solo per vettori paralleli e concordi.</p></div></div></div></details><div class="esito" data-id="rac0104-v27">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v28"><span class="tag">Modello · MT03 · lez. 9, min 10-30</span><h3 class="v-tit"><span class="v-n">28</span> Potenziale della sfera ρ uniforme: nel centro (due modi) e fuori (es. 9.1)</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Modo 1, dalle sorgenti</b>: gusci \(dq = \rho4\pi r^2dr\), tutti i punti del guscio alla stessa distanza r dal centro.</li><li><b>Modo 2, dal campo</b>: \(V(0) = \int_0^\infty\vec E\cdot d\vec r\) lungo un raggio, con due regimi del campo.</li><li><b>Stesso risultato</b> (½ + 1 = 3/2): le due definizioni operative sono coerenti.</li><li><b>Punto esterno</b>: dalle sorgenti è «un macello», dal campo è immediato.</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ V(0) = \frac{\rho R^2}{2\varepsilon_0} = \frac32\,\frac{Q}{4\pi\varepsilon_0 R}, \]\[ V(r\ge R) = \frac{Q}{4\pi\varepsilon_0 r} \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Modo 1: gusci</span>\[\begin{aligned}
+dV &amp;= \frac{\rho\,4\pi r^2dr}{4\pi\varepsilon_0 r} = \frac{\rho}{\varepsilon_0}r\,dr \\[1pt] &amp;\qquad {\small\color{gray}{\text{(guscio a distanza r)}}} \\[9pt]
+V(0) &amp;= \frac{\rho}{\varepsilon_0}\int_0^R r\,dr = \frac{\rho R^2}{2\varepsilon_0} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(primitiva r²/2)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Modo 2: campo</span><p><b>Il ragionamento.</b> Percorso radiale, \(E = \rho r/3\varepsilon_0\) dentro e \(Q/4\pi\varepsilon_0r^2\) fuori.</p>\[\begin{aligned}
+V(0) &amp;= \int_0^R\frac{\rho r}{3\varepsilon_0}dr + \int_R^\infty\frac{Q}{4\pi\varepsilon_0 r^2}dr \\[1pt] &amp;\qquad {\small\color{gray}{\text{(V(∞) = 0)}}} \\[9pt]
+ &amp;= \frac{\rho R^2}{6\varepsilon_0} + \frac{Q}{4\pi\varepsilon_0 R} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(primitive)}}} \\[9pt]
+ &amp;= \tfrac12\frac{Q}{4\pi\varepsilon_0 R} + \frac{Q}{4\pi\varepsilon_0 R} = \tfrac32\frac{Q}{4\pi\varepsilon_0 R} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(ρR²/3ε₀ = Q/4πε₀R)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 3 · Fuori</span><p><b>Il ragionamento.</b> Dal campo, da r' all'infinito.</p>\[ V(r') = \int_{r'}^\infty\frac{Q}{4\pi\varepsilon_0 r^2}dr = \frac{Q}{4\pi\varepsilon_0 r'} \]</div><div class="step"><span class="step-n">Passo 4 · Attenzione</span><p><b>Il ragionamento.</b> E = 0 non implica V = 0 e viceversa: E dipende dalle variazioni locali di V, V dal campo lungo tutto il percorso fino all'∞.</p></div></div></div></details><div class="esito" data-id="rac0104-v28">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v29"><span class="tag">Modello · MT03 · lez. 9, min 34-42</span><h3 class="v-tit"><span class="v-n">29</span> Potenziale del guscio sferico σ: centro, dentro, fuori (es. 9.2)</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Nel centro</b>: tutti gli elementi di superficie sono alla stessa distanza R ⇒ integrale immediato.</li><li><b>Dentro</b>: E = 0 ⇒ differenza di potenziale nulla ⇒ V uniforme in tutto il volume interno (uguale al centro).</li><li><b>Fuori</b>: come una carica puntiforme (stessa carica in volume o in superficie: stesso campo e potenziale fuori).</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ V(r\le R) = \frac{Q}{4\pi\varepsilon_0 R}, \]\[ V(r>R) = \frac{Q}{4\pi\varepsilon_0 r} \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Centro</span>\[\begin{aligned}
+V(0) &amp;= \frac{1}{4\pi\varepsilon_0 R}\oint\sigma\,dS = \frac{Q}{4\pi\varepsilon_0 R} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(tutti a distanza R)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Dentro</span><p><b>Il ragionamento.</b> Nelle regioni dove il campo è nullo la differenza di potenziale è sempre nulla.</p>\[ V(P) - V(P'') = \int_P^{P''}\vec E\cdot d\vec s = 0 \]</div><div class="step"><span class="step-n">Passo 3 · Fuori</span>\[ V(r') = \frac{Q}{4\pi\varepsilon_0 r'} \]</div></div></div></details><div class="esito" data-id="rac0104-v29">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v30"><span class="tag">Modello · MT03 · lez. 9, min 42-51</span><h3 class="v-tit"><span class="v-n">30</span> Potenziale della sbarretta sul prolungamento, due modi (es. 9.3)</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Dalle sorgenti</b>: \(dV = \lambda dx/4\pi\varepsilon_0(d+l-x)\) ⇒ un logaritmo.</li><li><b>Dal campo già noto</b> (es. 3.2): \(V = \int_d^\infty E\,ds\).</li><li><b>I due ln ∞ si elidono</b> ⇒ stesso risultato.</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ V = \frac{\lambda}{4\pi\varepsilon_0}\ln\frac{d+l}{d} \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Sorgenti</span>\[\begin{aligned}
+V &amp;= \frac{\lambda}{4\pi\varepsilon_0}\int_0^l\frac{dx}{d+l-x} = \frac{\lambda}{4\pi\varepsilon_0}\left[-\ln(d+l-x)\right]_0^l \\[1pt] &amp;\qquad {\small\color{gray}{\text{(primitiva)}}} \\[9pt]
+ &amp;= \frac{\lambda}{4\pi\varepsilon_0}\ln\frac{d+l}{d} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(differenza di logaritmi)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Campo</span><p><b>Il ragionamento.</b> Con il campo dell'es. 3.2 a distanza s dall'estremo.</p>\[\begin{aligned}
+V &amp;= \int_d^\infty\frac{\lambda}{4\pi\varepsilon_0}\left(\frac1s - \frac1{s+l}\right)ds = \frac{\lambda}{4\pi\varepsilon_0}\left[\ln\frac{s}{s+l}\right]_d^\infty \\[1pt] &amp;\qquad {\small\color{gray}{\text{(primitive)}}} \\[9pt]
+ &amp;= \frac{\lambda}{4\pi\varepsilon_0}\left(0 - \ln\frac{d}{d+l}\right) = \frac{\lambda}{4\pi\varepsilon_0}\ln\frac{d+l}{d} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(s/(s+l) → 1: i ln ∞ si elidono)}}}
+\end{aligned}\]</div></div></div></details><div class="esito" data-id="rac0104-v30">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v31"><span class="tag">Modello · MT03 · lez. 9, min 52-60</span><h3 class="v-tit"><span class="v-n">31</span> Corona sferica ρ uniforme: V nel centro, due modi (es. 9.4)</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Gusci</b> da \(R_1\) a \(R_2\): come la sfera piena, cambia solo l'estremo inferiore.</li><li><b>ρ dalla carica</b>: \(\rho = Q/\tfrac43\pi(R_2^3 - R_1^3)\).</li><li><b>Dal campo</b>: tre regimi di distanza (E = 0 nel vuoto interno, intermedio nella corona, \(Q/4\pi\varepsilon_0r^2\) fuori).</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ V(0) = \frac{\rho}{2\varepsilon_0}\left(R_2^2 - R_1^2\right) \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Gusci</span>\[\begin{aligned}
+V(0) &amp;= \frac{\rho}{\varepsilon_0}\int_{R_1}^{R_2}r\,dr = \frac{\rho}{2\varepsilon_0}(R_2^2-R_1^2) \\[1pt] &amp;\qquad {\small\color{gray}{\text{(come la sfera piena)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Campo nei tre regimi</span><p><b>Il ragionamento.</b> Gauss con la carica interna della corona.</p>\[\begin{aligned}
+E(r&lt;R_1) &amp;= 0 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(nessuna carica interna)}}} \\[9pt]
+E(R_1 &lt; r &lt; R_2) &amp;= \frac{\rho\,(r^3-R_1^3)}{3\varepsilon_0 r^2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(carica fra R₁ e r)}}} \\[9pt]
+E(r>R_2) &amp;= \frac{Q}{4\pi\varepsilon_0 r^2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(tutta la carica)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 3 · Integro</span><p><b>Il ragionamento.</b> Sommo i tre tratti (il primo vale 0).</p>\[\begin{aligned}
+V(0) &amp;= \frac{\rho}{3\varepsilon_0}\left[\frac{R_2^2-R_1^2}{2} + R_1^3\left(\frac1{R_2}-\frac1{R_1}\right)\right] + \frac{\rho(R_2^3-R_1^3)}{3\varepsilon_0 R_2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(primitive)}}} \\[9pt]
+ &amp;= \frac{\rho}{3\varepsilon_0}\cdot\frac32\left(R_2^2-R_1^2\right) = \frac{\rho}{2\varepsilon_0}(R_2^2-R_1^2) \\[1pt] &amp;\qquad {\small\color{gray}{\text{(i termini R₁³/R₂ si elidono)}}}
+\end{aligned}\]</div></div></div></details><div class="esito" data-id="rac0104-v31">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-D" id="v32"><span class="tag">Dimostrazione · MT03 · lez. 9, min 60-91</span><h3 class="v-tit"><span class="v-n">32</span> Equazioni di Maxwell dell'elettrostatica (divergenza e rotore)</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>1ª (Gauss)</b>: globale \(\oint\vec E\cdot\hat n\,dS = q/\varepsilon_0\), locale \(\nabla\cdot\vec E = \rho/\varepsilon_0\); vale in ogni regime.</li><li><b>2ª</b>: il campo elettrostatico è conservativo ⇒ lavoro su un percorso chiuso nullo ⇒ \(\oint\vec E\cdot d\vec l = 0\) (solo in elettrostatica).</li><li><b>Stokes</b> (senza dimostrazione): circuitazione = flusso del rotore attraverso <i>qualsiasi</i> superficie che ha γ per bordo ⇒ \(\nabla\times\vec E = 0\).</li><li><b>Significato</b>: rotore ≠ 0 = vortici; le linee di E elettrostatico non si chiudono su se stesse (vanno da + a −).</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ \nabla\cdot\vec E = \frac{\rho}{\varepsilon_0}, \]\[ \nabla\times\vec E = 0 \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Circuitazione</span><p><b>Il ragionamento.</b> Percorso chiuso: punto iniziale = punto finale.</p>\[\begin{aligned}
+\oint\vec E\cdot d\vec l &amp;= V_i - V_i = 0 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(il lavoro dipende solo dagli estremi)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Rotore</span><p><b>Il ragionamento.</b> Determinante con i versori, le derivate e le componenti.</p>\[ (\nabla\times\vec E)_x = \frac{\partial E_z}{\partial y} - \frac{\partial E_y}{\partial z},\ \ (\nabla\times\vec E)_y = \frac{\partial E_x}{\partial z} - \frac{\partial E_z}{\partial x},\ \ (\nabla\times\vec E)_z = \frac{\partial E_y}{\partial x} - \frac{\partial E_x}{\partial y} \]</div><div class="step"><span class="step-n">Passo 3 · Stokes</span><p><b>Il ragionamento.</b> Vale per ogni superficie S con bordo γ.</p>\[\begin{aligned}
+\oint_\gamma\vec E\cdot d\vec l &amp;= \int_S(\nabla\times\vec E)\cdot\hat n\,dS = 0\ \ \forall S \\[1pt] &amp;\qquad {\small\color{gray}{\text{(teorema di Stokes)}}} \\[9pt]
+\nabla\times\vec E &amp;= 0 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(integranda nulla)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 4 · Esempio del prof</span><p><b>Il ragionamento.</b> \(E_x\) che cresce con y ed \(E_y\) costante: \((\nabla\times\vec E)_z = -\partial E_x/\partial y \ne 0\) ⇒ le linee tenderebbero a curvare e chiudersi: non può essere un campo elettrostatico.</p></div></div></div></details><div class="esito" data-id="rac0104-v32">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v33"><span class="tag">Modello · MT03 · lez. 10, min 3-29</span><h3 class="v-tit"><span class="v-n">33</span> Due pendolini carichi: equilibrio e angolo di inversione (es. 10.1)</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Simmetria</b>: stesse cariche e masse ⇒ quello che succede da una parte succede dall'altra; studio una massa.</li><li><b>Equilibrio</b>: \(\vec T + \vec F_e + m\vec g = 0\), con \(F_e\) orizzontale e d = 2l sin θ.</li><li><b>Proiezioni</b> su î e ĵ: rapporto ⇒ tan θ; somma dei quadrati ⇒ |T|.</li><li><b>Partenza da ferme con θ_in > θ_eq</b>: oscillano; all'inversione la velocità è di nuovo nulla ⇒ ΔT = 0 ⇒ \(L_{tot} = 0\) (peso + forza elettrica).</li><li><b>L'equazione</b> non si risolve a mano: conta impostarla.</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ \tan\theta_{eq} = \frac{F_e}{mg} = \frac{q^2}{4\pi\varepsilon_0\,d^2\,mg},\quad d = 2l\sin\theta; \]\[ L_{peso} + L_{el} = 0 \]</div><p class="nota">Nel registro questo esercizio è stato spostato da MT04 a MT03.</p><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(passaggi del prof dalla registrazione)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Equilibrio</span><p><b>Il ragionamento.</b> Forze sulla massa di destra.</p>\[\begin{aligned}
+\hat i:\ |\vec F_e| &amp;= |\vec T|\sin\theta \\[1pt] &amp;\qquad {\small\color{gray}{\text{((I))}}} \\[9pt]
+\hat j:\ |\vec T|\cos\theta &amp;= mg \\[1pt] &amp;\qquad {\small\color{gray}{\text{((II))}}} \\[9pt]
+\tan\theta &amp;= \frac{|\vec F_e|}{mg},\quad |\vec T| = \sqrt{F_e^2 + (mg)^2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{((I)/(II) e (I)²+(II)²)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Inversione</span><p><b>Il ragionamento.</b> Ferme all'inizio e al punto di inversione θ*: l'energia cinetica non cambia.</p>\[\begin{aligned}
+\Delta T &amp;= 0 \;\Rightarrow\; L_{peso} + L_{el} = 0 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(teorema dell'energia cinetica)}}} \\[9pt]
+L_{el} &amp;= \frac{q^2}{4\pi\varepsilon_0}\left(\frac1{d_{in}} - \frac1{d^*}\right) \\[1pt] &amp;\qquad {\small\color{gray}{\text{(L = U iniziale − U finale)}}} \\[9pt]
+L_{peso} &amp;= -mg\,(h^* - h_{in})\ \text{per ciascuna massa},\ \ h = -l\cos\theta \\[1pt] &amp;\qquad {\small\color{gray}{\text{(altezza misurata dal punto di sospensione)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 3 · Come l'ha scritta il prof</span><p><b>Il ragionamento.</b> Alla lavagna, per una massa: \(mg(y_{in} - y_{fin}) + \frac{q^2}{4\pi\varepsilon_0}\left(\frac1{d_{in}} - \frac1{d_{fin}}\right) = 0\). Il segno del termine del peso dipende da come si misura y: tienilo coerente con la tua figura. Il prof: non vi chiedo di risolverla, ma concettualmente dovete saperla impostare.</p></div></div></div></details><div class="esito" data-id="rac0104-v33">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><div class="tempo">⏱ Stima <b>96 min</b> · tu: <input type="number" min="0" step="5" inputmode="numeric" data-id="rac0104-s3" aria-label="Minuti impiegati"> min</div><button class="done" data-sec="s3" data-min="96" type="button">Segna “3 · MT03 Potenziale” come fatto</button></div>
+<div class="part" id="s4" data-part="4 · MT04 Dipolo"><div class="part-head"><span class="part-n">4 / 5</span><h2>MT04 · Il dipolo</h2><span class="level">lez. 10-11 · 4 voci (3 D, 1 M) · 32 minuti</span></div><div class="elenco"><p class="eti">In questa parte</p><ol start="34"><li><a href="#v34">D · Potenziale e campo del dipolo (sviluppo per δ ≪ r)</a></li><li><a href="#v35">D · Energia del dipolo in un campo esterno: U = −p⃗·E⃗</a></li><li><a href="#v36">D · Dipolo in un campo esterno: forza e momento</a></li><li><a href="#v37">M · Esercizio d'esame: dipolo nel campo di una carica Q</a></li></ol></div><section class="b b-voce b-D" id="v34"><span class="tag">Dimostrazione · MT04 · lez. 10, min 30-75</span><h3 class="v-tit"><span class="v-n">34</span> Potenziale e campo del dipolo (sviluppo per δ ≪ r)</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Coordinate</b>: origine al centro del dipolo, asse z lungo δ⃗ (da − a +) — serve per scrivere le componenti.</li><li><b>P lontano</b> (δ ≪ r): da P le due cariche sembrano nello stesso punto ⇒ \(r_+ \approx r_- \approx r\), differiscono solo in z di ±δ/2.</li><li><b>V come somma</b> dei potenziali di +q e −q; \((z\mp\delta/2)^2 \approx z^2 \mp \delta z\): butto δ²/4.</li><li><b>Raccolgo r² e sviluppo al primo ordine</b> \((1\pm\varepsilon)^{-1/2} \approx 1 \mp \varepsilon/2\) ⇒ \(V = p\cos\theta/4\pi\varepsilon_0r^2\), con \(\vec p = q\vec\delta\).</li><li><b>Campo = −∇V</b>: un integrale (scalare) e tre derivate, invece di tre integrali.</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ V = \frac{\vec p\cdot\hat r}{4\pi\varepsilon_0 r^2}, \quad E_z = \frac{p\,(3\cos^2\theta - 1)}{4\pi\varepsilon_0 r^3}, \quad E_\perp = \frac{3p\sin\theta\cos\theta}{4\pi\varepsilon_0 r^3} \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(dalla scheda della dispensa MT04)</span></summary><div>
+      <div class="scheda">
+        <p class="s-id">D · Potenziale e campo del dipolo <span class="chip lez">lez. 10, min 30-75</span></p>
+        <p><b>Cosa dimostriamo.</b> Due cariche \(+q\) e \(-q\) a distanza \(\delta\) lungo l'asse z, con l'origine nel loro punto medio. Seguiamo il prof nel suo ordine:</p>
+        <ol>
+          <li>il potenziale in un punto P lontano (\(\delta \ll r\)), fino a scriverlo con il momento di dipolo \(\vec p = q\vec\delta\);</li>
+          <li>le tre componenti del campo, \(E_z\), \(E_x\), \(E_y\), derivando il potenziale;</li>
+          <li>la forma delle linee di forza.</li>
+        </ol>
+        <svg viewBox="0 0 360 170" role="img" aria-label="Dipolo con +q in alto e −q in basso a distanza δ lungo l’asse z, punto P lontano individuato da r e dall’angolo θ con l’asse" style="width:100%;max-width:360px;display:block;margin:0 auto"><line x1="80" y1="160" x2="80" y2="10" style="stroke:var(--muted)"/><text x="86" y="18" style="fill:var(--muted);font:600 13px var(--f-label)">z</text>
+          <circle cx="80" cy="70" r="7" style="fill:var(--pos)"/><text x="92" y="74" style="fill:var(--pos);font:600 13px var(--f-label)">+q</text>
+          <circle cx="80" cy="110" r="7" style="fill:var(--neg)"/><text x="92" y="114" style="fill:var(--neg);font:600 13px var(--f-label)">−q</text>
+          <text x="52" y="94" style="fill:var(--ink);font:600 13px var(--f-label)">δ</text>
+          <line x1="80" y1="90" x2="290" y2="30" style="stroke:var(--accent);stroke-dasharray:5 4"/><circle cx="290" cy="30" r="4" style="fill:var(--ink)"/>
+          <text x="298" y="34" style="fill:var(--ink);font:600 13px var(--f-label)">P</text><text x="190" y="52" style="fill:var(--accent);font:600 13px var(--f-label)">r</text>
+          <text x="92" y="58" style="fill:var(--ink);font:600 13px var(--f-label)">θ</text></svg>
+
+        <div class="step">
+          <span class="step-n">Passo 1 · Coordinate e approssimazione di dipolo <span class="chip lez">min 39-43</span></span>
+          <p><b>Il ragionamento.</b> Per scrivere componenti serve prima un sistema di coordinate: origine al centro del dipolo, asse z lungo \(\vec\delta\). P è lontano: la distanza fra le cariche è minuscola rispetto alla distanza da P (per una molecola, \(\delta\) è di qualche ångström). Allora da P le due cariche «sembrano» quasi nello stesso punto: i vettori che le congiungono a P hanno praticamente stesso modulo e stessa direzione.</p>
+          \[ |\vec\delta| \ll |\vec r_+|,\ |\vec r_-| \quad\Longrightarrow\quad |\vec r_+| \approx |\vec r_-| \approx |\vec r| = \sqrt{x^2+y^2+z^2} \]
+          <p>Le coordinate esatte di P viste da ciascuna carica differiscono solo nella z, di metà \(\delta\):</p>
+          \[ \vec r_+ \to \left(x,\ y,\ z-\tfrac\delta2\right) \qquad \vec r_- \to \left(x,\ y,\ z+\tfrac\delta2\right) \]
+          <p class="why"><b>Significato:</b> l'approssimazione \(\approx\) la useremo per buttare i termini piccoli, ma le differenze \(\mp\delta/2\) le teniamo: è proprio da lì che nasce il potenziale del dipolo.</p>
+        </div>
+
+        <div class="step">
+          <span class="step-n">Passo 2 · Il potenziale come somma di due cariche puntiformi <span class="chip lez">min 43-46</span></span>
+          <p><b>Il ragionamento.</b> Il potenziale è uno scalare e vale la sovrapposizione: sommo quello di \(+q\) e quello di \(-q\). Il meno davanti al secondo termine viene dal segno della carica.</p>
+          \[\begin{aligned}
+          V(P) &amp;= \frac{q}{4\pi\varepsilon_0}\left[\frac1{|\vec r_+|} - \frac1{|\vec r_-|}\right] \\[1pt] &amp;\qquad {\small\color{gray}{\text{(sovrapposizione: } V = q/4\pi\varepsilon_0 r \text{ per ciascuna)}}} \\[9pt]
+          &amp;= \frac{q}{4\pi\varepsilon_0}\Bigl\{\left[x^2+y^2+\left(z-\tfrac\delta2\right)^2\right]^{-1/2} \\
+          &amp;\qquad\quad - \left[x^2+y^2+\left(z+\tfrac\delta2\right)^2\right]^{-1/2}\Bigr\} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(modulo con le coordinate del passo 1)}}}
+          \end{aligned}\]
+        </div>
+
+        <div class="step">
+          <span class="step-n">Passo 3 · Butto il termine \(\delta^2/4\) <span class="chip lez">min 46-50</span></span>
+          <p><b>Il ragionamento.</b> Sviluppo il quadrato del binomio: compare \(\delta^2/4\), che è piccolissimo rispetto agli altri termini (se \(\delta\) è un micron e z un metro, \(\delta^2\) è un milione di milioni di volte più piccolo di \(z^2\)). Lo trascuro.</p>
+          \[\begin{aligned}
+          \left(z\mp\tfrac\delta2\right)^2 &amp;= z^2 \mp \delta z + \tfrac{\delta^2}{4} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(quadrato del binomio)}}} \\[9pt]
+          &amp;\approx z^2 \mp \delta z \\[1pt] &amp;\qquad {\small\color{gray}{\text{(} \delta \ll z \text{: tolgo } \delta^2/4\text{)}}} \\[9pt]
+          V &amp;= \frac{q}{4\pi\varepsilon_0}\left\{\left[r^2-\delta z\right]^{-1/2} - \left[r^2+\delta z\right]^{-1/2}\right\} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(} x^2+y^2+z^2 = r^2\text{)}}}
+          \end{aligned}\]
+        </div>
+
+        <div class="step">
+          <span class="step-n">Passo 4 · Raccolgo \(r^2\) e sviluppo in serie <span class="chip lez">min 50-55</span></span>
+          <p><b>Il ragionamento.</b> Voglio una forma \((1+\text{piccolo})^{-1/2}\), perché so svilupparla: raccolgo \(r^2\) dentro ogni parentesi. Il numero \(\varepsilon = \delta z/r^2\) è molto minore di 1, quindi mi fermo al primo ordine (Taylor): \((1+\varepsilon)^{-1/2} \approx 1 - \tfrac12\varepsilon\).</p>
+          \[\begin{aligned}
+          [r^2 \mp \delta z]^{-1/2} &amp;= \left[r^2\left(1 \mp \frac{\delta z}{r^2}\right)\right]^{-1/2} = \frac1r\left(1 \mp \frac{\delta z}{r^2}\right)^{-1/2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(raccolgo } r^2\text{; } (r^2)^{-1/2} = 1/r\text{)}}} \\[9pt]
+          \left(1 - \frac{\delta z}{r^2}\right)^{-1/2} &amp;\approx 1 + \frac12\frac{\delta z}{r^2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(Taylor con } \varepsilon = -\delta z/r^2\text{)}}} \\[9pt]
+          \left(1 + \frac{\delta z}{r^2}\right)^{-1/2} &amp;\approx 1 - \frac12\frac{\delta z}{r^2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(Taylor con } \varepsilon = +\delta z/r^2\text{)}}} \\[9pt]
+          V &amp;= \frac{q}{4\pi\varepsilon_0 r}\left[1 + \frac12\frac{\delta z}{r^2} - 1 + \frac12\frac{\delta z}{r^2}\right] \\[1pt] &amp;\qquad {\small\color{gray}{\text{(sottraggo: gli 1 si cancellano)}}} \\[9pt]
+          &amp;= \frac{q}{4\pi\varepsilon_0 r}\cdot\frac{\delta z}{r^2} = \frac{q\delta}{4\pi\varepsilon_0 r^2}\cdot\frac zr \\[1pt] &amp;\qquad {\small\color{gray}{\text{(i due mezzi fanno 1)}}}
+          \end{aligned}\]
+          <p class="why"><b>Controllo del prof:</b> se \(\delta \to 0\) le cariche coincidono e V → 0. Torna: le due cariche si annullano solo se stanno nello stesso punto.</p>
+        </div>
+
+        <div class="step">
+          <span class="step-n">Passo 5 · Nasce il momento di dipolo \(\vec p = q\vec\delta\) <span class="chip lez">min 55-58</span></span>
+          <p><b>Il ragionamento.</b> \(z/r\) è il coseno dell'angolo θ fra l'asse z e la direzione di P. Il prodotto \(q\delta\) compare sempre insieme: gli si dà un nome, il <b>momento di dipolo elettrico</b>, un vettore che va da \(-q\) a \(+q\).</p>
+          \[\begin{aligned}
+          V(P) &amp;= \frac{q\delta\cos\theta}{4\pi\varepsilon_0 r^2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(} z/r = \cos\theta\text{)}}} \\[9pt]
+          &amp;= \frac{\vec p\cdot\hat r}{4\pi\varepsilon_0 r^2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(} \vec p = q\vec\delta\text{; } p\cos\theta = \vec p\cdot\hat r\text{)}}}
+          \end{aligned}\]
+          <p class="why"><b>Significato:</b> il dipolo da lontano è descritto da un solo vettore, \(\vec p\), e il suo potenziale cala come \(1/r^2\), più in fretta di quello di una carica sola (\(1/r\)): le due cariche opposte quasi si compensano.</p>
+        </div>
+
+        <div class="step">
+          <span class="step-n">Passo 6 · La componente \(E_z\) <span class="chip lez">min 59-64</span></span>
+          <p><b>Il ragionamento.</b> \(E_z = -\partial V/\partial z\). Scrivo V come \(\frac{q\delta}{4\pi\varepsilon_0}\,z\,r^{-3}\): la z compare due volte, sola e dentro \(r\). Serve la derivata del prodotto, e per \(r^{-3}\) la derivata della funzione composta, con \(\partial r/\partial z = z/r\).</p>
+          \[\begin{aligned}
+          \frac{\partial}{\partial z}\left(r^{-3}\right) &amp;= -3r^{-4}\cdot\frac zr = -\frac{3z}{r^5} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(funzione composta)}}} \\[9pt]
+          E_z &amp;= -\frac{q\delta}{4\pi\varepsilon_0}\left[1\cdot\frac1{r^3} + z\cdot\left(-\frac{3z}{r^5}\right)\right] \\[1pt] &amp;\qquad {\small\color{gray}{\text{(derivata del prodotto } z\cdot r^{-3}\text{)}}} \\[9pt]
+          &amp;= -\frac{q\delta}{4\pi\varepsilon_0}\left[\frac1{r^3} - \frac3{r^3}\frac{z^2}{r^2}\right] \\[1pt] &amp;\qquad {\small\color{gray}{\text{(raccolgo } 1/r^3\text{)}}} \\[9pt]
+          &amp;= \frac{|\vec p|}{4\pi\varepsilon_0 r^3}\left(3\cos^2\theta - 1\right) \\[1pt] &amp;\qquad {\small\color{gray}{\text{(porto dentro il meno; } z^2/r^2 = \cos^2\theta\text{)}}}
+          \end{aligned}\]
+          <p class="why"><b>Da notare:</b> \(E_z\) si annulla dove \(3\cos^2\theta = 1\), cioè \(\cos\theta = 1/\sqrt3\): lì il campo è tutto orizzontale.</p>
+        </div>
+
+        <div class="step">
+          <span class="step-n">Passo 7 · Le componenti \(E_x\), \(E_y\) e \(E_\perp\) <span class="chip lez">min 65-70</span></span>
+          <p><b>Il ragionamento.</b> Ora la variabile x compare solo dentro \(r\): niente derivata del prodotto, solo la funzione composta, con \(\partial r/\partial x = x/r\). Il meno della derivata e il meno davanti a \(\partial V\) si cancellano.</p>
+          \[\begin{aligned}
+          E_x &amp;= -\frac{\partial V}{\partial x} = -\frac{q\delta}{4\pi\varepsilon_0}\,z\left(-\frac{3x}{r^5}\right) = \frac{3|\vec p|}{4\pi\varepsilon_0}\frac{xz}{r^5} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(funzione composta)}}} \\[9pt]
+          E_y &amp;= \frac{3|\vec p|}{4\pi\varepsilon_0}\frac{yz}{r^5} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(stesso conto, y al posto di x)}}} \\[9pt]
+          E_\perp &amp;= \sqrt{E_x^2+E_y^2} = \frac{3|\vec p|}{4\pi\varepsilon_0}\frac{z\sqrt{x^2+y^2}}{r^5} = \frac{3|\vec p|\sin\theta\cos\theta}{4\pi\varepsilon_0 r^3} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(} \sqrt{x^2+y^2} = r\sin\theta\text{, } z = r\cos\theta\text{)}}}
+          \end{aligned}\]
+          <p class="why"><b>Significato:</b> \(E_\perp\) è la parte di campo nel piano perpendicolare al dipolo. Sull'asse (θ = 0) è zero: lì il campo è tutto lungo z.</p>
+        </div>
+
+        <div class="step">
+          <span class="step-n">Passo 8 · Le linee di forza <span class="chip lez">min 70-75</span></span>
+          <p><b>Il ragionamento.</b> Metto insieme le componenti, \(\vec E(P) = E_x\hat\imath + E_y\hat\jmath + E_z\hat k\), e guardo i casi notevoli:</p>
+          <ul>
+            <li>θ = 0 (sull'asse, sopra): solo \(E_z = 2p/4\pi\varepsilon_0 r^3\), positivo;</li>
+            <li>θ = π (sull'asse, sotto): di nuovo solo \(E_z\), ancora diretto come \(\vec p\);</li>
+            <li>\(\cos\theta = 1/\sqrt3\): solo componente orizzontale;</li>
+            <li>θ = 90° (piano equatoriale): \(E_\perp = 0\), \(E_z = -p/4\pi\varepsilon_0 r^3\), opposto a \(\vec p\).</li>
+          </ul>
+          <p class="why"><b>Il disegno:</b> linee che escono da \(+q\), girano ad anello e rientrano in \(-q\), simmetriche attorno all'asse z.</p>
+        </div>
+
+        
+        
+      </div>
+    </div></details><div class="esito" data-id="rac0104-v34">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-D" id="v35"><span class="tag">Dimostrazione · MT04 · lez. 10, min 77-88</span><h3 class="v-tit"><span class="v-n">35</span> Energia del dipolo in un campo esterno: U = −p⃗·E⃗</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Energia del sistema</b> = somma delle energie delle due cariche nel potenziale esterno: \(U = -qV(-q) + qV(+q)\).</li><li><b>Sviluppo al primo ordine</b> di V attorno alla carica −q: \(V(+q) = V_0 + \partial_xV\Delta x + \partial_yV\Delta y + \partial_zV\Delta z\).</li><li><b>Le derivate di V sono −E</b> ⇒ la parte che cambia è \(-\vec E\cdot\vec\delta\); i termini \(qV_0\) si elidono.</li><li><b>qδ⃗ = p⃗</b> ⇒ minima energia quando p è allineato a E.</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ U = -\vec p\cdot\vec E = -pE\cos\theta \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(dalla scheda della dispensa MT04)</span></summary><div>
+      <div class="scheda">
+        <p class="s-id">D · Energia del dipolo in un campo esterno: \(U = -\vec p\cdot\vec E\) <span class="chip lez">lez. 10, min 77-88</span></p>
+        <p><b>Cosa dimostriamo.</b> Un dipolo \(\vec p = q\vec\delta\) (da \(-q\) a \(+q\), con \(\vec\delta \to (\Delta x, \Delta y, \Delta z)\)) è immerso nel campo \(\vec E\) di altre cariche, di potenziale \(V(x,y,z)\). Vogliamo la sua energia potenziale:</p>
+        <ol>
+          <li>il potenziale nel punto della carica \(+q\), partendo da quello della carica \(-q\);</li>
+          <li>l'energia delle due cariche e la sua forma finale \(U = -\vec p\cdot\vec E\);</li>
+          <li>per quale orientazione U è minima.</li>
+        </ol>
+
+        <div class="step">
+          <span class="step-n">Passo 1 · Il potenziale nel punto di \(+q\) <span class="chip lez">min 79-81</span></span>
+          <p><b>Il ragionamento.</b> Chiamo \(V_0\) il potenziale dove sta \(-q\). La carica \(+q\) è spostata di pochissimo, di \(\vec\delta\): il potenziale lì è quasi \(V_0\), più una piccola correzione. La correzione si calcola con lo sviluppo al primo ordine (gli altri termini, in \(\Delta x^2\) ecc., sono trascurabili perché \(\delta\) è minuscolo).</p>
+          \[\begin{aligned}
+          V(+q) &amp;= V_0 + \frac{\partial V}{\partial x}\Delta x + \frac{\partial V}{\partial y}\Delta y + \frac{\partial V}{\partial z}\Delta z + \dots \\[1pt] &amp;\qquad {\small\color{gray}{\text{(sviluppo in serie al primo ordine)}}} \\[9pt]
+          &amp;= V_0 + \nabla V\cdot\vec\delta \\[1pt] &amp;\qquad {\small\color{gray}{\text{(le tre derivate sono le componenti di } \nabla V\text{)}}} \\[9pt]
+          &amp;= V_0 - \vec E\cdot\vec\delta \\[1pt] &amp;\qquad {\small\color{gray}{\text{(} \vec E = -\nabla V\text{)}}}
+          \end{aligned}\]
+          <p class="why"><b>Significato:</b> spostandosi di \(\vec\delta\) il potenziale cambia di «pendenza × passo». Se il passo è lungo il campo, il potenziale scende.</p>
+        </div>
+
+        <div class="step">
+          <span class="step-n">Passo 2 · L'energia delle due cariche <span class="chip lez">min 81-86</span></span>
+          <p><b>Il ragionamento.</b> Il potenziale è energia per unità di carica: una carica in un punto a potenziale V ha energia «carica × V». Il dipolo ha due cariche, quindi due termini. Il termine \(qV_0\) compare con segni opposti e si cancella: conta solo la piccola differenza di potenziale fra testa e coda.</p>
+          \[\begin{aligned}
+          U &amp;= (-q)\,V_0 + (+q)\,V(+q) \\[1pt] &amp;\qquad {\small\color{gray}{\text{(energia = carica × potenziale, per ciascuna)}}} \\[9pt]
+          &amp;= -qV_0 + q\left[V_0 - \vec E\cdot\vec\delta\right] \\[1pt] &amp;\qquad {\small\color{gray}{\text{(passo 1)}}} \\[9pt]
+          &amp;= -\vec E\cdot q\vec\delta \\[1pt] &amp;\qquad {\small\color{gray}{\text{(} -qV_0 + qV_0 = 0\text{)}}} \\[9pt]
+          &amp;= -\vec p\cdot\vec E \\[1pt] &amp;\qquad {\small\color{gray}{\text{(} q\vec\delta = \vec p\text{; il prodotto scalare è commutativo)}}}
+          \end{aligned}\]
+        </div>
+
+        <div class="step">
+          <span class="step-n">Passo 3 · Quando l'energia è minima <span class="chip lez">min 86-88</span></span>
+          <p><b>Il ragionamento.</b> \(U = -pE\cos\theta\), con θ angolo fra \(\vec p\) ed \(\vec E\). Un sistema soggetto a forze conservative va verso il minimo di U.</p>
+          <ul>
+            <li>θ = 0 (\(\vec p\) parallelo a \(\vec E\)): \(U = -pE\), <b>minima</b> → equilibrio stabile;</li>
+            <li>θ = 90°: \(U = 0\) (nulla, ma non minima);</li>
+            <li>θ = 180° (antiparallelo): \(U = +pE\), massima → equilibrio instabile.</li>
+          </ul>
+          <p class="why"><b>Esempio del prof:</b> se la carica sorgente è positiva, il dipolo stabile ha la carica \(+q\) più lontana e la \(-q\) più vicina. Capovolto non è stabile: la repulsione sulla carica vicina vince l'attrazione su quella lontana.</p>
+        </div>
+
+        
+        
+      </div>
+    </div></details><div class="esito" data-id="rac0104-v35">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-D" id="v36"><span class="tag">Dimostrazione · MT04 · lez. 11, min 1-14</span><h3 class="v-tit"><span class="v-n">36</span> Dipolo in un campo esterno: forza e momento</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Forza</b>: in un campo non uniforme le forze su +q e −q sono diverse ⇒ forza totale ≠ 0.</li><li><b>Forza conservativa</b> ⇒ \(\vec F = -\nabla U = \nabla(\vec p\cdot\vec E)\); in un campo uniforme p⃗·E⃗ non dipende dalla posizione ⇒ F = 0.</li><li><b>Momento</b>: per una coppia di forze non dipende dal polo ⇒ polo in −q: \(\vec\tau = \vec\delta\times q\vec E = \vec p\times\vec E\).</li><li><b>|τ| = pE sin θ</b>: nullo solo all'equilibrio; tende ad allineare p a E (energia minima).</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ \vec F = \nabla(\vec p\cdot\vec E), \]\[ \vec\tau = \vec p\times\vec E \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(dalla scheda della dispensa MT04)</span></summary><div>
+      <div class="scheda">
+        <p class="s-id">D · Dipolo in campo esterno: forza e momento <span class="chip lez">lez. 11, min 1-14</span></p>
+        <p><b>Cosa dimostriamo.</b> Un dipolo \(\vec p = q\vec\delta\) in un campo esterno può essere spinto (forza) e girato (momento). Seguiamo il prof:</p>
+        <ol>
+          <li>la forza dall'energia, \(\vec F = -\nabla U\), e perché in un campo uniforme è nulla;</li>
+          <li>in un campo uniforme, il momento \(\vec\tau = \vec p\times\vec E\);</li>
+          <li>che cosa succede quando il dipolo arriva nella posizione di equilibrio.</li>
+        </ol>
+
+        <div class="step">
+          <span class="step-n">Passo 1 · Campo non uniforme: la forza totale non è zero <span class="chip lez">min 2-4</span></span>
+          <p><b>Il ragionamento.</b> Su \(+q\) agisce \(\vec F_{+q} = q\vec E(+)\), su \(-q\) agisce \(\vec F_{-q} = -q\vec E(-)\). Se il campo è diverso nei due punti (non uniforme), le due forze non sono uguali e opposte: resta una forza netta.</p>
+          \[ \vec F_{TOT} = \vec F_{+q} + \vec F_{-q} \neq 0 \]
+        </div>
+
+        <div class="step">
+          <span class="step-n">Passo 2 · La forza dall'energia: \(\vec F = -\nabla U\) <span class="chip lez">min 4-5</span></span>
+          <p><b>Il ragionamento.</b> Invece di sommare le due forze, uso l'energia: le forze elettrostatiche sono conservative, quindi la risultante è meno il gradiente dell'energia potenziale, che conosciamo dalla lez. 10.</p>
+          \[\begin{aligned}
+          \vec F_T &amp;= -\nabla U \\[1pt] &amp;\qquad {\small\color{gray}{\text{(forza conservativa)}}} \\[9pt]
+          &amp;= -\nabla\left(-\vec p\cdot\vec E\right) = \nabla\left(\vec p\cdot\vec E\right) \\[1pt] &amp;\qquad {\small\color{gray}{\text{(} U = -\vec p\cdot\vec E\text{, con } \vec p \text{ costante)}}}
+          \end{aligned}\]
+          <p><b>Campo uniforme.</b> \(\vec E\) è uguale ovunque, quindi \(\vec p\cdot\vec E\) non dipende dalla posizione: tutte le derivate spaziali sono zero.</p>
+          \[ \vec E \text{ uniforme} \;\Longrightarrow\; \vec F_T = 0 \]
+          <p class="why"><b>Significato:</b> in un campo uniforme il dipolo non trasla. Si sposta solo dove il campo cambia da punto a punto.</p>
+        </div>
+
+        <div class="step">
+          <span class="step-n">Passo 3 · Campo uniforme: una coppia di forze <span class="chip lez">min 5-7</span></span>
+          <p><b>Il ragionamento.</b> Con il dipolo inclinato di θ rispetto al campo, \(q\vec E\) su \(+q\) e \(-q\vec E\) su \(-q\) sono uguali e opposte ma <b>non stanno sulla stessa retta</b>: è una coppia. Risultante nulla, ma momento diverso da zero.</p>
+        </div>
+
+        <div class="step">
+          <span class="step-n">Passo 4 · Il momento: \(\vec\tau = \vec p\times\vec E\) <span class="chip lez">min 7-10</span></span>
+          <p><b>Il ragionamento.</b> Per una coppia il momento non dipende dal polo, quindi scelgo il più comodo: la carica \(-q\). La forza su \(-q\) ha braccio zero; resta solo quella su \(+q\), applicata nel punto \(\vec\delta\).</p>
+          \[\begin{aligned}
+          \vec\tau_0 &amp;= \vec\delta\times\vec F_{+q} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(momento = braccio × forza; polo in } -q\text{)}}} \\[9pt]
+          &amp;= \vec\delta\times q\vec E \\[1pt] &amp;\qquad {\small\color{gray}{\text{(} \vec F_{+q} = q\vec E\text{)}}} \\[9pt]
+          &amp;= q\vec\delta\times\vec E = \vec p\times\vec E \\[1pt] &amp;\qquad {\small\color{gray}{\text{(lo scalare q si sposta dove si vuole)}}} \\[9pt]
+          |\vec\tau_0| &amp;= |\vec p|\,|\vec E|\sin\theta \\[1pt] &amp;\qquad {\small\color{gray}{\text{(modulo del prodotto vettoriale)}}}
+          \end{aligned}\]
+          <p class="why"><b>Significato:</b> il momento è nullo solo per θ = 0 (o 180°). Il momento gira il dipolo verso θ = 0: è la tendenza ad allinearsi al campo, cioè ad andare verso il minimo di U.</p>
+        </div>
+
+        <div class="step">
+          <span class="step-n">Passo 5 · Arrivato all'equilibrio, oscilla <span class="chip lez">min 10-14</span></span>
+          <p><b>Il ragionamento.</b> Il momento dà al dipolo un'accelerazione angolare; quando arriva a θ = 0 ha una velocità angolare diversa da zero e quindi supera la posizione. Dall'altra parte il momento è opposto: lo rallenta, lo ferma, lo riporta indietro. Il dipolo <b>oscilla</b> attorno a θ = 0.</p>
+          <p class="why"><b>Riassunto del prof:</b> su un dipolo in campo esterno agiscono due azioni meccaniche, una forza (moto lineare) e un momento (rotazione); tutte e due portano il sistema verso il minimo dell'energia potenziale.</p>
+        </div>
+
+        
+        
+      </div>
+    </div></details><div class="esito" data-id="rac0104-v36">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v37"><span class="tag">Modello · MT04 · lez. 11, min 15-26</span><h3 class="v-tit"><span class="v-n">37</span> Esercizio d'esame: dipolo nel campo di una carica Q</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Solo simbolico</b>: Q > 0 nell'origine, dipolo in A con p⃗ radiale uscente, poi in B con p⃗ ⊥ alla congiungente.</li><li><b>Energia in A</b>: \(U = -\vec p\cdot\vec E\) con cos 0° = 1.</li><li><b>Forza in A</b>: \(\vec F = -\nabla U\) derivando rispetto a r ⇒ verso la carica (attrattiva).</li><li><b>Lavoro esterno A → B</b> = \(U_B - U_A\); in B p ⊥ E ⇒ \(U_B = 0\): lavoro positivo (si esce dal minimo di energia).</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ U_A = -\frac{pQ}{4\pi\varepsilon_0 r_1^2}, \quad \vec F_A = -\hat r\,\frac{pQ}{2\pi\varepsilon_0 r_1^3}, \quad L^{est}_{A\to B} = +\frac{pQ}{4\pi\varepsilon_0 r_1^2} \]</div><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(dalla scheda della dispensa MT04)</span></summary><div>
+      <div class="scheda">
+        <p class="s-id">M · Esercizio d'esame: dipolo nel campo di una carica Q <span class="chip lez">lez. 11, min 15-26</span></p>
+        <p><b>Cosa risolviamo.</b> Una carica Q &gt; 0 è nell'origine. Un dipolo \(\vec p\) sta in A, a distanza \(r_1\), orientato lungo la congiungente in verso uscente; poi viene portato in B, a distanza \(r_2\), con \(\vec p\) perpendicolare alla congiungente. Il prof chiede:</p>
+        <ol>
+          <li>la forza \(\vec F_A\) sul dipolo in A;</li>
+          <li>il lavoro che deve fare un agente esterno per portarlo da A a B.</li>
+        </ol>
+        <svg viewBox="0 0 360 150" role="img" aria-label="Carica Q a sinistra; dipolo nel punto A a distanza r1 con p diretto lungo la congiungente, lontano da Q; dipolo nel punto B a distanza r2 con p perpendicolare alla congiungente" style="width:100%;max-width:360px;display:block;margin:0 auto"><circle cx="40" cy="110" r="9" style="fill:var(--pos)"/><text x="30" y="138" style="fill:var(--pos);font:600 13px var(--f-label)">Q</text>
+          <line x1="40" y1="110" x2="260" y2="110" style="stroke:var(--muted);stroke-dasharray:4 4"/><text x="140" y="128" style="fill:var(--muted);font:600 13px var(--f-label)">r₁</text>
+          <line x1="250" y1="110" x2="300" y2="110" style="stroke:var(--accent);stroke-width:3"/><path d="M296 104 L308 110 L296 116 Z" style="fill:var(--accent)"/>
+          <text x="262" y="100" style="fill:var(--ink);font:600 13px var(--f-label)">A · p</text>
+          <line x1="40" y1="110" x2="200" y2="30" style="stroke:var(--muted);stroke-dasharray:4 4"/><text x="110" y="60" style="fill:var(--muted);font:600 13px var(--f-label)">r₂</text>
+          <line x1="200" y1="30" x2="220" y2="70" style="stroke:var(--accent);stroke-width:3"/><path d="M213 66 L224 77 L225 62 Z" style="fill:var(--accent)"/>
+          <text x="226" y="34" style="fill:var(--ink);font:600 13px var(--f-label)">B · p</text></svg>
+
+        <div class="step">
+          <span class="step-n">Passo 1 · Prima di calcolare: attrattiva o repulsiva? <span class="chip lez">min 22-23</span></span>
+          <p><b>Il ragionamento.</b> Con \(\vec p\) uscente, la coda \(-q\) è più vicina a Q della testa \(+q\). Q attrae \(-q\) più di quanto respinga \(+q\), perché il campo di Q è più forte da vicino: la forza netta deve essere <b>verso Q</b>. Il calcolo dovrà confermarlo.</p>
+        </div>
+
+        <div class="step">
+          <span class="step-n">Passo 2 · L'energia in A <span class="chip lez">min 19-20</span></span>
+          <p><b>Il ragionamento.</b> Tutto passa dall'energia \(U = -\vec p\cdot\vec E\). In A il campo di Q è radiale uscente, parallelo a \(\vec p\): l'angolo è 0°.</p>
+          \[\begin{aligned}
+          \vec E_A &amp;= \frac{Q}{4\pi\varepsilon_0 r_1^2}\,\hat r_1 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(campo di una carica puntiforme)}}} \\[9pt]
+          U &amp;= -|\vec p|\,|\vec E|\cos0^\circ = -\frac{|\vec p|\,Q}{4\pi\varepsilon_0 r_1^2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(} \cos0^\circ = 1\text{)}}}
+          \end{aligned}\]
+        </div>
+
+        <div class="step">
+          <span class="step-n">Passo 3 · La forza: derivata rispetto a \(r_1\) <span class="chip lez">min 20-24</span></span>
+          <p><b>Il ragionamento.</b> \(\vec F = -\nabla U\). U dipende solo dalla distanza, quindi del gradiente resta solo la componente radiale: \(-\partial U/\partial r_1\) lungo \(\hat r_1\). Derivo \(1/r_1^2 = r_1^{-2}\): viene \(-2r_1^{-3}\). Attenzione ai tre segni meno.</p>
+          \[\begin{aligned}
+          \vec F &amp;= -\frac{\partial U}{\partial r_1}\,\hat r_1 = -\frac{\partial}{\partial r_1}\left(-\frac{|\vec p|Q}{4\pi\varepsilon_0}\,r_1^{-2}\right)\hat r_1 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(gradiente in coordinate polari: componente radiale)}}} \\[9pt]
+          &amp;= -\left[-\frac{|\vec p|Q}{4\pi\varepsilon_0}\cdot\left(-2r_1^{-3}\right)\right]\hat r_1 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(derivata di } r^{-2} = -2r^{-3}\text{)}}} \\[9pt]
+          &amp;= -\frac{2|\vec p|Q}{4\pi\varepsilon_0 r_1^3}\,\hat r_1 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(meno per meno per meno fa meno)}}} \\[9pt]
+          &amp;= (-\hat r_1)\,\frac{|\vec p|\,Q}{2\pi\varepsilon_0 r_1^3} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(semplifico il 2)}}}
+          \end{aligned}\]
+          <p class="why"><b>Significato:</b> il verso \(-\hat r_1\) punta verso Q: forza attrattiva, come previsto nel passo 1. Va come \(1/r^3\): cala più in fretta della forza di Coulomb.</p>
+        </div>
+
+        <div class="step">
+          <span class="step-n">Passo 4 · Il lavoro esterno da A a B <span class="chip lez">min 24-26</span></span>
+          <p><b>Il ragionamento.</b> Il lavoro del campo è \(-\Delta U\); quello di un agente esterno che sposta lentamente il dipolo contro il campo è \(+\Delta U\). In B \(\vec p\) è perpendicolare a \(\vec E_B\): il prodotto scalare è nullo, qualunque sia \(r_2\).</p>
+          \[\begin{aligned}
+          L^{est}_{A\to B} &amp;= U_B - U_A = \left(-\vec p_B\cdot\vec E_B\right) - \left(-\vec p_A\cdot\vec E_A\right) \\[1pt] &amp;\qquad {\small\color{gray}{\text{(lavoro esterno = } +\Delta U\text{)}}} \\[9pt]
+          &amp;= 0 + \frac{|\vec p|\,Q}{4\pi\varepsilon_0 r_1^2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(} \vec p_B\perp\vec E_B \Rightarrow \vec p_B\cdot\vec E_B = 0\text{)}}}
+          \end{aligned}\]
+          <p class="why"><b>Significato (parole del prof):</b> il lavoro è positivo perché in A il dipolo era nella posizione di energia minima; cambiare qualsiasi cosa rispetto al minimo fa aumentare U, e quell'energia deve fornirla l'esterno.</p>
+        </div>
+
+        
+        
+      </div>
+    </div></details><div class="esito" data-id="rac0104-v37">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><div class="tempo">⏱ Stima <b>32 min</b> · tu: <input type="number" min="0" step="5" inputmode="numeric" data-id="rac0104-s4" aria-label="Minuti impiegati"> min</div><button class="done" data-sec="s4" data-min="32" type="button">Segna “4 · MT04 Dipolo” come fatto</button></div>
+<div class="part" id="s5" data-part="5 · Lez. 12"><div class="part-head"><span class="part-n">5 / 5</span><h2>Lez. 12 · Esercitazione (prof. Paoloni) · MT03</h2><span class="level">lez. 12 · 4 voci (0 D, 4 M) · 32 minuti</span></div><div class="elenco"><p class="eti">In questa parte</p><ol start="38"><li><a href="#v38">M · Potenziale di un segmento carico λ</a></li><li><a href="#v39">M · Semicerchio carico: E e V nel centro (λ uniforme e +λ/−λ)</a></li><li><a href="#v40">M · Doppio strato σ₁ = 3σ, σ₂ = σ e potenziale dello strato singolo</a></li><li><a href="#v41">M · Sfera con cavità non centrata: campo per sovrapposizione</a></li></ol></div><section class="b b-voce b-M" id="v38"><span class="tag">Modello · MT03 · lez. 12</span><h3 class="v-tit"><span class="v-n">38</span> Potenziale di un segmento carico λ</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>dV del singolo dq = λ dx</b> — è uno scalare: niente componenti.</li><li><b>Distanza di dq da P</b> in funzione della sua posizione x.</li><li><b>Integro</b> su tutto il segmento.</li><li><b>Dove metto V = 0</b>: distribuzione finita ⇒ all'infinito va bene.</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ V(P) = \frac{\lambda}{4\pi\varepsilon_0}\ln\frac{\sqrt{d^2+L^2/4}+L/2}{\sqrt{d^2+L^2/4}-L/2}\quad(P\text{ sull'asse del segmento, a distanza } d) \]</div><p class="nota">Lez. 12: esercitazione del prof. Paoloni, senza registrazione: svolgimento ricostruito dalla tua mappa «Lez. 12». ⚠️ Dalla mappa non si legge dove fosse P: qui il caso con P sull'asse del segmento (e il rimando a 9.3 se era sul prolungamento).</p><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(ricostruito dalla tua mappa della lez. 12)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Impostazione</span><p><b>Il ragionamento.</b> Segmento da x = −L/2 a L/2, P sull'asse del segmento a distanza d.</p>\[ dV = \frac{\lambda\,dx}{4\pi\varepsilon_0\sqrt{x^2+d^2}} \]</div><div class="step"><span class="step-n">Passo 2 · Integro</span><p><b>Il ragionamento.</b> Primitiva notevole \(\int dx/\sqrt{x^2+d^2} = \ln(x + \sqrt{x^2+d^2})\).</p>\[\begin{aligned}
+V &amp;= \frac{\lambda}{4\pi\varepsilon_0}\left[\ln\left(x+\sqrt{x^2+d^2}\right)\right]_{-L/2}^{L/2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(primitiva)}}} \\[9pt]
+ &amp;= \frac{\lambda}{4\pi\varepsilon_0}\ln\frac{\sqrt{d^2+L^2/4}+L/2}{\sqrt{d^2+L^2/4}-L/2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(differenza di logaritmi)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 3 · Se P è sul prolungamento</span><p><b>Il ragionamento.</b> Stesso metodo: è l'es. 9.3, \(V = \frac{\lambda}{4\pi\varepsilon_0}\ln\frac{d+L}{d}\).</p></div></div></div></details><div class="esito" data-id="rac0104-v38">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v39"><span class="tag">Modello · MT03 · lez. 12</span><h3 class="v-tit"><span class="v-n">39</span> Semicerchio carico: E e V nel centro (λ uniforme e +λ/−λ)</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>V</b>: tutti gli elementi sono a distanza R dal centro ⇒ semplice definizione, \(V = Q/4\pi\varepsilon_0R\).</li><li><b>E per λ uniforme</b>: elementi simmetrici a coppie ⇒ una componente si elide, l'altra si somma; integrale in θ.</li><li><b>+λ / −λ</b>: ragiono sui dE delle singole cariche ⇒ ora si elide l'altra componente e si sommano due contributi uguali (2E_y); V = 0.</li><li><b>Prima capisco com'è fatto E</b> (disegno dei dE), poi calcolo: stesso procedimento.</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ V(O) = \frac{\lambda}{4\varepsilon_0},\ \ E(O) = \frac{\lambda}{2\pi\varepsilon_0 R}\ (\lambda\text{ uniforme}); \]\[ V(O) = 0,\ \ E(O) = \frac{\lambda}{2\pi\varepsilon_0 R}\ (+\lambda/-\lambda) \]</div><p class="nota">Lez. 12: esercitazione del prof. Paoloni, senza registrazione: svolgimento ricostruito dalla tua mappa «Lez. 12».</p><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(ricostruito dalla tua mappa della lez. 12)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Potenziale</span><p><b>Il ragionamento.</b> Carica totale \(Q = \lambda\pi R\), tutta a distanza R.</p>\[\begin{aligned}
+V(O) &amp;= \frac{1}{4\pi\varepsilon_0 R}\int dq = \frac{\lambda\pi R}{4\pi\varepsilon_0 R} = \frac{\lambda}{4\varepsilon_0} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(tutti a distanza R)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Campo, λ uniforme</span><p><b>Il ragionamento.</b> Semicerchio a «C» (a sinistra di O); elemento \(dq = \lambda R\,d\theta\), θ dall'asse x. Le componenti verticali si elidono a coppie.</p>\[\begin{aligned}
+dE_x &amp;= \frac{\lambda R\,d\theta}{4\pi\varepsilon_0 R^2}\cos\theta \\[1pt] &amp;\qquad {\small\color{gray}{\text{(proiezione sull'asse di simmetria)}}} \\[9pt]
+E_x &amp;= \frac{\lambda}{4\pi\varepsilon_0 R}\int_{-\pi/2}^{\pi/2}\cos\theta\,d\theta = \frac{2\lambda}{4\pi\varepsilon_0 R} = \frac{\lambda}{2\pi\varepsilon_0 R} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(primitiva sin θ)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 3 · Campo, +λ sopra e −λ sotto</span><p><b>Il ragionamento.</b> Il dE di +λ esce dalla carica, quello di −λ punta verso la carica: le componenti orizzontali ora si elidono, quelle verticali (verso −λ) si sommano.</p>\[\begin{aligned}
+E_y &amp;= 2\cdot\frac{\lambda}{4\pi\varepsilon_0 R}\int_0^{\pi/2}\cos\theta\,d\theta = \frac{\lambda}{2\pi\varepsilon_0 R} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(due quarti uguali)}}} \\[9pt]
+V(O) &amp;= \frac{\lambda\frac{\pi R}2 - \lambda\frac{\pi R}2}{4\pi\varepsilon_0 R} = 0 \\[1pt] &amp;\qquad {\small\color{gray}{\text{(cariche opposte alla stessa distanza)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 4 · Da ricordare</span><p><b>Il ragionamento.</b> E = 0 non implica V = 0 e viceversa: qui V = 0 ma E ≠ 0.</p></div></div></div></details><div class="esito" data-id="rac0104-v39">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v40"><span class="tag">Modello · MT03 · lez. 12</span><h3 class="v-tit"><span class="v-n">40</span> Doppio strato σ₁ = 3σ, σ₂ = σ e potenziale dello strato singolo</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Campo per sovrapposizione</b>: ogni strato dà σ/2ε₀ uscente da entrambi i lati; sommo nelle tre zone.</li><li><b>V = 0 non all'infinito</b>: lo strato è infinito ⇒ il potenziale all'∞ diverge. Scelgo un punto comodo: V(0) = 0.</li><li><b>−ΔV = ∫E⃗·dl⃗</b>: suddivido il percorso in porzioni (una per zona) e integro; il segno lo intuisco dal grafico («l'omino che tira» la carica di prova).</li><li><b>Strato singolo</b>: E = σ/2ε₀ ⇒ V scende linearmente allontanandosi (σ > 0).</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ E = -\frac{2\sigma}{\varepsilon_0},\ \frac{\sigma}{\varepsilon_0},\ \frac{2\sigma}{\varepsilon_0}\ (\text{sinistra, in mezzo, destra}); \]\[ V_{strato}(x) = -\frac{\sigma|x|}{2\varepsilon_0} \]</div><p class="nota">Lez. 12: esercitazione del prof. Paoloni, senza registrazione: svolgimento ricostruito dalla tua mappa «Lez. 12». ⚠️ Nella mappa il secondo strato è σ (positivo: le frecce di E₂ escono da entrambi i lati); nel registro c'era scritto −σ.</p><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(ricostruito dalla tua mappa della lez. 12)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Campo nelle tre zone</span><p><b>Il ragionamento.</b> Strato 3σ in x = 0, strato σ in x = L; positivo = verso +x.</p>\[\begin{aligned}
+E(x&lt;0) &amp;= -\frac{3\sigma}{2\varepsilon_0} - \frac{\sigma}{2\varepsilon_0} = -\frac{2\sigma}{\varepsilon_0} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(entrambi verso sinistra)}}} \\[9pt]
+E(0 &lt; x &lt; L) &amp;= \frac{3\sigma}{2\varepsilon_0} - \frac{\sigma}{2\varepsilon_0} = \frac{\sigma}{\varepsilon_0} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(versi opposti)}}} \\[9pt]
+E(x>L) &amp;= \frac{3\sigma}{2\varepsilon_0} + \frac{\sigma}{2\varepsilon_0} = \frac{2\sigma}{\varepsilon_0} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(entrambi verso destra)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Potenziale con V(0) = 0</span><p><b>Il ragionamento.</b> \(V(x) = V(0) - \int_0^x E\,dx'\), una porzione per zona.</p>\[\begin{aligned}
+V(x&lt;0) &amp;= \frac{2\sigma}{\varepsilon_0}x \\[1pt] &amp;\qquad {\small\color{gray}{\text{((negativo: x &lt; 0))}}} \\[9pt]
+V(0 &lt; x &lt; L) &amp;= -\frac{\sigma}{\varepsilon_0}x \\[1pt] &amp;\qquad {\small\color{gray}{\text{(zona centrale)}}} \\[9pt]
+V(x>L) &amp;= -\frac{\sigma L}{\varepsilon_0} - \frac{2\sigma}{\varepsilon_0}(x-L) \\[1pt] &amp;\qquad {\small\color{gray}{\text{(riparto da V(L))}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 3 · Strato singolo</span><p><b>Il ragionamento.</b> Uno strato σ in x = 0, V(0) = 0.</p>\[ V(x) = -\frac{\sigma}{2\varepsilon_0}|x| \]</div></div></div></details><div class="esito" data-id="rac0104-v40">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><section class="b b-voce b-M" id="v41"><span class="tag">Modello · MT03 · lez. 12</span><h3 class="v-tit"><span class="v-n">41</span> Sfera con cavità non centrata: campo per sovrapposizione</h3><div class="logica"><p class="eti">Passaggi logici · il perché di ogni passo</p><ol><li><b>Niente Gauss</b>: la distribuzione non è simmetrica, il campo è «irregolare» ⇒ il flusso non dà E.</li><li><b>Salvataggio: sovrapposizione degli effetti</b> — sfera piena con +ρ + sferetta (la cavità) con −ρ.</li><li><b>Ognuna delle due è simmetrica</b> ⇒ per ognuna Gauss dà il campo; poi sommo i singoli E⃗.</li></ol></div><div class="box-ris"><div class="t">Risultato</div>\[ E(P) = \frac{\rho R^3}{3\varepsilon_0 x^2} - \frac{\rho a^3}{3\varepsilon_0 (x-b)^2}\quad(P\text{ fuori, sulla retta } OO') \]</div><p class="nota">Lez. 12: esercitazione del prof. Paoloni, senza registrazione: svolgimento ricostruito dalla tua mappa «Lez. 12».</p><details class="svolg"><summary>Svolgimento completo del prof <span class="fonte">(ricostruito dalla tua mappa della lez. 12)</span></summary><div><div class="scheda"><div class="step"><span class="step-n">Passo 1 · Le due sfere</span><p><b>Il ragionamento.</b> Sfera di raggio R e centro O; cavità di raggio a e centro O', con OO' = b; P sull'asse x a distanza x da O.</p>\[\begin{aligned}
+E_{+\rho}(P) &amp;= \frac{\rho\frac43\pi R^3}{4\pi\varepsilon_0 x^2} = \frac{\rho R^3}{3\varepsilon_0 x^2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(Gauss, sfera piena)}}} \\[9pt]
+E_{-\rho}(P) &amp;= -\frac{\rho a^3}{3\varepsilon_0 (x-b)^2} \\[1pt] &amp;\qquad {\small\color{gray}{\text{(Gauss, sferetta negativa)}}}
+\end{aligned}\]</div><div class="step"><span class="step-n">Passo 2 · Somma</span><p><b>Il ragionamento.</b> Stessa direzione (asse x): sommo con il segno.</p>\[ E(P) = \frac{\rho}{3\varepsilon_0}\left(\frac{R^3}{x^2} - \frac{a^3}{(x-b)^2}\right) \]</div></div></div></details><div class="esito" data-id="rac0104-v41">Lo sai ripetere a pagina chiusa? <button type="button" data-v="ok">✅ sì</button><button type="button" data-v="mezzo">⚠️ in parte</button><button type="button" data-v="no">❌ no</button></div></section><div class="tempo">⏱ Stima <b>32 min</b> · tu: <input type="number" min="0" step="5" inputmode="numeric" data-id="rac0104-s5" aria-label="Minuti impiegati"> min</div><button class="done" data-sec="s5" data-min="32" type="button">Segna “5 · Lez. 12” come fatto</button></div>
+</main>
+</div>
+
+<div class="toolbar" id="toolbar" role="toolbar" aria-label="Sfoglia la dispensa">
+  <button class="tb-btn" id="bIdx" type="button" title="Vai all'indice">Indice</button>
+  <span class="tb-sep"></span>
+  <button class="tb-btn arrow" id="bPrev" type="button" aria-label="Pagina precedente">‹</button>
+  <span id="pgNum" aria-live="polite">pag. 1</span>
+  <button class="tb-btn arrow" id="bNext" type="button" aria-label="Pagina successiva">›</button>
+  <span class="tb-sep"></span>
+  <button class="tb-btn" id="bFlip" type="button" title="Quante pagine girare a ogni passo">sfoglia di 2</button>
+  <button class="tb-btn" id="bSmall" type="button" aria-label="Testo più piccolo">A−</button>
+  <button class="tb-btn" id="bBig" type="button" aria-label="Testo più grande">A+</button>
+  <span class="tb-sep"></span>
+  <span id="railSlot"></span>
+  <button class="tb-btn" id="bCloud" type="button" title="Salvataggio dei minuti nel tuo account">☁︎</button>
+</div>
+<dialog id="dlgCloud">
+  <form method="dialog" id="fCloud">
+    <b>Salva minuti ed esiti nel tuo account</b>
+    <span class="msg">Stessa email e password delle tue app (Cattura, Bussola…). Se sei già entrato in una di loro su questo dispositivo, sei già dentro.</span>
+    <input type="email" id="cEmail" autocomplete="username" placeholder="email" required>
+    <input type="password" id="cPass" autocomplete="current-password" placeholder="password" required>
+    <span class="msg" id="cMsg"></span>
+    <div class="riga"><button class="tb-btn" value="annulla" formnovalidate type="submit">Chiudi</button><button class="tb-btn" id="cEntra" type="button">Entra</button></div>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  const box = document.getElementById('formulario'), b = document.getElementById('bQuiz');
+  if (!box || !b) return;
+  b.addEventListener('click', () => {
+    const on = box.classList.toggle('quiz');
+    box.querySelectorAll('.f-eq.show').forEach(e => e.classList.remove('show'));
+    b.textContent = on ? 'Mostra tutte le formule' : 'Mettiti alla prova';
+  });
+  box.addEventListener('click', ev => {
+    const e = ev.target.closest('.f-eq');
+    if (e && box.classList.contains('quiz')) e.classList.toggle('show');
+  });
+})();
+</script>
+
+
+
+<script>
+/* Avanzamento: pieno = parti segnate come fatte (pesate sui minuti), chiaro = dove sei arrivato a leggere.
+   Le spunte restano salvate solo in questo browser. */
+(function () {
+  const KEY = 'rac0104-dispensa-fatto';   // ← cambiare per ogni dispensa
+  const btns = [...document.querySelectorAll('.done')];
+  const total = btns.reduce((a, b) => a + +b.dataset.min, 0);
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { done = {}; }
+  const fill = document.getElementById('pgFill'), read = document.getElementById('pgRead');
+  const pct = document.getElementById('pgPct'), mins = document.getElementById('pgMin'), list = document.getElementById('pgList');
+  btns.forEach(b => b.dataset.label = b.textContent.match(/“(.*)”/)[1]);
+  const target = sec => sec === 'intro' ? 'ripasso' : sec;
+  list.innerHTML = btns.map(b => `<li data-sec="${b.dataset.sec}"><a href="#${target(b.dataset.sec)}"><span class="ck"></span><span>${b.dataset.label}</span></a></li>`).join('');
+  const lis = [...list.children];
+  let cur = 'intro';
+
+  function paint() {
+    let m = 0;
+    btns.forEach((b, i) => {
+      const on = !!done[b.dataset.sec];
+      b.classList.toggle('is-done', on);
+      b.setAttribute('aria-pressed', on);
+      b.textContent = on ? '✓ ' + b.dataset.label + ' · fatto' : 'Segna “' + b.dataset.label + '” come fatto';
+      lis[i].classList.toggle('done', on);
+      lis[i].querySelector('.ck').textContent = on ? '✓' : '';
+      if (on) m += +b.dataset.min;
+    });
+    lis.forEach(li => li.classList.toggle('cur', li.dataset.sec === cur));
+    const p = Math.round(m / total * 100);
+    fill.style.width = p + '%';
+    pct.textContent = p + '%';
+    mins.textContent = p < 100 ? 'fatto · ~' + (total - m) + ' min' : 'fatto';
+  }
+  btns.forEach(b => b.addEventListener('click', () => {
+    done[b.dataset.sec] = !done[b.dataset.sec];
+    try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
+    paint();
+  }));
+
+  const parts = [...document.querySelectorAll('[data-part]')];
+  const secOf = id => (id === 'ripasso' || id === 'quadro') ? 'intro' : (/^s\d+$/.test(id) ? id : null);
+  function onScroll() {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    read.style.height = (h > 0 ? Math.min(100, scrollY / h * 100) : 0) + '%';
+    let c = 'intro';
+    for (const el of parts) if (el.getBoundingClientRect().top < innerHeight * 0.35) c = secOf(el.id) || c;
+    if (c !== cur) { cur = c; paint(); }
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  paint(); onScroll();
+})();
+</script>
+<script>
+// Minuti impiegati ed esiti delle schede: sempre salvati su questo dispositivo (localStorage);
+// se c'è l'accesso, lo script del cloud qui sotto li copia anche su Supabase (tabella fisica2_dati).
+(() => {
+  const salva = (k, v) => { try { v === null || v === '' ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+  const leggi = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const avvisa = (chiave, valore) => document.dispatchEvent(new CustomEvent('fisica2:cambio', { detail: { chiave, valore } }));
+  const esiti = {}, minuti = {};
+  document.querySelectorAll('.esito').forEach(box => {
+    const id = box.dataset.id; let v = leggi('esito-' + id);
+    const paint = () => box.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+    box.querySelectorAll('button').forEach(b => b.onclick = () => {
+      v = v === b.dataset.v ? null : b.dataset.v; salva('esito-' + id, v); paint();
+      avvisa('esito:' + id, v ? { v, il: new Date().toISOString() } : null);
+    });
+    esiti[id] = nv => { v = nv; salva('esito-' + id, v); paint(); };
+    paint();
+  });
+  document.querySelectorAll('.tempo input').forEach(inp => {
+    const id = inp.dataset.id;
+    inp.value = leggi('minuti-' + id) || '';
+    inp.addEventListener('change', () => {
+      const n = inp.value === '' ? null : Math.max(0, Math.round(+inp.value));
+      salva('minuti-' + id, n === null ? null : String(n));
+      avvisa('minuti:' + id, n === null ? null : { min: n, il: new Date().toISOString() });
+    });
+    minuti[id] = n => { inp.value = n == null ? '' : n; salva('minuti-' + id, n == null ? null : String(n)); };
+  });
+  // usato dallo script del cloud: tutti i valori locali, e come applicare un valore arrivato dal server
+  window.F2 = {
+    locali() {
+      const out = {};
+      for (const id in minuti) { const m = leggi('minuti-' + id); if (m) out['minuti:' + id] = { min: +m }; }
+      for (const id in esiti) { const v = leggi('esito-' + id); if (v) out['esito:' + id] = { v }; }
+      return out;
+    },
+    applica(chiave, valore) {
+      const [tipo, id] = [chiave.slice(0, chiave.indexOf(':')), chiave.slice(chiave.indexOf(':') + 1)];
+      if (tipo === 'minuti' && minuti[id]) minuti[id](valore ? valore.min : null);
+      if (tipo === 'esito' && esiti[id]) esiti[id](valore ? valore.v : null);
+    }
+  };
+})();
+</script>
+<script type="module">
+// Salvataggio su Supabase: stesso progetto e stesso account delle altre app (valori PUBBLICI: la sicurezza
+// sta nelle regole RLS di strumenti/fisica2.sql). Sulla stessa origine (gfeola21gf-ai.github.io) l'accesso
+// fatto in un'altra app vale anche qui. Se qualcosa non va, la dispensa funziona lo stesso (solo locale).
+const URL = "https://hcseefgwbxfmtjccbrkq.supabase.co";
+const CHIAVE = "sb_publishable_2m7zEzOSvmB2Gl8d5lEXfg_k3NSaOQr";
+const PREFISSO = "rac0104-";
+const b = document.getElementById('bCloud'), dlg = document.getElementById('dlgCloud');
+const msg = document.getElementById('cMsg');
+const stato = (t, ok) => { b.textContent = t; b.classList.toggle('ok', !!ok); };
+let sb = null, utente = null;
+try {
+  const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/+esm");
+  sb = createClient(URL, CHIAVE);
+} catch (e) { stato('☁︎ ✕'); b.title = 'Salvataggio nel cloud non disponibile: i minuti restano su questo dispositivo'; }
+
+async function sincronizza() {
+  if (!sb || !utente) return;
+  stato('☁︎ …');
+  const { data, error } = await sb.from('fisica2_dati').select('chiave, valore')
+    .or(`chiave.like.minuti:${PREFISSO}%,chiave.like.esito:${PREFISSO}%`);
+  if (error) { stato('☁︎ !'); b.title = 'Errore: ' + error.message; return; }
+  const server = {};
+  for (const r of data) { server[r.chiave] = r.valore; window.F2.applica(r.chiave, r.valore); }
+  const nuovi = Object.entries(window.F2.locali()).filter(([k]) => !(k in server))
+    .map(([chiave, valore]) => ({ chiave, valore: { ...valore, il: new Date().toISOString() } }));
+  if (nuovi.length) await sb.from("fisica2_dati").upsert(nuovi, { onConflict: "user_id,chiave" });
+  stato('☁︎ ✓', true); b.title = 'Minuti ed esiti salvati nel tuo account (' + (utente.email || '') + ')';
+}
+
+document.addEventListener('fisica2:cambio', async ev => {
+  if (!sb || !utente) return;
+  const { chiave, valore } = ev.detail;
+  stato('☁︎ …');
+  const { error } = await sb.from("fisica2_dati").upsert({ chiave, valore }, { onConflict: "user_id,chiave" });
+  error ? stato('☁︎ !') : stato('☁︎ ✓', true);
+});
+
+b.addEventListener('click', () => {
+  if (!sb) return;
+  if (utente) { msg.textContent = 'Sei dentro come ' + (utente.email || '') + '.'; }
+  dlg.showModal();
+});
+document.getElementById('cEntra').addEventListener('click', async () => {
+  if (!sb) return;
+  const email = document.getElementById('cEmail').value.trim(), password = document.getElementById('cPass').value;
+  if (!email || !password) { msg.textContent = 'Scrivi email e password.'; return; }
+  msg.textContent = 'Entro…';
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) { msg.textContent = 'Non riesco a entrare: ' + error.message; return; }
+  utente = data.user; document.getElementById('cPass').value = ''; msg.textContent = ''; dlg.close();
+  sincronizza();
+});
+
+if (sb) {
+  const { data } = await sb.auth.getSession();
+  utente = data.session ? data.session.user : null;
+  if (utente) sincronizza(); else stato('☁︎ Accedi');
+}
+</script>
+<script>
+/* Modalità libro: la dispensa è divisa in colonne alte quanto lo schermo (le pagine); si sfoglia spostando la vista di una o due colonne. */
+(function () {
+  const main = document.querySelector('.sheet main');
+  document.getElementById('railSlot').appendChild(document.getElementById('prog'));
+  const num = document.getElementById('pgNum'), prev = document.getElementById('bPrev'), next = document.getElementById('bNext');
+  const flipBtn = document.getElementById('bFlip');
+  const KEY = 'rac0104-libro';   // ← cambiare per ogni dispensa
+  let st = { fs: 16, flip: 2, frac: 0 };
+  try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let count = 2, gap = 72, step = 1, total = 1, idx = 0;
+
+  function measure() {
+    count = innerWidth >= 900 ? 2 : 1;
+    gap = count === 2 ? 72 : 40;
+    document.documentElement.style.setProperty('--fs', st.fs + 'px');
+    main.style.columnCount = count;
+    main.style.columnGap = gap + 'px';
+    const pw = (main.clientWidth - gap * (count - 1)) / count, ph = main.clientHeight;
+    document.querySelectorAll('.lab canvas').forEach(c => {
+      c.style.width = Math.max(160, Math.min(pw - 30, ph * 0.5 * c.width / c.height)) + 'px';
+    });
+    step = pw + gap;
+    total = Math.max(1, Math.round((main.scrollWidth + gap) / step));
+  }
+  const maxIdx = () => Math.max(0, total - count);
+  const align = () => { if (count === 2 && st.flip === 2) idx -= idx % 2; };
+  function show(anim) {
+    idx = Math.min(Math.max(0, idx), maxIdx());
+    const before = main.scrollLeft;
+    main.scrollLeft = Math.round(idx * step);
+    // effetto "pagina che gira": breve scivolata nella direzione in cui si sfoglia
+    if (anim && !reduce && main.animate && main.scrollLeft !== before) {
+      const dir = main.scrollLeft > before ? 1 : -1;
+      main.animate([{ opacity: 0.2, transform: 'translateX(' + (dir * 28) + 'px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 220, easing: 'ease-out' });
+    }
+    const a = idx + 1, b = Math.min(total, idx + count);
+    num.textContent = 'pag. ' + (a === b ? a : a + '–' + b) + ' di ' + total;
+    prev.disabled = idx <= 0;
+    next.disabled = idx >= maxIdx();
+    flipBtn.hidden = count !== 2;
+    flipBtn.textContent = st.flip === 2 ? 'sfoglia di 2' : 'sfoglia di 1';
+    st.frac = total > 1 ? idx / (total - 1) : 0;
+    save();
+  }
+  function layout() { measure(); idx = Math.round(st.frac * (total - 1)); align(); show(false); }
+  function relayout() { measure(); show(false); }
+  function turn(dir) { idx += dir * (count === 2 ? st.flip : 1); show(true); }
+  function pageOf(el) {
+    const r = el.getBoundingClientRect(), m = main.getBoundingClientRect();
+    return Math.floor((r.left - m.left + main.scrollLeft + 2) / step);
+  }
+
+  prev.addEventListener('click', () => turn(-1));
+  next.addEventListener('click', () => turn(1));
+  flipBtn.addEventListener('click', () => { st.flip = 3 - st.flip; align(); show(false); });
+  document.getElementById('bSmall').addEventListener('click', () => { st.fs = Math.max(13, st.fs - 1); layout(); });
+  document.getElementById('bBig').addEventListener('click', () => { st.fs = Math.min(24, st.fs + 1); layout(); });
+  document.getElementById('bIdx').addEventListener('click', () => { idx = pageOf(document.querySelector('nav')); align(); show(true); });
+
+  // link interni (indice, rimandi): vai alla pagina giusta invece di scorrere
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const t = document.querySelector(a.getAttribute('href'));
+    if (!t) return;
+    e.preventDefault();
+    idx = pageOf(t); align(); show(true);
+  });
+  // tastiera
+  addEventListener('keydown', e => {
+    if (e.target.closest('input, textarea, select')) return;
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); turn(1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); turn(-1); }
+  });
+  // swipe con il dito (iPad) o con il mouse trascinando
+  let sx = null, sy = 0;
+  main.addEventListener('pointerdown', e => {
+    sx = e.target.closest('canvas, input, button, summary, a, .lab') ? null : e.clientX; sy = e.clientY;
+  });
+  main.addEventListener('pointerup', e => {
+    if (sx === null) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) turn(dx < 0 ? 1 : -1);
+    sx = null;
+  });
+  // trackpad e rotella: un gesto = una pagina
+  let acc = 0, lastTurn = 0, accTimer = 0;
+  main.addEventListener('wheel', e => {
+    if (e.target.closest('mjx-container') && Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    acc += Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    clearTimeout(accTimer); accTimer = setTimeout(() => { acc = 0; }, 200);
+    const now = Date.now();
+    if (Math.abs(acc) > 60 && now - lastTurn > 500) { turn(acc > 0 ? 1 : -1); acc = 0; lastTurn = now; }
+  }, { passive: false });
+  // se il browser sposta la vista da solo (es. passando con Tab), riallinea alla pagina
+  let scTimer = 0;
+  main.addEventListener('scroll', () => {
+    clearTimeout(scTimer);
+    scTimer = setTimeout(() => {
+      if (Math.abs(main.scrollLeft - idx * step) > 4) { idx = Math.round(main.scrollLeft / step); align(); show(false); }
+    }, 200);
+  });
+  // aprire o chiudere una risposta cambia il numero di pagine
+  document.addEventListener('toggle', relayout, true);
+  addEventListener('resize', layout);
+
+  layout();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+  addEventListener('load', () => {
+    const mj = window.MathJax;
+    if (mj && mj.startup && mj.startup.promise) mj.startup.promise.then(layout); else layout();
+  });
+})();
+</script>

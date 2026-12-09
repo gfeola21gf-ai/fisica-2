@@ -1,0 +1,916 @@
+<meta charset="utf-8">
+<title>Autoverifica MT04 · Dipolo elettrico</title>
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icona-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7a1d30">
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js" defer></script>
+<style>
+/* Layout: una colonna da quaderno di studio (max ~68ch), blocchi etichettati come nel metodo dell'utente, laboratori a tutta colonna.
+   Tema unico chiaro, per scelta dell'utente: leggibile anche con il telefono in modalità scura. */
+:root {
+  --paper: #f5f7fa;
+  --card: #ffffff;
+  --ink: #18202e;
+  --muted: #5a6477;
+  --rule: #d8dee8;
+  --accent: #0f6e66;
+  --accent-soft: #e2f1ef;
+  --pos: #c43d2c;
+  --neg: #2563c9;
+  --formal: #eef1f7;
+  --warn: #9a5b00;
+  --warn-soft: #fbf1e1;
+  --f-body: "Literata", Georgia, "Times New Roman", serif;
+  --f-label: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--f-body); font-size: 17px; line-height: 1.62;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 64px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: 2.1rem; font-weight: 600; }
+h2 { font-size: 1.35rem; font-weight: 600; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; }
+section { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 16px; }
+.part { display: flex; flex-direction: column; gap: 36px; padding-top: 28px; border-top: 2px solid var(--ink); scroll-margin-top: 12px; }
+.part-head { display: flex; flex-direction: column; gap: 8px; }
+.part-n { font-family: var(--f-mono); font-size: .9rem; color: var(--accent); }
+.level { font-family: var(--f-label); font-size: .75rem; letter-spacing: .05em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+.eyebrow, .tag, .chip, summary, .btn, .readout dt, .step-n, nav a, .level {
+  font-family: var(--f-label); letter-spacing: .04em;
+}
+.eyebrow { font-size: .8rem; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.sub { color: var(--muted); }
+.tag {
+  align-self: flex-start; font-size: .72rem; text-transform: uppercase; font-weight: 600;
+  padding: 2px 8px; border-radius: 3px; background: var(--accent-soft); color: var(--accent);
+}
+.chip { font-size: .72rem; font-weight: 600; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; }
+.chip.lez { border-color: var(--accent); color: var(--accent); }
+ul, ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+.formal { background: var(--formal); border-left: 3px solid var(--ink); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.warnbox { background: var(--warn-soft); border-left: 3px solid var(--warn); padding: 14px 18px; }
+.warnbox li::marker { color: var(--warn); }
+/* Scheda del Dossier: prova sul quaderno, poi confronto con il professore */
+.scheda { border: 1.5px solid var(--rule); border-left: 4px solid var(--accent, #2f5d8a); border-radius: 8px; padding: 14px 18px; }
+.scheda .s-id { font-weight: 700; }
+.scheda .s-try { background: var(--warn-soft); padding: 8px 12px; border-radius: 6px; }
+.scheda details { margin-top: 8px; }
+.scheda .s-check li { list-style: "☐  "; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding-block: 2px; }
+nav ol { list-style: none; padding: 0; gap: 0; border-top: 1px solid var(--rule); }
+nav li { border-bottom: 1px solid var(--rule); }
+nav a { display: flex; gap: 12px; align-items: baseline; padding: 9px 2px; color: var(--ink); text-decoration: none; font-size: .95rem; }
+nav a:hover { color: var(--accent); }
+nav a span:first-child { font-family: var(--f-mono); color: var(--accent); min-width: 1.6em; }
+nav a span:nth-child(2) { flex: 1; min-width: 0; }
+nav a span:last-child { color: var(--muted); font-size: .78rem; white-space: nowrap; }
+.cover { list-style: none; padding: 0; gap: 8px; }
+.cover li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.cover li > span:first-child { flex: 1 1 16rem; min-width: 0; }
+.cover .grp { font-family: var(--f-label); font-weight: 600; font-size: .85rem; color: var(--muted); border: 0; padding: 8px 0 0; letter-spacing: .03em; }
+.chain { counter-reset: c; list-style: none; padding: 0; gap: 10px; }
+.chain li { counter-increment: c; display: grid; grid-template-columns: 1.8em 1fr; gap: 8px; }
+.chain li::before { content: counter(c); font-family: var(--f-mono); color: var(--accent); }
+.chain li > div { min-width: 0; }
+.step { display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.step-n { font-size: .78rem; text-transform: uppercase; color: var(--muted); font-weight: 600; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.why { color: var(--muted); font-size: .95rem; }
+.why b { color: var(--accent); font-family: var(--f-label); font-weight: 600; letter-spacing: .03em; }
+details { border: 1px solid var(--rule); border-radius: 6px; background: var(--card); }
+summary { cursor: pointer; padding: 12px 14px; font-weight: 600; font-size: .95rem; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "▸ "; color: var(--accent); }
+details[open] summary::before { content: "▾ "; }
+details > div { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 8px; }
+.links { list-style: none; padding: 0; gap: 10px; }
+.links li { display: grid; grid-template-columns: 5em 1fr; gap: 10px; }
+.links li > span:first-child { font-family: var(--f-label); font-size: .8rem; color: var(--accent); font-weight: 600; padding-top: .2em; }
+.links li > div { min-width: 0; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--f-label); font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+/* formulario finale */
+.fcard { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 14px; display: flex; flex-direction: column; gap: 4px; }
+.f-name { font-family: var(--f-label); font-size: .85rem; font-weight: 600; color: var(--accent); letter-spacing: .02em; }
+.f-eq { overflow-x: auto; transition: filter .2s; }
+.f-note { font-size: .88rem; color: var(--muted); }
+#formulario.quiz .f-eq { filter: blur(8px); cursor: pointer; }
+#formulario.quiz .f-eq.show { filter: none; }
+/* laboratori */
+.lab { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.lab canvas { width: 100%; height: auto; max-width: 100%; touch-action: none; border-radius: 4px; display: block; }
+#cv, #c2 { cursor: crosshair; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.controls label { font-family: var(--f-label); font-size: .85rem; color: var(--muted); display: flex; gap: 8px; align-items: center; flex: 1 1 14rem; min-width: 0; }
+.controls label.check { flex: 0 0 auto; }
+.controls input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }
+.controls input[type=checkbox] { accent-color: var(--accent); width: 1.1em; height: 1.1em; }
+.btn { font-size: .85rem; font-weight: 600; padding: 6px 12px; border-radius: 4px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
+.btn:hover { background: var(--accent-soft); }
+.btn.on { background: var(--accent); color: var(--card); }
+.btn:focus-visible, summary:focus-visible, input:focus-visible, nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 8px 16px; margin: 0; }
+.readout div { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dotted var(--rule); padding-bottom: 3px; }
+.readout dt { font-size: .82rem; color: var(--muted); }
+.readout dd { margin: 0; font-family: var(--f-mono); font-size: .88rem; font-variant-numeric: tabular-nums; }
+.readout .err dd { color: var(--accent); font-weight: 500; }
+.state { font-family: var(--f-label); font-weight: 600; color: var(--accent); }
+.legend { font-family: var(--f-label); font-size: .8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.dot { display: inline-block; width: .8em; height: .8em; border-radius: 50%; vertical-align: -1px; margin-right: 4px; }
+.flow { display: flex; flex-direction: column; gap: 6px; }
+.flow div { display: grid; grid-template-columns: 9.5em 1fr; gap: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+.flow div > span:first-child { font-family: var(--f-label); font-weight: 600; font-size: .88rem; }
+.flow div > span:last-child { min-width: 0; }
+.task { background: var(--card); border: 1px solid var(--ink); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+/* Avanzamento: piccolo riquadro fisso in basso a destra, uguale su ogni schermo (scelta dell'utente). */
+.rail { position: fixed; z-index: 5; right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  width: 9rem; display: flex; flex-direction: column; gap: 5px; padding: 6px 10px 8px; border-radius: 8px;
+  background: var(--card); border: 1px solid var(--rule); box-shadow: 0 2px 8px rgb(24 32 46 / .10);
+  font-family: var(--f-label); letter-spacing: .03em; font-size: .72rem; color: var(--muted); }
+.rail-pct { display: flex; gap: 6px; align-items: baseline; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rail-pct b { color: var(--accent); font-size: .9rem; font-weight: 600; }
+.vbar { position: relative; height: 4px; border-radius: 2px; background: var(--rule); overflow: hidden; }
+.vbar .fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 2px; background: var(--accent); transition: width .4s ease; }
+.vbar .read, .rail-list { display: none; }
+@media (prefers-reduced-motion: reduce) { .vbar .fill { transition: none; } }
+.done { align-self: flex-start; font-family: var(--f-label); font-size: .9rem; font-weight: 600; letter-spacing: .03em; padding: 9px 16px; border-radius: 6px; border: 1.5px solid var(--accent); background: var(--card); color: var(--accent); cursor: pointer; }
+.done:hover { background: var(--accent-soft); }
+.done.is-done { background: var(--accent); color: var(--card); }
+.done:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+footer { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 30rem) {
+  body { font-size: 16px; }
+  h1 { font-size: 1.7rem; }
+  .flow div, .links li { grid-template-columns: 1fr; gap: 2px; }
+}
+/* ===== Modalità libro: pagine fisse da sfogliare (Mac e iPad). Due pagine affiancate su schermo largo, una su schermo stretto. ===== */
+html { height: 100%; font-size: var(--fs, 16px); }
+body { height: 100%; overflow: hidden; padding: 0; font-size: calc(var(--fs, 16px) * 1.06); }
+.sheet { position: fixed; z-index: 1; top: calc(env(safe-area-inset-top, 0px) + 14px); bottom: calc(env(safe-area-inset-bottom, 0px) + 66px);
+  left: 50%; transform: translateX(-50%); width: min(1320px, calc(100vw - 28px)); box-sizing: border-box; padding: 28px 36px;
+  background: var(--card); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 6px 24px rgb(24 32 46 / .08); }
+.sheet main { display: block; max-width: none; margin: 0; height: 100%; overflow: hidden; column-fill: auto; column-rule: 1px solid var(--rule); touch-action: pinch-zoom; }
+.sheet header { display: block !important; }
+.sheet .part, .sheet section, .sheet .part-head { display: block; }
+.sheet main > * { margin: 0; }
+.sheet main > * + * { margin-top: 30px; }
+.sheet .part > * + * { margin-top: 26px; }
+.sheet section > * + *, .sheet header > * + *, .sheet .part-head > * + * { margin-top: 12px; }
+.sheet .part { break-before: column; border-top: 0; padding-top: 0; }
+.sheet .part-head { border-bottom: 2px solid var(--ink); padding-bottom: 12px; }
+.sheet h2, .sheet h3, .sheet .tag, .sheet .part-head, .sheet .step-n { break-after: avoid; }
+.sheet .formal, .sheet figure, .sheet .lab, .sheet details, .sheet .task, .sheet .warnbox, .sheet .tbl, .sheet mjx-container[display="true"],
+.sheet .fcard, .sheet .chain li, .sheet .cover li, .sheet .links li, .sheet .flow > div, .sheet .done, .sheet nav li { break-inside: avoid; }
+.sheet .lab canvas { margin: 0 auto; }
+.sheet .tag { display: table; }
+.toolbar { position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px max(12px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+  font-family: var(--f-label); letter-spacing: .03em; background: var(--paper); }
+.tb-btn { height: 40px; min-width: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--rule); background: var(--card); color: var(--ink);
+  font-family: var(--f-label); font-size: 14px; font-weight: 600; cursor: pointer; }
+.tb-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.tb-btn:disabled { opacity: .35; cursor: default; }
+.tb-btn.arrow { font-size: 20px; color: var(--accent); min-width: 52px; }
+.tb-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#pgNum { min-width: 10em; text-align: center; font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tb-sep { width: 1px; height: 26px; background: var(--rule); margin: 0 4px; }
+.toolbar .rail { position: static; width: auto; padding: 0; border: 0; background: none; box-shadow: none; flex-direction: row; align-items: center; gap: 8px; }
+.toolbar .rail-pct { font-size: 12px; }
+.toolbar .rail-pct b { font-size: 14px; }
+.toolbar .vbar { width: 56px; }
+/* ===================== STILE v2 (approvato 27/11/2026) ===================== */
+:root {
+  --c-def: #2557b8;  --c-def-soft: #eaf0fb;
+  --c-img: #7346b8;  --c-img-soft: #f2ecfa;
+  --c-fun: #1d7a46;  --c-fun-soft: #e7f4ec;
+  --c-ris: #a87900;  --c-ris-soft: #fff4cc;
+  --c-trap: #bf5a0c; --c-trap-soft: #fdeedd;
+  --c-prof: #b8322a; --c-prof-soft: #fbe8e6;
+  --c-calc: #4a5568;
+}
+/* titoli più netti */
+.sheet h2 { font-family: var(--f-label); font-size: 2.1rem; line-height: 1.1; letter-spacing: .01em; }
+.sheet h3 { font-family: var(--f-label); font-size: 1.25rem; }
+/* meno cornici: via la riga tra le colonne e la cornice del libro più leggera */
+
+.sheet { box-shadow: 0 4px 18px rgb(24 32 46 / .06); }
+/* pagina di apertura della parte */
+.sheet .part-head { border-bottom: 0; padding: 18% 0 18px; }
+.sheet .part-head .part-n { font-size: 1.1rem; }
+.sheet .part-head .level { font-size: .8rem; }
+.sheet .part > section:first-of-type { break-after: column; font-size: 1.25rem; line-height: 1.5;
+  border-left: 5px solid var(--accent); padding: 6px 0 6px 18px; }
+/* niente blocchi spezzati tra due pagine */
+.sheet p, .sheet li, .sheet .step, .sheet .newbox, .sheet .box-ris, .sheet .box-prof, .sheet figure, .sheet .scheda > p { break-inside: avoid; }
+/* blocchi colorati: etichetta colorata + filo a sinistra; sfondo solo dove serve */
+.sheet section.b { border-left: 4px solid var(--bc); padding-left: 16px; }
+.sheet section.b > .tag { background: var(--bs); color: var(--bc); }
+section.b-def { --bc: var(--c-def); --bs: var(--c-def-soft); }
+section.b-def .formal { background: var(--c-def-soft); border-left: 0; }
+section.b-img { --bc: var(--c-img); --bs: var(--c-img-soft); }
+section.b-fun { --bc: var(--c-fun); --bs: var(--c-fun-soft); }
+section.b-fun .chain li::before { color: var(--c-fun); }
+section.b-calc { --bc: var(--c-calc); --bs: #eef0f4; }
+section.b-trap { --bc: var(--c-trap); --bs: var(--c-trap-soft); }
+section.b-trap .warnbox { background: var(--c-trap-soft); border-left: 0; }
+section.b-q { --bc: #3b4cca; --bs: #eceefc; }
+section.b-link { --bc: #0f6e66; --bs: #e2f1ef; }
+/* risultato da ricordare */
+.box-ris { background: var(--c-ris-soft); border: 2px solid var(--c-ris); border-radius: 10px; padding: 16px 18px; text-align: center; }
+.box-ris .t { font-family: var(--f-label); font-weight: 600; color: var(--c-ris); letter-spacing: .05em; text-transform: uppercase; font-size: .8rem; }
+.box-ris mjx-container { font-size: 125%; }
+/* detto dal prof */
+.box-prof { background: var(--c-prof-soft); border-left: 5px solid var(--c-prof); border-radius: 6px; padding: 12px 16px; }
+.box-prof .t { font-family: var(--f-label); font-weight: 600; color: var(--c-prof); font-size: .85rem; letter-spacing: .04em; }
+.box-prof q { font-style: italic; }
+/* scheda: più evidente */
+.scheda { border: 2px solid var(--accent); border-left-width: 6px; background: #fbfdfd; }
+section.b-scheda { --bc: var(--accent); --bs: var(--accent-soft); border-left: 0 !important; padding-left: 0 !important; }
+.scheda .step { border-top: 1px solid var(--rule); padding-top: 12px; margin-top: 12px; }
+.scheda .step p + p, .scheda .step ul { margin-top: 8px; }
+.esito { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; font-family: var(--f-label); font-size: .9rem; }
+.esito button { border: 1.5px solid var(--rule); background: var(--card); border-radius: 18px; padding: 5px 12px; cursor: pointer; font: inherit; }
+.esito button.on { border-color: var(--ink); background: var(--ink); color: var(--card); }
+
+
+
+.sheet section.b-extra { --bc: #0f6e66; --bs: #e2f1ef; border-left: 4px solid var(--bc); padding-left: 16px; }
+.sheet section.b-extra > .tag { background: var(--bs); color: var(--bc); }
+.xbadge { font-family: var(--f-label); font-size: .7rem; font-weight: 600; color: #fff; background: #0f6e66; border-radius: 10px; padding: 2px 8px; }
+section.b-orale { --bc: var(--c-prof); --bs: var(--c-prof-soft); }
+section.b-orale .q { font-size: 1.12rem; font-style: italic; }
+.tempo { font-family: var(--f-label); font-size: .95rem; background: #f1f3f7; border-radius: 8px; padding: 10px 14px; break-inside: avoid; }
+.tempo input { width: 4.5em; font: inherit; padding: 3px 6px; border: 1.5px solid var(--rule); border-radius: 6px; }
+.tempo .nota { display: block; color: var(--muted); font-size: .78rem; margin-top: 4px; }
+
+/* 1. titoli dei passi visibili */
+.scheda .step-n { display: block; font-size: 1.05rem; text-transform: none; letter-spacing: .01em; color: var(--accent); font-weight: 600; }
+/* 2. le etichette a inizio paragrafo (Il ragionamento, L'idea…) sempre uguali e colorate */
+.scheda .step > p > b:first-child { font-family: var(--f-label); color: var(--accent); letter-spacing: .02em; }
+/* 3. il risultato di ogni passo in un riquadro chiaro */
+.scheda .step > mjx-container[display="true"]:last-of-type { background: #f4f6fa; border-radius: 8px; padding: 8px 6px; }
+/* 5. via le etichette di aggiornamento */
+.chip.new { display: none; }
+/* 6. interlinea un po' più ampia e formule in riga leggibili */
+.sheet main { line-height: 1.68; }
+.sheet mjx-container:not([display]) { font-size: 106%; }
+
+/* === schede «da studiare» e box «Detto dal prof» (27/11/2026) === */
+:root { --c-prof: #b8322a; --c-prof-soft: #fbe8e6; }
+.box-prof { background: var(--c-prof-soft); border-left: 5px solid var(--c-prof); border-radius: 6px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+.box-prof .t { font-family: var(--f-label); font-weight: 600; color: var(--c-prof); font-size: .85rem; letter-spacing: .04em; }
+.box-prof q { font-style: italic; }
+.box-prof p > b:first-child { font-family: var(--f-label); color: var(--c-prof); font-weight: 600; }
+section.b-scheda > .tag { background: var(--accent-soft); color: var(--accent); }
+.scheda { border: 2px solid var(--accent); border-left-width: 6px; background: #fbfdfd; display: flex; flex-direction: column; gap: 10px; }
+.scheda .step { border-top: 1px solid var(--rule); padding-top: 12px; margin-top: 4px; gap: 8px; }
+.scheda .step-n { display: block; font-size: 1.05rem; text-transform: none; letter-spacing: .01em; color: var(--accent); font-weight: 600; }
+.scheda .step > p > b:first-child { font-family: var(--f-label); color: var(--accent); letter-spacing: .02em; }
+.scheda .step > mjx-container[display="true"]:last-of-type { background: #f4f6fa; border-radius: 8px; padding: 8px 6px; }
+.scheda .step ul { padding-left: 1.2em; }
+.scheda mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+@media (max-width: 1300px) { .scheda mjx-container[display="true"] { font-size: 90%; } }
+.sheet .scheda .step > p, .sheet .scheda .step > ul, .sheet .box-prof, .sheet .scheda mjx-container[display="true"] { break-inside: avoid; }
+.esito { display: flex; gap: 8px; margin-top: 4px; flex-wrap: wrap; align-items: center; font-family: var(--f-label); font-size: .9rem; }
+.esito button { border: 1.5px solid var(--rule); background: var(--card); border-radius: 18px; padding: 5px 12px; cursor: pointer; font: inherit; }
+.esito button.on { border-color: var(--ink); background: var(--ink); color: var(--card); }
+
+/* salvataggio nel cloud (Supabase, tabella fisica2_dati) */
+#bCloud { min-width: 40px; }
+#bCloud.ok { color: var(--accent); border-color: var(--accent); }
+dialog#dlgCloud { border: 1px solid var(--rule); border-radius: 12px; padding: 20px 22px; max-width: 22rem; font-family: var(--f-label); color: var(--ink); }
+dialog#dlgCloud::backdrop { background: rgb(24 32 46 / .35); }
+dialog#dlgCloud form { display: flex; flex-direction: column; gap: 10px; }
+dialog#dlgCloud input { font: inherit; font-size: 16px; padding: 8px 10px; border: 1.5px solid var(--rule); border-radius: 8px; }
+dialog#dlgCloud .riga { display: flex; gap: 8px; justify-content: flex-end; }
+dialog#dlgCloud .msg { font-size: .85rem; color: var(--muted); min-height: 1.2em; }
+.sheet .task { break-inside: auto; }
+.sheet .task > figure, .sheet .task > p { break-inside: avoid; }
+
+/* ===== schede di autoverifica ===== */
+.sheet .part-head { padding: 4% 0 14px; border-bottom: 2px solid var(--ink); }
+.sheet .part > section:first-of-type { break-after: auto; font-size: inherit; line-height: inherit; border-left: 0; padding: 0; }
+.sheet .es { display: block; }
+.es .s-id { font-family: var(--f-label); font-weight: 600; font-size: 1.08rem; color: var(--accent); display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.es .s-id .n { color: var(--ink); }
+.es > p + p, .es > p + mjx-container, .es > mjx-container + p { margin-top: 8px; }
+.es details { margin-top: 10px; }
+.es details details { margin-top: 10px; }
+.es details.cl > summary { color: #3b4cca; }
+.es details.aiuto > summary { color: var(--c-ris); }
+.es details.sol > summary { color: var(--c-prof); }
+.es details > div > p + p { margin-top: 6px; }
+.sheet .es details { break-inside: auto; }
+.sheet .es details > div > p, .sheet .es details > div > mjx-container, .sheet .es figure { break-inside: avoid; }
+.es figure { margin: 10px 0 0; text-align: center; }
+.es figure svg { max-width: 100%; height: auto; }
+.es figcaption { font-size: .85rem; color: var(--muted); }
+.chip.star { color: var(--c-ris); border-color: var(--c-ris); }
+.tabcas { width: 100%; }
+.tabcas td { font-size: .92rem; }
+.tabcas td:first-child { font-family: var(--f-mono); color: var(--accent); white-space: nowrap; }
+.sheet .tbl { overflow: visible; break-inside: auto; }
+.tabcas .esito { margin: 0; gap: 3px; flex-wrap: nowrap; }
+.tabcas .esito button { padding: 1px 6px; }
+.tabcas td:nth-child(3) { white-space: nowrap; }
+.tabcas tr.grp td { font-family: var(--f-label); font-weight: 600; color: var(--muted); background: #f4f6fa; }
+.sheet .tabcas tr { break-inside: avoid; }
+.uso li { break-inside: avoid; }
+</style>
+
+<div class="sheet">
+<main>
+<div class="part" id="ripasso" data-part="Come si usa">
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <span class="eyebrow">MT04 · Lezioni 10-11 · Scheda di autoverifica</span>
+    <h1>Autoverifica MT04 · Dipolo elettrico</h1>
+    <p class="sub">Potenziale e campo del dipolo, energia, forza e momento in un campo esterno, l'esercizio d'esame del dipolo nel campo di una carica. 8 esercizi · tempo stimato ~2 h (misuralo tu col campo ⏱ di ogni parte).</p>
+  </header>
+  <aside class="rail" id="prog" aria-label="Avanzamento">
+    <div class="rail-pct"><b id="pgPct">0%</b><span id="pgMin"></span></div>
+    <div class="rail-body"><div class="vbar" aria-hidden="true"><div class="read" id="pgRead"></div><div class="fill" id="pgFill"></div></div>
+    <ol class="rail-list" id="pgList"></ol></div>
+  </aside>
+  <section><ol class="uso">
+<li><b>Prima classifica</b>: campo esterno uniforme o non uniforme? Mi chiedono energia, forza o momento?</li>
+<li><b>Risolvi sul quaderno con il timer.</b> Aiuti uno alla volta, soluzione solo alla fine; poi spunta la casistica in fondo.</li>
+<li>La regola che guida tutto (lez. 10-11): <b>U = −p·E</b>; forza e momento portano sempre il dipolo verso il minimo di U.</li>
+<li>★★ = come a lezione · ★★★ = livello d'esame (il prof ha preso l'esercizio del dipolo e della carica Q «da un esame»).</li>
+</ol></section>
+  <nav aria-label="Indice"><ol>
+    <li><a href="#s1"><span>1</span><span>Teoria (orale)</span><span>1 es. · 15 min</span></a></li>
+    <li><a href="#s2"><span>2</span><span>Potenziale e campo del dipolo</span><span>3 es. · 40 min</span></a></li>
+    <li><a href="#s3"><span>3</span><span>Dipolo in un campo uniforme</span><span>2 es. · 35 min</span></a></li>
+    <li><a href="#s4"><span>4</span><span>Dipolo in un campo non uniforme</span><span>2 es. · 45 min</span></a></li>
+    <li><a href="#tabella"><span>✓</span><span>Tabella delle casistiche da spuntare</span><span>fine</span></a></li>
+  </ol></nav>
+  <button class="done" data-sec="intro" data-min="2" type="button">Segna “Come si usa” come fatto</button>
+</div>
+<div class="part" id="s1" data-part="1 · Teoria (orale)">
+  <div class="part-head"><span class="part-n">1 / 4</span><h2>Teoria (orale)</h2>
+  <span class="level">1 esercizi · stima 15 minuti</span></div>
+  <section><p>Rispondi <b>a voce</b> in un minuto per domanda, come all'orale.</p></section>
+  <div class="task es" id="e1">
+    <p class="s-id"><span class="n">Esercizio 1</span> <span>Il dipolo a parole</span> <span class="chip lez">C1, C5, C6 · lez. 10-11</span><span class="chip star">★★</span></p>
+<p>(a) Che cos'è un dipolo elettrico? Com'è definito \(\vec p\) e in che verso punta? Che cosa vuol dire «approssimazione di dipolo»?</p>
+<p>(b) Perché la molecola d'acqua è un dipolo, e perché questo conta per le proprietà dell'acqua?</p>
+<p>(c) Il prof chiede: «che cosa intendete per azione meccanica su un dipolo?». E: un dipolo arriva nella posizione di equilibrio stabile con velocità angolare ≠ 0: che fa?</p>
+<p>(d) Perché il prof dice che il campo <i>generato</i> dal dipolo conta poco, mentre conta molto studiarne le azioni meccaniche?</p>
+    <details class="cl"><summary>Classifica prima di calcolare (poi apri)</summary><div>
+<p>Teoria di MT04: definizioni operative (lez. 10) e equazioni cardinali (lez. 11).</p>
+    </div></details>
+    <details class="aiuto"><summary>Aiuto 1</summary><div>
+<p>(c) Azione meccanica = ciò che cambia il moto: traslazione (forza risultante) o rotazione (momento risultante).</p>
+</div></details>
+    <details class="sol"><summary>Soluzione</summary><div>
+<p>(a) Due cariche uguali e opposte che non occupano la stessa posizione. \(\vec p = q\vec\delta\), con \(\vec\delta\) che va dalla carica <b>negativa</b> alla positiva. Approssimazione: si guarda il campo in punti lontani, \(\delta \ll r\) (dipolo «puntiforme»).</p>
+<p>(b) L'ossigeno è più elettronegativo: la carica − si sposta verso O, la + verso gli H, e la molecola (piegata) ha un \(\vec p\) proprio. Da qui i legami a idrogeno: l'acqua «si attacca dappertutto».</p>
+<p>(c) Forza (traslazione) e momento (rotazione). All'equilibrio stabile il momento è nullo, ma se ci arriva con velocità angolare lo supera e torna indietro: oscilla. L'equilibrio stabile è <b>statico</b> solo se ci arriva con velocità nulla, altrimenti è un <b>centro di oscillazione</b>.</p>
+<p>(d) Le due cariche sono vicine: i loro campi quasi si cancellano (va come \(1/r^3\), non \(1/r^2\)). Invece forze e momenti sui dipoli spiegano i dielettrici (MT06): dipoli indotti e permanenti che si allineano.</p>
+    </div></details>
+  </div>
+  <div class="tempo">⏱ Stima <b>15 min</b> · tu: <input type="number" min="0" step="5" inputmode="numeric" data-id="av-mt04-s1" aria-label="Minuti impiegati"> min</div>
+  <button class="done" data-sec="s1" data-min="15" type="button">Segna “1 · Teoria (orale)” come fatto</button>
+</div>
+<div class="part" id="s2" data-part="2 · Potenziale e campo del dipolo">
+  <div class="part-head"><span class="part-n">2 / 4</span><h2>Potenziale e campo del dipolo</h2>
+  <span class="level">3 esercizi · stima 40 minuti</span></div>
+  <div class="task es" id="e2">
+    <p class="s-id"><span class="n">Esercizio 2</span> <span>Potenziale e campo, con i numeri</span> <span class="chip lez">C2, C3 · lez. 10</span><span class="chip star">★★</span></p>
+<p>(a) Ricava \(V(P) = \dfrac{\vec p\cdot\hat r}{4\pi\varepsilon_0r^2}\) partendo dalle due cariche: sistema di riferimento, approssimazione, sviluppo al primo ordine.</p>
+<p>(b) Ricava \(E_z\) ed \(E_\perp\).</p>
+<p>(c) Molecola d'acqua, \(p = 6{,}2\cdot10^{-30}\) C·m. A \(r = 1\) nm calcola \(V\) e \(|\vec E|\) per \(\theta = 0^\circ,\ 60^\circ,\ 90^\circ\).</p>
+    <details class="cl"><summary>Classifica prima di calcolare (poi apri)</summary><div>
+<p>Strategia del prof: prima il potenziale (uno scalare), poi le derivate per il campo.</p>
+    </div></details>
+    <details class="aiuto"><summary>Aiuto 1</summary><div>
+<p>Origine nel punto medio, asse z lungo \(\vec p\): \(|\vec r_\mp|^2 \approx r^2 \pm \delta z\) (il termine \(\delta^2/4\) si butta). Poi \((1\pm\varepsilon)^{-1/2} \approx 1 \mp \varepsilon/2\).</p>
+<details class="aiuto"><summary>Aiuto 2</summary><div>
+<p>\(V = \frac{pz}{4\pi\varepsilon_0r^3}\); \(E_z = -\partial V/\partial z\) richiede la derivata del prodotto \(z\cdot r^{-3}\), con \(\partial r/\partial z = z/r\).</p>
+</div></details></div></details>
+    <details class="sol"><summary>Soluzione</summary><div>
+<p>(a) \(V = \frac{q}{4\pi\varepsilon_0}\left[(r^2-\delta z)^{-1/2} - (r^2+\delta z)^{-1/2}\right] \approx \frac{q}{4\pi\varepsilon_0r}\left[\left(1+\frac{\delta z}{2r^2}\right) - \left(1-\frac{\delta z}{2r^2}\right)\right] = \frac{q\delta\cos\theta}{4\pi\varepsilon_0r^2}\).</p>
+<p>(b) \[ E_z = \frac{p}{4\pi\varepsilon_0r^3}(3\cos^2\theta - 1), \qquad E_\perp = \frac{3p\sin\theta\cos\theta}{4\pi\varepsilon_0r^3} \]
+(c) Con \(\frac{kp}{r^3} = \frac{8{,}99\cdot10^9\cdot6{,}2\cdot10^{-30}}{10^{-27}} = 5{,}57\cdot10^7\) V/m e \(\frac{kp}{r^2} = 0{,}056\) V:</p>
+<p>θ = 0°: \(V = 0{,}056\) V, \(E = 2kp/r^3 = 1{,}11\cdot10^8\) V/m, lungo \(\vec p\).
+θ = 60°: \(V = 0{,}028\) V, \(E_z = -1{,}39\cdot10^7\), \(E_\perp = 7{,}24\cdot10^7\) ⇒ \(|\vec E| = 7{,}37\cdot10^7\) V/m.
+θ = 90°: \(V = 0\), \(E = kp/r^3 = 5{,}57\cdot10^7\) V/m, opposto a \(\vec p\).</p>
+    </div></details>
+  </div>
+  <div class="task es" id="e3">
+    <p class="s-id"><span class="n">Esercizio 3</span> <span>Dove punta il campo</span> <span class="chip lez">C3 · lez. 10</span><span class="chip star">★★</span></p>
+<p>(a) In quali direzioni θ il campo del dipolo è perpendicolare all'asse del dipolo?</p>
+<p>(b) A θ = 45°, che angolo forma \(\vec E\) con l'asse z?</p>
+<p>(c) Disegna le linee di forza e spiega come ti aiutano (a) e (b). Perché sul piano equatoriale V = 0 ma E ≠ 0?</p>
+    <details class="cl"><summary>Classifica prima di calcolare (poi apri)</summary><div>
+<p>Campo del dipolo: leggere le componenti \(E_z\) ed \(E_\perp\) come funzioni di θ.</p>
+    </div></details>
+    <details class="aiuto"><summary>Aiuto 1</summary><div>
+<p>\(\vec E\) perpendicolare all'asse ⇔ \(E_z = 0\). L'angolo con l'asse: \(\tan\alpha = E_\perp/E_z\).</p>
+</div></details>
+    <details class="sol"><summary>Soluzione</summary><div>
+<p>(a) \(\vec E\) è perpendicolare all'asse quando \(E_z = 0\): \(3\cos^2\theta = 1 \Rightarrow \cos\theta = \pm1/\sqrt3\), cioè θ = 54,7° e 125,3°. Attenzione al tranello: a θ = 90° è \(E_\perp\) a essere nullo, quindi lì \(\vec E\) è <b>parallelo</b> all'asse (antiparallelo a \(\vec p\)).</p>
+<p>(b) \(\tan\alpha = \frac{3\cdot\frac12}{3\cdot\frac12 - 1} = 3 \Rightarrow \alpha = 71{,}6^\circ\).</p>
+<p>(c) Le linee escono dalla + (in alto lungo l'asse), si aprono, a 54,7° sono orizzontali, poi scendono e sul piano equatoriale tornano verso il basso, antiparallele a \(\vec p\). Sul piano equatoriale ogni punto è equidistante dalle due cariche: \(V = 0\), ma i due campi non si cancellano.</p>
+    </div></details>
+  </div>
+  <div class="task es" id="e4">
+    <p class="s-id"><span class="n">Esercizio 4</span> <span>Quando vale l'approssimazione</span> <span class="chip lez">C4 · lez. 10</span><span class="chip star">★★★</span></p>
+<p>Due cariche \(\pm q\) in \(z = \pm\delta/2\). In un punto dell'asse a distanza \(z\) dal centro:</p>
+<p>(a) scrivi il campo <b>esatto</b> e quello di dipolo;</p>
+<p>(b) che errore percentuale fai con il dipolo a \(z = 5\delta\)? E a \(z = 50\delta\)?</p>
+    <details class="cl"><summary>Classifica prima di calcolare (poi apri)</summary><div>
+<p>Controllo della dimostrazione: confronto tra la somma esatta e lo sviluppo al primo ordine.</p>
+    </div></details>
+    <details class="aiuto"><summary>Aiuto 1</summary><div>
+<p>Esatto: \(E = kq\left[\frac{1}{(z-\delta/2)^2} - \frac{1}{(z+\delta/2)^2}\right]\). Dipolo, sull'asse: \(E = 2kp/z^3\).</p>
+</div></details>
+    <details class="sol"><summary>Soluzione</summary><div>
+<p>(a) Esatto come nell'aiuto; dipolo \(2kq\delta/z^3\).</p>
+<p>(b) Con \(\delta = 1\), \(z = 5\): esatto \(\frac{1}{4{,}5^2} - \frac{1}{5{,}5^2} = 0{,}016325\); dipolo \(\frac{2}{125} = 0{,}016\): errore ≈ 2%. A \(z = 50\delta\) l'errore scende circa di un fattore 100 (va come \((\delta/z)^2\)): ≈ 0,02%.</p>
+    </div></details>
+  </div>
+  <div class="tempo">⏱ Stima <b>40 min</b> · tu: <input type="number" min="0" step="5" inputmode="numeric" data-id="av-mt04-s2" aria-label="Minuti impiegati"> min</div>
+  <button class="done" data-sec="s2" data-min="40" type="button">Segna “2 · Potenziale e campo del dipolo” come fatto</button>
+</div>
+<div class="part" id="s3" data-part="3 · Dipolo in un campo uniforme">
+  <div class="part-head"><span class="part-n">3 / 4</span><h2>Dipolo in un campo uniforme</h2>
+  <span class="level">2 esercizi · stima 35 minuti</span></div>
+  <div class="task es" id="e5">
+    <p class="s-id"><span class="n">Esercizio 5</span> <span>Ruotare un dipolo costa lavoro</span> <span class="chip lez">C5 · lez. 10-11</span><span class="chip star">★★</span></p>
+<p>Un dipolo con \(p = 4\cdot10^{-9}\) C·m è in un campo uniforme \(E = 5\cdot10^4\) V/m.</p>
+<p>(a) Ricava \(U = -\vec p\cdot\vec E\) (energia di interazione con le cariche sorgenti).</p>
+<p>(b) Quali orientazioni sono di equilibrio? Stabile o instabile?</p>
+<p>(c) Lavoro esterno per ruotarlo lentamente da 0° a 90° e da 0° a 180°.</p>
+<p>(d) Momento massimo: dove e quanto?</p>
+    <details class="cl"><summary>Classifica prima di calcolare (poi apri)</summary><div>
+<p>Energia del dipolo in campo esterno; lavoro esterno contro il campo = \(+\Delta U\).</p>
+    </div></details>
+    <details class="aiuto"><summary>Aiuto 1</summary><div>
+<p>(a) \(U = q[V(+) - V(-)]\), con \(V(+) \approx V(-) + \nabla V\cdot\vec\delta = V(-) - \vec E\cdot\vec\delta\).</p>
+</div></details>
+    <details class="sol"><summary>Soluzione</summary><div>
+<p>(a) \(U = (-q)V(-) + qV(+) = -qV(-) + q[V(-) - \vec E\cdot\vec\delta] = -q\vec\delta\cdot\vec E = -\vec p\cdot\vec E\) (i termini \(qV(-)\) si elidono).</p>
+<p>(b) θ = 0 (p ∥ E): minimo di U, stabile. θ = 180°: massimo, instabile. (A 90° U = 0 ma non è equilibrio: lì il momento è massimo.)</p>
+<p>(c) \(pE = 2\cdot10^{-4}\) J. Da 0° a 90°: \(L = U(90^\circ) - U(0) = 0 - (-pE) = 2\cdot10^{-4}\) J. Da 0° a 180°: \(2pE = 4\cdot10^{-4}\) J.</p>
+<p>(d) \(|\tau| = pE\sin\theta\), massimo a 90°: \(2\cdot10^{-4}\) N·m.</p>
+    </div></details>
+  </div>
+  <div class="task es" id="e6">
+    <p class="s-id"><span class="n">Esercizio 6</span> <span>Il dipolo che oscilla</span> <span class="chip lez">C6 · lez. 11</span><span class="chip star">★★★</span></p>
+<p>Un dipolo è fatto di due palline (massa \(m = 1\) g ciascuna, cariche \(\pm1\ \mu\)C) agli estremi di un'asta rigida leggera lunga \(\delta = 2\) cm, libera di ruotare attorno al centro. È in un campo uniforme \(E = 10^4\) V/m e lo lasci fermo a 90° dal campo.</p>
+<p>(a) Perché la forza risultante è nulla? Calcola il momento delle forze rispetto a −q e rispetto al centro: perché vengono uguali?</p>
+<p>(b) Velocità angolare quando passa per θ = 0.</p>
+<p>(c) Che moto fa? Periodo delle piccole oscillazioni attorno a θ = 0.</p>
+    <details class="cl"><summary>Classifica prima di calcolare (poi apri)</summary><div>
+<p>Campo uniforme ⇒ coppia di forze (risultante nulla, momento indipendente dal polo); poi Fisica 1: \(L = \Delta T\) per la rotazione, pendolo per le piccole oscillazioni.</p>
+    </div></details>
+    <details class="aiuto"><summary>Aiuto 1</summary><div>
+<p>Momento d'inerzia rispetto al centro: \(I = 2m(\delta/2)^2 = m\delta^2/2\). Lavoro del campo da 90° a 0°: \(U_{in} - U_{fin} = 0 - (-pE) = pE\).</p>
+<details class="aiuto"><summary>Aiuto 2</summary><div>
+<p>(c) Per θ piccolo \(\tau = -pE\sin\theta \approx -pE\,\theta\): è l'equazione del pendolo, \(I\ddot\theta = -pE\,\theta\).</p>
+</div></details></div></details>
+    <details class="sol"><summary>Soluzione</summary><div>
+<p>(a) \(\vec F_+ + \vec F_- = q\vec E - q\vec E = 0\). Per una coppia il momento non dipende dal polo: da −q, \(\vec\tau = \vec\delta\times q\vec E = \vec p\times\vec E\); dal centro, \(2\cdot\frac{\vec\delta}{2}\times q\vec E\): stesso risultato.</p>
+<p>(b) \(p = 2\cdot10^{-8}\) C·m, \(pE = 2\cdot10^{-4}\) J, \(I = 2\cdot10^{-7}\) kg·m².
+\[ \tfrac12I\omega^2 = pE \Rightarrow \omega = \sqrt{\frac{2pE}{I}} = \sqrt{2000} = 44{,}7\ \text{rad/s} \]
+(c) Oscilla tra +90° e −90° attorno a θ = 0 (centro di oscillazione). Piccole oscillazioni: \(\Omega = \sqrt{pE/I} = 31{,}6\) rad/s, \(T = 2\pi/\Omega = 0{,}20\) s.</p>
+    </div></details>
+  </div>
+  <div class="tempo">⏱ Stima <b>35 min</b> · tu: <input type="number" min="0" step="5" inputmode="numeric" data-id="av-mt04-s3" aria-label="Minuti impiegati"> min</div>
+  <button class="done" data-sec="s3" data-min="35" type="button">Segna “3 · Dipolo in un campo uniforme” come fatto</button>
+</div>
+<div class="part" id="s4" data-part="4 · Dipolo in un campo non uniforme">
+  <div class="part-head"><span class="part-n">4 / 4</span><h2>Dipolo in un campo non uniforme</h2>
+  <span class="level">2 esercizi · stima 45 minuti</span></div>
+  <div class="task es" id="e7">
+    <p class="s-id"><span class="n">Esercizio 7</span> <span>Esercizio d'esame: dipolo nel campo di Q</span> <span class="chip lez">C7 · lez. 11</span><span class="chip star">★★★</span></p>
+<figure><svg viewBox="0 0 300 150" width="300"><g font-family="sans-serif" font-size="13"><circle cx="40" cy="110" r="9" fill="#c43d2c"/><text x="30" y="137">Q &gt; 0</text><line x1="49" y1="110" x2="190" y2="110" stroke="#888" stroke-dasharray="4 3"/><line x1="175" y1="110" x2="225" y2="110" stroke="#18202e" stroke-width="2.5"/><path d="M225 110 l-9 -5 v10 z" fill="#18202e"/><text x="182" y="132">A, p radiale</text><path d="M40 110 A140 140 0 0 1 135 7" fill="none" stroke="#bbb" stroke-dasharray="3 3"/><line x1="122" y1="12" x2="152" y2="37" stroke="#18202e" stroke-width="2.5"/><path d="M152 37 l-4 -10 l-6 7 z" fill="#18202e"/><text x="160" y="28">B, p ⊥ E</text><text x="95" y="104">r₁</text></g></svg><figcaption>A e B alla stessa distanza r₁ da Q.</figcaption></figure>
+<p>Una carica \(Q &gt; 0\) è fissa nell'origine. Un dipolo \(\vec p\) sta prima in A, a distanza \(r_1\), con \(\vec p\) radiale uscente; poi in B, alla stessa distanza, con \(\vec p\) perpendicolare alla congiungente. Solo simboli.</p>
+<p>(a) Prima di calcolare: in A la forza è attrattiva o repulsiva? Perché?</p>
+<p>(b) Calcola \(\vec F_A\).</p>
+<p>(c) Lavoro esterno per portare il dipolo da A a B.</p>
+<p>(d) In B: momento delle forze (modulo e verso di rotazione).</p>
+<p>(e) (lode) In B la forza è nulla? Calcolala con \(\vec F = -\nabla U\) in coordinate cartesiane.</p>
+<p>(f) Variante del catalogo: B′ a distanza \(2r_1\) con \(\vec p\) antiparallelo al campo. Lavoro esterno A → B′. Che equilibrio è B′?</p>
+    <details class="cl"><summary>Classifica prima di calcolare (poi apri)</summary><div>
+<p>Campo non uniforme della carica puntiforme: \(U = -\vec p\cdot\vec E\), \(\vec F = -\nabla U\), \(L_{est} = U_{fin} - U_{in}\).</p>
+    </div></details>
+    <details class="aiuto"><summary>Aiuto 1</summary><div>
+<p>(a) La carica −q del dipolo è più vicina a Q della +q.</p>
+<details class="aiuto"><summary>Aiuto 2</summary><div>
+<p>(b) In A, con \(\vec p\) radiale fisso: \(U(r) = -\frac{pQ}{4\pi\varepsilon_0r^2}\). Serve solo la componente radiale del gradiente.</p>
+<details class="aiuto"><summary>Aiuto 3</summary><div>
+<p>(e) Q nell'origine, B sull'asse x, \(\vec p = p\,\hat y\): \(U(x,y) = -p\,E_y = -\frac{pQ\,y}{4\pi\varepsilon_0(x^2+y^2)^{3/2}}\). Calcola \(-\partial U/\partial y\) in \(y = 0\).</p>
+</div></details></div></details></div></details>
+    <details class="sol"><summary>Soluzione</summary><div>
+<p>(a) Attrattiva: −q è più vicina, sente un campo più intenso.</p>
+<p>(b) \(F_r = -\frac{dU}{dr} = -\frac{2pQ}{4\pi\varepsilon_0r_1^3}\) ⇒ \(\vec F_A = -\frac{pQ}{2\pi\varepsilon_0r_1^3}\hat r\): verso Q.</p>
+<p>(c) \(U_B = 0\) (\(\vec p\perp\vec E\)): \(L_{est} = U_B - U_A = +\frac{pQ}{4\pi\varepsilon_0r_1^2}\). Positivo: allontanarsi dal minimo di U costa energia.</p>
+<p>(d) \(|\vec\tau| = pE = \frac{pQ}{4\pi\varepsilon_0r_1^2}\), tende a ruotare \(\vec p\) verso la direzione radiale uscente (minimo di U).</p>
+<p>(e) \(F_y = -\frac{\partial U}{\partial y}\Big|_{y=0} = \frac{pQ}{4\pi\varepsilon_0}\cdot\frac{1}{r_1^3}\), \(F_x = 0\): la forza non è nulla, vale \(\frac{pQ}{4\pi\varepsilon_0r_1^3}\) nel verso di \(\vec p\).</p>
+<p>(f) \(U_{B'} = +\frac{pQ}{4\pi\varepsilon_0(2r_1)^2}\): \(L_{est} = \frac{pQ}{4\pi\varepsilon_0}\left(\frac{1}{4r_1^2} + \frac{1}{r_1^2}\right) = \frac{5pQ}{16\pi\varepsilon_0r_1^2}\). B′ è di equilibrio per la rotazione (momento nullo) ma <b>instabile</b> (massimo di U rispetto all'angolo).</p>
+    </div></details>
+  </div>
+  <div class="task es" id="e8">
+    <p class="s-id"><span class="n">Esercizio 8</span> <span>Altre sorgenti, stessa strategia</span> <span class="chip lez">C8 · lez. 11</span><span class="chip star">★★★</span></p>
+<p>(a) Un filo infinito con \(\lambda &gt; 0\); un dipolo a distanza r con \(\vec p\) radiale uscente dal filo. Trova la forza. E se \(\vec p\) punta verso il filo?</p>
+<p>(b) Un dipolo davanti a un grande piano carico σ: c'è forza? C'è momento?</p>
+<p>(c) Una sfera <b>conduttrice</b> di raggio R con carica Q; un dipolo radiale (uscente) a distanza 3R dal centro. Forza? (Trascura la carica indotta dal dipolo.)</p>
+    <details class="cl"><summary>Classifica prima di calcolare (poi apri)</summary><div>
+<p>Stessa strategia: scrivi \(E\) della sorgente (MT01-MT02), poi \(U = -\vec p\cdot\vec E\) e \(\vec F = -\nabla U\).</p>
+    </div></details>
+    <details class="aiuto"><summary>Aiuto 1</summary><div>
+<p>(a) \(E = \frac{\lambda}{2\pi\varepsilon_0r}\). (c) Fuori dalla sfera conduttrice il campo è quello di una carica puntiforme Q nel centro (Gauss).</p>
+</div></details>
+    <details class="sol"><summary>Soluzione</summary><div>
+<p>(a) \(U = -\frac{p\lambda}{2\pi\varepsilon_0r}\) ⇒ \(F_r = -\frac{dU}{dr} = -\frac{p\lambda}{2\pi\varepsilon_0r^2}\): attratto verso il filo. Con \(\vec p\) verso il filo: \(U = +\frac{p\lambda}{2\pi\varepsilon_0r}\), forza respinta, ma l'orientazione è instabile: il dipolo tende a girarsi.</p>
+<p>(b) Campo uniforme ⇒ \(U\) non dipende dalla posizione ⇒ forza nulla; solo il momento \(\vec p\times\vec E\) (se non è allineato).</p>
+<p>(c) Come la carica puntiforme: \(F = -\frac{2pQ}{4\pi\varepsilon_0(3R)^3} = -\frac{pQ}{54\pi\varepsilon_0R^3}\), verso la sfera.</p>
+    </div></details>
+  </div>
+  <div class="tempo">⏱ Stima <b>45 min</b> · tu: <input type="number" min="0" step="5" inputmode="numeric" data-id="av-mt04-s4" aria-label="Minuti impiegati"> min</div>
+  <button class="done" data-sec="s4" data-min="45" type="button">Segna “4 · Dipolo in un campo non uniforme” come fatto</button>
+</div>
+<div class="part" id="tabella" data-part="Tabella">
+  <div class="part-head"><span class="part-n">fine</span><h2>Tabella delle casistiche</h2>
+  <span class="level">spunta ✅ ⚠️ ❌ per ogni riga</span></div>
+  <section><p>✅ la riconosco e la risolvo da solo · ⚠️ ci sono arrivato con un aiuto o con un errore · ❌ non ci sono arrivato.
+  Le spunte restano sul dispositivo e, se fai l'accesso (☁︎ nella barra), nel tuo account: le vedi su Mac e iPad.
+  Le righe ⚠️ e ❌ sono quelle da ripassare nella dispensa prima dello scritto.</p></section>
+  <div class="tbl"><table class="tabcas"><thead><tr><th>#</th><th>Casistica</th><th>Esercizi</th><th>Esito</th></tr></thead><tbody>
+  <tr><td>C1</td><td>Definizione di dipolo, p = qδ (da − a +), approssimazione δ ≪ r; molecole polari <span class="sub">(lez. 10)</span></td><td><a href="#e1">1</a></td><td><div class="esito" data-id="av-mt04-C1"><button type="button" data-v="ok">✅</button><button type="button" data-v="mezzo">⚠️</button><button type="button" data-v="no">❌</button></div></td></tr>
+  <tr><td>C2</td><td>Potenziale del dipolo con lo sviluppo al primo ordine <span class="sub">(lez. 10)</span></td><td><a href="#e2">2</a></td><td><div class="esito" data-id="av-mt04-C2"><button type="button" data-v="ok">✅</button><button type="button" data-v="mezzo">⚠️</button><button type="button" data-v="no">❌</button></div></td></tr>
+  <tr><td>C3</td><td>Campo del dipolo da −∇V: E_z, E_⊥, punti notevoli, linee di forza <span class="sub">(lez. 10)</span></td><td><a href="#e2">2</a>, <a href="#e3">3</a></td><td><div class="esito" data-id="av-mt04-C3"><button type="button" data-v="ok">✅</button><button type="button" data-v="mezzo">⚠️</button><button type="button" data-v="no">❌</button></div></td></tr>
+  <tr><td>C4</td><td>Quanto è buona l'approssimazione di dipolo (due cariche vere contro dipolo) <span class="sub">(lez. 10)</span></td><td><a href="#e4">4</a></td><td><div class="esito" data-id="av-mt04-C4"><button type="button" data-v="ok">✅</button><button type="button" data-v="mezzo">⚠️</button><button type="button" data-v="no">❌</button></div></td></tr>
+  <tr><td>C5</td><td>Energia in campo esterno U = −p·E; equilibrio stabile e instabile; lavoro esterno per ruotare il dipolo <span class="sub">(lez. 10-11)</span></td><td><a href="#e1">1</a>, <a href="#e5">5</a></td><td><div class="esito" data-id="av-mt04-C5"><button type="button" data-v="ok">✅</button><button type="button" data-v="mezzo">⚠️</button><button type="button" data-v="no">❌</button></div></td></tr>
+  <tr><td>C6</td><td>Campo uniforme: forza nulla, coppia τ = p×E (indipendente dal polo), oscillazione attorno all'equilibrio <span class="sub">(lez. 11)</span></td><td><a href="#e1">1</a>, <a href="#e6">6</a></td><td><div class="esito" data-id="av-mt04-C6"><button type="button" data-v="ok">✅</button><button type="button" data-v="mezzo">⚠️</button><button type="button" data-v="no">❌</button></div></td></tr>
+  <tr><td>C7</td><td>Campo non uniforme: F = −∇U; dipolo nel campo di una carica Q (radiale e perpendicolare, lavoro A→B) <span class="sub">(lez. 11)</span></td><td><a href="#e7">7</a></td><td><div class="esito" data-id="av-mt04-C7"><button type="button" data-v="ok">✅</button><button type="button" data-v="mezzo">⚠️</button><button type="button" data-v="no">❌</button></div></td></tr>
+  <tr><td>C8</td><td>Dipolo nel campo di altre sorgenti (filo infinito, piano, sfera carica): stessa strategia <span class="sub">(lez. 11)</span></td><td><a href="#e8">8</a></td><td><div class="esito" data-id="av-mt04-C8"><button type="button" data-v="ok">✅</button><button type="button" data-v="mezzo">⚠️</button><button type="button" data-v="no">❌</button></div></td></tr>
+  </tbody></table></div>
+</div>
+<footer>Autoverifica MT04 · Dipolo elettrico · schede di autoverifica del 4/12/2026. Fonti: inventari delle lezioni, esercizi svolti, «Detto dal prof». Dimmi in chat cosa cambiare.</footer>
+</main>
+</div>
+
+
+<script>
+// Formule troppo larghe per la pagina: rimpicciolite quanto basta (non meno del 70%).
+(function () {
+  function adatta(root) {
+    (root || document).querySelectorAll('mjx-container[display="true"]').forEach(m => {
+      m.style.fontSize = '';
+      const w = m.clientWidth, s = m.scrollWidth;
+      if (w > 0 && s > w + 2) m.style.fontSize = Math.max(70, Math.floor(100 * w / s)) + '%';
+    });
+  }
+  addEventListener('load', () => {
+    const mj = window.MathJax;
+    (mj && mj.startup && mj.startup.promise ? mj.startup.promise : Promise.resolve()).then(() => adatta());
+  });
+  document.addEventListener('toggle', e => { if (e.target.open) adatta(e.target); }, true);
+  addEventListener('resize', () => adatta());
+})();
+</script>
+<div class="toolbar" id="toolbar" role="toolbar" aria-label="Sfoglia la dispensa">
+  <button class="tb-btn" id="bIdx" type="button" title="Vai all'indice">Indice</button>
+  <span class="tb-sep"></span>
+  <button class="tb-btn arrow" id="bPrev" type="button" aria-label="Pagina precedente">‹</button>
+  <span id="pgNum" aria-live="polite">pag. 1</span>
+  <button class="tb-btn arrow" id="bNext" type="button" aria-label="Pagina successiva">›</button>
+  <span class="tb-sep"></span>
+  <button class="tb-btn" id="bFlip" type="button" title="Quante pagine girare a ogni passo">sfoglia di 2</button>
+  <button class="tb-btn" id="bSmall" type="button" aria-label="Testo più piccolo">A−</button>
+  <button class="tb-btn" id="bBig" type="button" aria-label="Testo più grande">A+</button>
+  <span class="tb-sep"></span>
+  <span id="railSlot"></span>
+  <button class="tb-btn" id="bCloud" type="button" title="Salvataggio dei minuti nel tuo account">☁︎</button>
+</div>
+<dialog id="dlgCloud">
+  <form method="dialog" id="fCloud">
+    <b>Salva minuti ed esiti nel tuo account</b>
+    <span class="msg">Stessa email e password delle tue app (Cattura, Bussola…). Se sei già entrato in una di loro su questo dispositivo, sei già dentro.</span>
+    <input type="email" id="cEmail" autocomplete="username" placeholder="email" required>
+    <input type="password" id="cPass" autocomplete="current-password" placeholder="password" required>
+    <span class="msg" id="cMsg"></span>
+    <div class="riga"><button class="tb-btn" value="annulla" formnovalidate type="submit">Chiudi</button><button class="tb-btn" id="cEntra" type="button">Entra</button></div>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  const box = document.getElementById('formulario'), b = document.getElementById('bQuiz');
+  if (!box || !b) return;
+  b.addEventListener('click', () => {
+    const on = box.classList.toggle('quiz');
+    box.querySelectorAll('.f-eq.show').forEach(e => e.classList.remove('show'));
+    b.textContent = on ? 'Mostra tutte le formule' : 'Mettiti alla prova';
+  });
+  box.addEventListener('click', ev => {
+    const e = ev.target.closest('.f-eq');
+    if (e && box.classList.contains('quiz')) e.classList.toggle('show');
+  });
+})();
+</script>
+
+
+<script>
+/* Avanzamento: pieno = parti segnate come fatte (pesate sui minuti), chiaro = dove sei arrivato a leggere.
+   Le spunte restano salvate solo in questo browser. */
+(function () {
+  const KEY = 'av-mt04-fatto';   // ← cambiare per ogni dispensa
+  const btns = [...document.querySelectorAll('.done')];
+  const total = btns.reduce((a, b) => a + +b.dataset.min, 0);
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { done = {}; }
+  const fill = document.getElementById('pgFill'), read = document.getElementById('pgRead');
+  const pct = document.getElementById('pgPct'), mins = document.getElementById('pgMin'), list = document.getElementById('pgList');
+  btns.forEach(b => b.dataset.label = b.textContent.match(/“(.*)”/)[1]);
+  const target = sec => sec === 'intro' ? 'ripasso' : sec;
+  list.innerHTML = btns.map(b => `<li data-sec="${b.dataset.sec}"><a href="#${target(b.dataset.sec)}"><span class="ck"></span><span>${b.dataset.label}</span></a></li>`).join('');
+  const lis = [...list.children];
+  let cur = 'intro';
+
+  function paint() {
+    let m = 0;
+    btns.forEach((b, i) => {
+      const on = !!done[b.dataset.sec];
+      b.classList.toggle('is-done', on);
+      b.setAttribute('aria-pressed', on);
+      b.textContent = on ? '✓ ' + b.dataset.label + ' · fatto' : 'Segna “' + b.dataset.label + '” come fatto';
+      lis[i].classList.toggle('done', on);
+      lis[i].querySelector('.ck').textContent = on ? '✓' : '';
+      if (on) m += +b.dataset.min;
+    });
+    lis.forEach(li => li.classList.toggle('cur', li.dataset.sec === cur));
+    const p = Math.round(m / total * 100);
+    fill.style.width = p + '%';
+    pct.textContent = p + '%';
+    mins.textContent = p < 100 ? 'fatto · ~' + (total - m) + ' min' : 'fatto';
+  }
+  btns.forEach(b => b.addEventListener('click', () => {
+    done[b.dataset.sec] = !done[b.dataset.sec];
+    try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
+    paint();
+  }));
+
+  const parts = [...document.querySelectorAll('[data-part]')];
+  const secOf = id => (id === 'ripasso' || id === 'quadro') ? 'intro' : (/^s\d+$/.test(id) ? id : null);
+  function onScroll() {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    read.style.height = (h > 0 ? Math.min(100, scrollY / h * 100) : 0) + '%';
+    let c = 'intro';
+    for (const el of parts) if (el.getBoundingClientRect().top < innerHeight * 0.35) c = secOf(el.id) || c;
+    if (c !== cur) { cur = c; paint(); }
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  paint(); onScroll();
+})();
+</script>
+<script>
+// Minuti impiegati ed esiti delle schede: sempre salvati su questo dispositivo (localStorage);
+// se c'è l'accesso, lo script del cloud qui sotto li copia anche su Supabase (tabella fisica2_dati).
+(() => {
+  const salva = (k, v) => { try { v === null || v === '' ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+  const leggi = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const avvisa = (chiave, valore) => document.dispatchEvent(new CustomEvent('fisica2:cambio', { detail: { chiave, valore } }));
+  const esiti = {}, minuti = {};
+  document.querySelectorAll('.esito').forEach(box => {
+    const id = box.dataset.id; let v = leggi('esito-' + id);
+    const paint = () => box.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+    box.querySelectorAll('button').forEach(b => b.onclick = () => {
+      v = v === b.dataset.v ? null : b.dataset.v; salva('esito-' + id, v); paint();
+      avvisa('esito:' + id, v ? { v, il: new Date().toISOString() } : null);
+    });
+    esiti[id] = nv => { v = nv; salva('esito-' + id, v); paint(); };
+    paint();
+  });
+  document.querySelectorAll('.tempo input').forEach(inp => {
+    const id = inp.dataset.id;
+    inp.value = leggi('minuti-' + id) || '';
+    inp.addEventListener('change', () => {
+      const n = inp.value === '' ? null : Math.max(0, Math.round(+inp.value));
+      salva('minuti-' + id, n === null ? null : String(n));
+      avvisa('minuti:' + id, n === null ? null : { min: n, il: new Date().toISOString() });
+    });
+    minuti[id] = n => { inp.value = n == null ? '' : n; salva('minuti-' + id, n == null ? null : String(n)); };
+  });
+  // usato dallo script del cloud: tutti i valori locali, e come applicare un valore arrivato dal server
+  window.F2 = {
+    locali() {
+      const out = {};
+      for (const id in minuti) { const m = leggi('minuti-' + id); if (m) out['minuti:' + id] = { min: +m }; }
+      for (const id in esiti) { const v = leggi('esito-' + id); if (v) out['esito:' + id] = { v }; }
+      return out;
+    },
+    applica(chiave, valore) {
+      const [tipo, id] = [chiave.slice(0, chiave.indexOf(':')), chiave.slice(chiave.indexOf(':') + 1)];
+      if (tipo === 'minuti' && minuti[id]) minuti[id](valore ? valore.min : null);
+      if (tipo === 'esito' && esiti[id]) esiti[id](valore ? valore.v : null);
+    }
+  };
+})();
+</script>
+<script type="module">
+// Salvataggio su Supabase: stesso progetto e stesso account delle altre app (valori PUBBLICI: la sicurezza
+// sta nelle regole RLS di strumenti/fisica2.sql). Sulla stessa origine (gfeola21gf-ai.github.io) l'accesso
+// fatto in un'altra app vale anche qui. Se qualcosa non va, la dispensa funziona lo stesso (solo locale).
+const URL = "https://hcseefgwbxfmtjccbrkq.supabase.co";
+const CHIAVE = "sb_publishable_2m7zEzOSvmB2Gl8d5lEXfg_k3NSaOQr";
+const PREFISSO = "av-mt04-";
+const b = document.getElementById('bCloud'), dlg = document.getElementById('dlgCloud');
+const msg = document.getElementById('cMsg');
+const stato = (t, ok) => { b.textContent = t; b.classList.toggle('ok', !!ok); };
+let sb = null, utente = null;
+try {
+  const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/+esm");
+  sb = createClient(URL, CHIAVE);
+} catch (e) { stato('☁︎ ✕'); b.title = 'Salvataggio nel cloud non disponibile: i minuti restano su questo dispositivo'; }
+
+async function sincronizza() {
+  if (!sb || !utente) return;
+  stato('☁︎ …');
+  const { data, error } = await sb.from('fisica2_dati').select('chiave, valore')
+    .or(`chiave.like.minuti:${PREFISSO}%,chiave.like.esito:${PREFISSO}%`);
+  if (error) { stato('☁︎ !'); b.title = 'Errore: ' + error.message; return; }
+  const server = {};
+  for (const r of data) { server[r.chiave] = r.valore; window.F2.applica(r.chiave, r.valore); }
+  const nuovi = Object.entries(window.F2.locali()).filter(([k]) => !(k in server))
+    .map(([chiave, valore]) => ({ chiave, valore: { ...valore, il: new Date().toISOString() } }));
+  if (nuovi.length) await sb.from("fisica2_dati").upsert(nuovi, { onConflict: "user_id,chiave" });
+  stato('☁︎ ✓', true); b.title = 'Minuti ed esiti salvati nel tuo account (' + (utente.email || '') + ')';
+}
+
+document.addEventListener('fisica2:cambio', async ev => {
+  if (!sb || !utente) return;
+  const { chiave, valore } = ev.detail;
+  stato('☁︎ …');
+  const { error } = await sb.from("fisica2_dati").upsert({ chiave, valore }, { onConflict: "user_id,chiave" });
+  error ? stato('☁︎ !') : stato('☁︎ ✓', true);
+});
+
+b.addEventListener('click', () => {
+  if (!sb) return;
+  if (utente) { msg.textContent = 'Sei dentro come ' + (utente.email || '') + '.'; }
+  dlg.showModal();
+});
+document.getElementById('cEntra').addEventListener('click', async () => {
+  if (!sb) return;
+  const email = document.getElementById('cEmail').value.trim(), password = document.getElementById('cPass').value;
+  if (!email || !password) { msg.textContent = 'Scrivi email e password.'; return; }
+  msg.textContent = 'Entro…';
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) { msg.textContent = 'Non riesco a entrare: ' + error.message; return; }
+  utente = data.user; document.getElementById('cPass').value = ''; msg.textContent = ''; dlg.close();
+  sincronizza();
+});
+
+if (sb) {
+  const { data } = await sb.auth.getSession();
+  utente = data.session ? data.session.user : null;
+  if (utente) sincronizza(); else stato('☁︎ Accedi');
+}
+</script>
+<script>
+/* Modalità libro: la dispensa è divisa in colonne alte quanto lo schermo (le pagine); si sfoglia spostando la vista di una o due colonne. */
+(function () {
+  const main = document.querySelector('.sheet main');
+  document.getElementById('railSlot').appendChild(document.getElementById('prog'));
+  const num = document.getElementById('pgNum'), prev = document.getElementById('bPrev'), next = document.getElementById('bNext');
+  const flipBtn = document.getElementById('bFlip');
+  const KEY = 'av-mt04-libro';   // ← cambiare per ogni dispensa
+  let st = { fs: 16, flip: 2, frac: 0 };
+  try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let count = 2, gap = 72, step = 1, total = 1, idx = 0;
+
+  function measure() {
+    count = innerWidth >= 900 ? 2 : 1;
+    gap = count === 2 ? 72 : 40;
+    document.documentElement.style.setProperty('--fs', st.fs + 'px');
+    main.style.columnCount = count;
+    main.style.columnGap = gap + 'px';
+    const pw = (main.clientWidth - gap * (count - 1)) / count, ph = main.clientHeight;
+    document.querySelectorAll('.lab canvas').forEach(c => {
+      c.style.width = Math.max(160, Math.min(pw - 30, ph * 0.5 * c.width / c.height)) + 'px';
+    });
+    step = pw + gap;
+    total = Math.max(1, Math.round((main.scrollWidth + gap) / step));
+  }
+  const maxIdx = () => Math.max(0, total - count);
+  const align = () => { if (count === 2 && st.flip === 2) idx -= idx % 2; };
+  function show(anim) {
+    idx = Math.min(Math.max(0, idx), maxIdx());
+    const before = main.scrollLeft;
+    main.scrollLeft = Math.round(idx * step);
+    // effetto "pagina che gira": breve scivolata nella direzione in cui si sfoglia
+    if (anim && !reduce && main.animate && main.scrollLeft !== before) {
+      const dir = main.scrollLeft > before ? 1 : -1;
+      main.animate([{ opacity: 0.2, transform: 'translateX(' + (dir * 28) + 'px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 220, easing: 'ease-out' });
+    }
+    const a = idx + 1, b = Math.min(total, idx + count);
+    num.textContent = 'pag. ' + (a === b ? a : a + '–' + b) + ' di ' + total;
+    prev.disabled = idx <= 0;
+    next.disabled = idx >= maxIdx();
+    flipBtn.hidden = count !== 2;
+    flipBtn.textContent = st.flip === 2 ? 'sfoglia di 2' : 'sfoglia di 1';
+    st.frac = total > 1 ? idx / (total - 1) : 0;
+    save();
+  }
+  function layout() { measure(); idx = Math.round(st.frac * (total - 1)); align(); show(false); }
+  function relayout() { measure(); show(false); }
+  function turn(dir) { idx += dir * (count === 2 ? st.flip : 1); show(true); }
+  function pageOf(el) {
+    const r = el.getBoundingClientRect(), m = main.getBoundingClientRect();
+    return Math.floor((r.left - m.left + main.scrollLeft + 2) / step);
+  }
+
+  prev.addEventListener('click', () => turn(-1));
+  next.addEventListener('click', () => turn(1));
+  flipBtn.addEventListener('click', () => { st.flip = 3 - st.flip; align(); show(false); });
+  document.getElementById('bSmall').addEventListener('click', () => { st.fs = Math.max(13, st.fs - 1); layout(); });
+  document.getElementById('bBig').addEventListener('click', () => { st.fs = Math.min(24, st.fs + 1); layout(); });
+  document.getElementById('bIdx').addEventListener('click', () => { idx = pageOf(document.querySelector('nav')); align(); show(true); });
+
+  // link interni (indice, rimandi): vai alla pagina giusta invece di scorrere
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const t = document.querySelector(a.getAttribute('href'));
+    if (!t) return;
+    e.preventDefault();
+    idx = pageOf(t); align(); show(true);
+  });
+  // tastiera
+  addEventListener('keydown', e => {
+    if (e.target.closest('input, textarea, select')) return;
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); turn(1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); turn(-1); }
+  });
+  // swipe con il dito (iPad) o con il mouse trascinando
+  let sx = null, sy = 0;
+  main.addEventListener('pointerdown', e => {
+    sx = e.target.closest('canvas, input, button, summary, a, .lab') ? null : e.clientX; sy = e.clientY;
+  });
+  main.addEventListener('pointerup', e => {
+    if (sx === null) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) turn(dx < 0 ? 1 : -1);
+    sx = null;
+  });
+  // trackpad e rotella: un gesto = una pagina
+  let acc = 0, lastTurn = 0, accTimer = 0;
+  main.addEventListener('wheel', e => {
+    if (e.target.closest('mjx-container') && Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    acc += Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    clearTimeout(accTimer); accTimer = setTimeout(() => { acc = 0; }, 200);
+    const now = Date.now();
+    if (Math.abs(acc) > 60 && now - lastTurn > 500) { turn(acc > 0 ? 1 : -1); acc = 0; lastTurn = now; }
+  }, { passive: false });
+  // se il browser sposta la vista da solo (es. passando con Tab), riallinea alla pagina
+  let scTimer = 0;
+  main.addEventListener('scroll', () => {
+    clearTimeout(scTimer);
+    scTimer = setTimeout(() => {
+      if (Math.abs(main.scrollLeft - idx * step) > 4) { idx = Math.round(main.scrollLeft / step); align(); show(false); }
+    }, 200);
+  });
+  // aprire o chiudere una risposta cambia il numero di pagine
+  document.addEventListener('toggle', relayout, true);
+  addEventListener('resize', layout);
+
+  layout();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+  addEventListener('load', () => {
+    const mj = window.MathJax;
+    if (mj && mj.startup && mj.startup.promise) mj.startup.promise.then(layout); else layout();
+  });
+})();
+</script>

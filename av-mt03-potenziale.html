@@ -1,0 +1,1044 @@
+<meta charset="utf-8">
+<title>Autoverifica MT03 · Energia potenziale e potenziale</title>
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icona-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7a1d30">
+
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = {
+  tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+  svg: { fontCache: 'global' },
+  options: { enableMenu: false }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js" defer></script>
+<style>
+/* Layout: una colonna da quaderno di studio (max ~68ch), blocchi etichettati come nel metodo dell'utente, laboratori a tutta colonna.
+   Tema unico chiaro, per scelta dell'utente: leggibile anche con il telefono in modalità scura. */
+:root {
+  --paper: #f5f7fa;
+  --card: #ffffff;
+  --ink: #18202e;
+  --muted: #5a6477;
+  --rule: #d8dee8;
+  --accent: #0f6e66;
+  --accent-soft: #e2f1ef;
+  --pos: #c43d2c;
+  --neg: #2563c9;
+  --formal: #eef1f7;
+  --warn: #9a5b00;
+  --warn-soft: #fbf1e1;
+  --f-body: "Literata", Georgia, "Times New Roman", serif;
+  --f-label: "IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --f-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--paper); color: var(--ink);
+  font-family: var(--f-body); font-size: 17px; line-height: 1.62;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 28px 64px;
+}
+main { max-width: 44rem; margin: 0 auto; display: flex; flex-direction: column; gap: 40px; }
+h1, h2, h3 { text-wrap: balance; line-height: 1.2; margin: 0; }
+h1 { font-size: 2.1rem; font-weight: 600; }
+h2 { font-size: 1.35rem; font-weight: 600; }
+h3 { font-size: 1.05rem; font-weight: 600; }
+p { margin: 0; }
+section { display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 16px; }
+.part { display: flex; flex-direction: column; gap: 36px; padding-top: 28px; border-top: 2px solid var(--ink); scroll-margin-top: 12px; }
+.part-head { display: flex; flex-direction: column; gap: 8px; }
+.part-n { font-family: var(--f-mono); font-size: .9rem; color: var(--accent); }
+.level { font-family: var(--f-label); font-size: .75rem; letter-spacing: .05em; text-transform: uppercase; font-weight: 600; color: var(--muted); }
+.eyebrow, .tag, .chip, summary, .btn, .readout dt, .step-n, nav a, .level {
+  font-family: var(--f-label); letter-spacing: .04em;
+}
+.eyebrow { font-size: .8rem; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.sub { color: var(--muted); }
+.tag {
+  align-self: flex-start; font-size: .72rem; text-transform: uppercase; font-weight: 600;
+  padding: 2px 8px; border-radius: 3px; background: var(--accent-soft); color: var(--accent);
+}
+.chip { font-size: .72rem; font-weight: 600; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--rule); color: var(--muted); white-space: nowrap; }
+.chip.lez { border-color: var(--accent); color: var(--accent); }
+ul, ol { margin: 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 6px; }
+.formal { background: var(--formal); border-left: 3px solid var(--ink); padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+.warnbox { background: var(--warn-soft); border-left: 3px solid var(--warn); padding: 14px 18px; }
+.warnbox li::marker { color: var(--warn); }
+/* Scheda del Dossier: prova sul quaderno, poi confronto con il professore */
+.scheda { border: 1.5px solid var(--rule); border-left: 4px solid var(--accent, #2f5d8a); border-radius: 8px; padding: 14px 18px; }
+.scheda .s-id { font-weight: 700; }
+.scheda .s-try { background: var(--warn-soft); padding: 8px 12px; border-radius: 6px; }
+.scheda details { margin-top: 8px; }
+.scheda .s-check li { list-style: "☐  "; }
+mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; padding-block: 2px; }
+nav ol { list-style: none; padding: 0; gap: 0; border-top: 1px solid var(--rule); }
+nav li { border-bottom: 1px solid var(--rule); }
+nav a { display: flex; gap: 12px; align-items: baseline; padding: 9px 2px; color: var(--ink); text-decoration: none; font-size: .95rem; }
+nav a:hover { color: var(--accent); }
+nav a span:first-child { font-family: var(--f-mono); color: var(--accent); min-width: 1.6em; }
+nav a span:nth-child(2) { flex: 1; min-width: 0; }
+nav a span:last-child { color: var(--muted); font-size: .78rem; white-space: nowrap; }
+.cover { list-style: none; padding: 0; gap: 8px; }
+.cover li { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid var(--rule); }
+.cover li > span:first-child { flex: 1 1 16rem; min-width: 0; }
+.cover .grp { font-family: var(--f-label); font-weight: 600; font-size: .85rem; color: var(--muted); border: 0; padding: 8px 0 0; letter-spacing: .03em; }
+.chain { counter-reset: c; list-style: none; padding: 0; gap: 10px; }
+.chain li { counter-increment: c; display: grid; grid-template-columns: 1.8em 1fr; gap: 8px; }
+.chain li::before { content: counter(c); font-family: var(--f-mono); color: var(--accent); }
+.chain li > div { min-width: 0; }
+.step { display: flex; flex-direction: column; gap: 6px; padding-top: 14px; border-top: 1px solid var(--rule); }
+.step-n { font-size: .78rem; text-transform: uppercase; color: var(--muted); font-weight: 600; display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.why { color: var(--muted); font-size: .95rem; }
+.why b { color: var(--accent); font-family: var(--f-label); font-weight: 600; letter-spacing: .03em; }
+details { border: 1px solid var(--rule); border-radius: 6px; background: var(--card); }
+summary { cursor: pointer; padding: 12px 14px; font-weight: 600; font-size: .95rem; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "▸ "; color: var(--accent); }
+details[open] summary::before { content: "▾ "; }
+details > div { padding: 0 14px 14px; display: flex; flex-direction: column; gap: 8px; }
+.links { list-style: none; padding: 0; gap: 10px; }
+.links li { display: grid; grid-template-columns: 5em 1fr; gap: 10px; }
+.links li > span:first-child { font-family: var(--f-label); font-size: .8rem; color: var(--accent); font-weight: 600; padding-top: .2em; }
+.links li > div { min-width: 0; }
+.tbl { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+th { font-family: var(--f-label); font-size: .8rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+/* formulario finale */
+.fcard { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 10px 14px; display: flex; flex-direction: column; gap: 4px; }
+.f-name { font-family: var(--f-label); font-size: .85rem; font-weight: 600; color: var(--accent); letter-spacing: .02em; }
+.f-eq { overflow-x: auto; transition: filter .2s; }
+.f-note { font-size: .88rem; color: var(--muted); }
+#formulario.quiz .f-eq { filter: blur(8px); cursor: pointer; }
+#formulario.quiz .f-eq.show { filter: none; }
+/* laboratori */
+.lab { background: var(--card); border: 1px solid var(--rule); border-radius: 8px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.lab canvas { width: 100%; height: auto; max-width: 100%; touch-action: none; border-radius: 4px; display: block; }
+#cv, #c2 { cursor: crosshair; }
+.controls { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+.controls label { font-family: var(--f-label); font-size: .85rem; color: var(--muted); display: flex; gap: 8px; align-items: center; flex: 1 1 14rem; min-width: 0; }
+.controls label.check { flex: 0 0 auto; }
+.controls input[type=range] { flex: 1; min-width: 0; accent-color: var(--accent); }
+.controls input[type=checkbox] { accent-color: var(--accent); width: 1.1em; height: 1.1em; }
+.btn { font-size: .85rem; font-weight: 600; padding: 6px 12px; border-radius: 4px; border: 1px solid var(--accent); background: transparent; color: var(--accent); cursor: pointer; }
+.btn:hover { background: var(--accent-soft); }
+.btn.on { background: var(--accent); color: var(--card); }
+.btn:focus-visible, summary:focus-visible, input:focus-visible, nav a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.readout { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); gap: 8px 16px; margin: 0; }
+.readout div { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dotted var(--rule); padding-bottom: 3px; }
+.readout dt { font-size: .82rem; color: var(--muted); }
+.readout dd { margin: 0; font-family: var(--f-mono); font-size: .88rem; font-variant-numeric: tabular-nums; }
+.readout .err dd { color: var(--accent); font-weight: 500; }
+.state { font-family: var(--f-label); font-weight: 600; color: var(--accent); }
+.legend { font-family: var(--f-label); font-size: .8rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.dot { display: inline-block; width: .8em; height: .8em; border-radius: 50%; vertical-align: -1px; margin-right: 4px; }
+.flow { display: flex; flex-direction: column; gap: 6px; }
+.flow div { display: grid; grid-template-columns: 9.5em 1fr; gap: 10px; padding-bottom: 6px; border-bottom: 1px solid var(--rule); }
+.flow div > span:first-child { font-family: var(--f-label); font-weight: 600; font-size: .88rem; }
+.flow div > span:last-child { min-width: 0; }
+.task { background: var(--card); border: 1px solid var(--ink); border-radius: 6px; padding: 16px 18px; display: flex; flex-direction: column; gap: 10px; }
+/* Avanzamento: piccolo riquadro fisso in basso a destra, uguale su ogni schermo (scelta dell'utente). */
+.rail { position: fixed; z-index: 5; right: calc(12px + env(safe-area-inset-right, 0px)); bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+  width: 9rem; display: flex; flex-direction: column; gap: 5px; padding: 6px 10px 8px; border-radius: 8px;
+  background: var(--card); border: 1px solid var(--rule); box-shadow: 0 2px 8px rgb(24 32 46 / .10);
+  font-family: var(--f-label); letter-spacing: .03em; font-size: .72rem; color: var(--muted); }
+.rail-pct { display: flex; gap: 6px; align-items: baseline; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.rail-pct b { color: var(--accent); font-size: .9rem; font-weight: 600; }
+.vbar { position: relative; height: 4px; border-radius: 2px; background: var(--rule); overflow: hidden; }
+.vbar .fill { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: 2px; background: var(--accent); transition: width .4s ease; }
+.vbar .read, .rail-list { display: none; }
+@media (prefers-reduced-motion: reduce) { .vbar .fill { transition: none; } }
+.done { align-self: flex-start; font-family: var(--f-label); font-size: .9rem; font-weight: 600; letter-spacing: .03em; padding: 9px 16px; border-radius: 6px; border: 1.5px solid var(--accent); background: var(--card); color: var(--accent); cursor: pointer; }
+.done:hover { background: var(--accent-soft); }
+.done.is-done { background: var(--accent); color: var(--card); }
+.done:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+footer { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--rule); padding-top: 16px; }
+@media (max-width: 30rem) {
+  body { font-size: 16px; }
+  h1 { font-size: 1.7rem; }
+  .flow div, .links li { grid-template-columns: 1fr; gap: 2px; }
+}
+/* ===== Modalità libro: pagine fisse da sfogliare (Mac e iPad). Due pagine affiancate su schermo largo, una su schermo stretto. ===== */
+html { height: 100%; font-size: var(--fs, 16px); }
+body { height: 100%; overflow: hidden; padding: 0; font-size: calc(var(--fs, 16px) * 1.06); }
+.sheet { position: fixed; z-index: 1; top: calc(env(safe-area-inset-top, 0px) + 14px); bottom: calc(env(safe-area-inset-bottom, 0px) + 66px);
+  left: 50%; transform: translateX(-50%); width: min(1320px, calc(100vw - 28px)); box-sizing: border-box; padding: 28px 36px;
+  background: var(--card); border: 1px solid var(--rule); border-radius: 10px; box-shadow: 0 6px 24px rgb(24 32 46 / .08); }
+.sheet main { display: block; max-width: none; margin: 0; height: 100%; overflow: hidden; column-fill: auto; column-rule: 1px solid var(--rule); touch-action: pinch-zoom; }
+.sheet header { display: block !important; }
+.sheet .part, .sheet section, .sheet .part-head { display: block; }
+.sheet main > * { margin: 0; }
+.sheet main > * + * { margin-top: 30px; }
+.sheet .part > * + * { margin-top: 26px; }
+.sheet section > * + *, .sheet header > * + *, .sheet .part-head > * + * { margin-top: 12px; }
+.sheet .part { break-before: column; border-top: 0; padding-top: 0; }
+.sheet .part-head { border-bottom: 2px solid var(--ink); padding-bottom: 12px; }
+.sheet h2, .sheet h3, .sheet .tag, .sheet .part-head, .sheet .step-n { break-after: avoid; }
+.sheet .formal, .sheet figure, .sheet .lab, .sheet details, .sheet .task, .sheet .warnbox, .sheet .tbl, .sheet mjx-container[display="true"],
+.sheet .fcard, .sheet .chain li, .sheet .cover li, .sheet .links li, .sheet .flow > div, .sheet .done, .sheet nav li { break-inside: avoid; }
+.sheet .lab canvas { margin: 0 auto; }
+.sheet .tag { display: table; }
+.toolbar { position: fixed; z-index: 6; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; gap: 8px;
+  padding: 10px max(12px, env(safe-area-inset-right, 0px)) calc(10px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px));
+  font-family: var(--f-label); letter-spacing: .03em; background: var(--paper); }
+.tb-btn { height: 40px; min-width: 40px; padding: 0 12px; border-radius: 8px; border: 1px solid var(--rule); background: var(--card); color: var(--ink);
+  font-family: var(--f-label); font-size: 14px; font-weight: 600; cursor: pointer; }
+.tb-btn:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.tb-btn:disabled { opacity: .35; cursor: default; }
+.tb-btn.arrow { font-size: 20px; color: var(--accent); min-width: 52px; }
+.tb-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#pgNum { min-width: 10em; text-align: center; font-size: 14px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.tb-sep { width: 1px; height: 26px; background: var(--rule); margin: 0 4px; }
+.toolbar .rail { position: static; width: auto; padding: 0; border: 0; background: none; box-shadow: none; flex-direction: row; align-items: center; gap: 8px; }
+.toolbar .rail-pct { font-size: 12px; }
+.toolbar .rail-pct b { font-size: 14px; }
+.toolbar .vbar { width: 56px; }
+/* ===================== STILE v2 (approvato 27/11/2026) ===================== */
+:root {
+  --c-def: #2557b8;  --c-def-soft: #eaf0fb;
+  --c-img: #7346b8;  --c-img-soft: #f2ecfa;
+  --c-fun: #1d7a46;  --c-fun-soft: #e7f4ec;
+  --c-ris: #a87900;  --c-ris-soft: #fff4cc;
+  --c-trap: #bf5a0c; --c-trap-soft: #fdeedd;
+  --c-prof: #b8322a; --c-prof-soft: #fbe8e6;
+  --c-calc: #4a5568;
+}
+/* titoli più netti */
+.sheet h2 { font-family: var(--f-label); font-size: 2.1rem; line-height: 1.1; letter-spacing: .01em; }
+.sheet h3 { font-family: var(--f-label); font-size: 1.25rem; }
+/* meno cornici: via la riga tra le colonne e la cornice del libro più leggera */
+
+.sheet { box-shadow: 0 4px 18px rgb(24 32 46 / .06); }
+/* pagina di apertura della parte */
+.sheet .part-head { border-bottom: 0; padding: 18% 0 18px; }
+.sheet .part-head .part-n { font-size: 1.1rem; }
+.sheet .part-head .level { font-size: .8rem; }
+.sheet .part > section:first-of-type { break-after: column; font-size: 1.25rem; line-height: 1.5;
+  border-left: 5px solid var(--accent); padding: 6px 0 6px 18px; }
+/* niente blocchi spezzati tra due pagine */
+.sheet p, .sheet li, .sheet .step, .sheet .newbox, .sheet .box-ris, .sheet .box-prof, .sheet figure, .sheet .scheda > p { break-inside: avoid; }
+/* blocchi colorati: etichetta colorata + filo a sinistra; sfondo solo dove serve */
+.sheet section.b { border-left: 4px solid var(--bc); padding-left: 16px; }
+.sheet section.b > .tag { background: var(--bs); color: var(--bc); }
+section.b-def { --bc: var(--c-def); --bs: var(--c-def-soft); }
+section.b-def .formal { background: var(--c-def-soft); border-left: 0; }
+section.b-img { --bc: var(--c-img); --bs: var(--c-img-soft); }
+section.b-fun { --bc: var(--c-fun); --bs: var(--c-fun-soft); }
+section.b-fun .chain li::before { color: var(--c-fun); }
+section.b-calc { --bc: var(--c-calc); --bs: #eef0f4; }
+section.b-trap { --bc: var(--c-trap); --bs: var(--c-trap-soft); }
+section.b-trap .warnbox { background: var(--c-trap-soft); border-left: 0; }
+section.b-q { --bc: #3b4cca; --bs: #eceefc; }
+section.b-link { --bc: #0f6e66; --bs: #e2f1ef; }
+/* risultato da ricordare */
+.box-ris { background: var(--c-ris-soft); border: 2px solid var(--c-ris); border-radius: 10px; padding: 16px 18px; text-align: center; }
+.box-ris .t { font-family: var(--f-label); font-weight: 600; color: var(--c-ris); letter-spacing: .05em; text-transform: uppercase; font-size: .8rem; }
+.box-ris mjx-container { font-size: 125%; }
+/* detto dal prof */
+.box-prof { background: var(--c-prof-soft); border-left: 5px solid var(--c-prof); border-radius: 6px; padding: 12px 16px; }
+.box-prof .t { font-family: var(--f-label); font-weight: 600; color: var(--c-prof); font-size: .85rem; letter-spacing: .04em; }
+.box-prof q { font-style: italic; }
+/* scheda: più evidente */
+.scheda { border: 2px solid var(--accent); border-left-width: 6px; background: #fbfdfd; }
+section.b-scheda { --bc: var(--accent); --bs: var(--accent-soft); border-left: 0 !important; padding-left: 0 !important; }
+.scheda .step { border-top: 1px solid var(--rule); padding-top: 12px; margin-top: 12px; }
+.scheda .step p + p, .scheda .step ul { margin-top: 8px; }
+.esito { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; align-items: center; font-family: var(--f-label); font-size: .9rem; }
+.esito button { border: 1.5px solid var(--rule); background: var(--card); border-radius: 18px; padding: 5px 12px; cursor: pointer; font: inherit; }
+.esito button.on { border-color: var(--ink); background: var(--ink); color: var(--card); }
+
+
+
+.sheet section.b-extra { --bc: #0f6e66; --bs: #e2f1ef; border-left: 4px solid var(--bc); padding-left: 16px; }
+.sheet section.b-extra > .tag { background: var(--bs); color: var(--bc); }
+.xbadge { font-family: var(--f-label); font-size: .7rem; font-weight: 600; color: #fff; background: #0f6e66; border-radius: 10px; padding: 2px 8px; }
+section.b-orale { --bc: var(--c-prof); --bs: var(--c-prof-soft); }
+section.b-orale .q { font-size: 1.12rem; font-style: italic; }
+.tempo { font-family: var(--f-label); font-size: .95rem; background: #f1f3f7; border-radius: 8px; padding: 10px 14px; break-inside: avoid; }
+.tempo input { width: 4.5em; font: inherit; padding: 3px 6px; border: 1.5px solid var(--rule); border-radius: 6px; }
+.tempo .nota { display: block; color: var(--muted); font-size: .78rem; margin-top: 4px; }
+
+/* 1. titoli dei passi visibili */
+.scheda .step-n { display: block; font-size: 1.05rem; text-transform: none; letter-spacing: .01em; color: var(--accent); font-weight: 600; }
+/* 2. le etichette a inizio paragrafo (Il ragionamento, L'idea…) sempre uguali e colorate */
+.scheda .step > p > b:first-child { font-family: var(--f-label); color: var(--accent); letter-spacing: .02em; }
+/* 3. il risultato di ogni passo in un riquadro chiaro */
+.scheda .step > mjx-container[display="true"]:last-of-type { background: #f4f6fa; border-radius: 8px; padding: 8px 6px; }
+/* 5. via le etichette di aggiornamento */
+.chip.new { display: none; }
+/* 6. interlinea un po' più ampia e formule in riga leggibili */
+.sheet main { line-height: 1.68; }
+.sheet mjx-container:not([display]) { font-size: 106%; }
+
+/* === schede «da studiare» e box «Detto dal prof» (27/11/2026) === */
+:root { --c-prof: #b8322a; --c-prof-soft: #fbe8e6; }
+.box-prof { background: var(--c-prof-soft); border-left: 5px solid var(--c-prof); border-radius: 6px; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; }
+.box-prof .t { font-family: var(--f-label); font-weight: 600; color: var(--c-prof); font-size: .85rem; letter-spacing: .04em; }
+.box-prof q { font-style: italic; }
+.box-prof p > b:first-child { font-family: var(--f-label); color: var(--c-prof); font-weight: 600; }
+section.b-scheda > .tag { background: var(--accent-soft); color: var(--accent); }
+.scheda { border: 2px solid var(--accent); border-left-width: 6px; background: #fbfdfd; display: flex; flex-direction: column; gap: 10px; }
+.scheda .step { border-top: 1px solid var(--rule); padding-top: 12px; margin-top: 4px; gap: 8px; }
+.scheda .step-n { display: block; font-size: 1.05rem; text-transform: none; letter-spacing: .01em; color: var(--accent); font-weight: 600; }
+.scheda .step > p > b:first-child { font-family: var(--f-label); color: var(--accent); letter-spacing: .02em; }
+.scheda .step > mjx-container[display="true"]:last-of-type { background: #f4f6fa; border-radius: 8px; padding: 8px 6px; }
+.scheda .step ul { padding-left: 1.2em; }
+.scheda mjx-container[display="true"] { overflow-x: auto; overflow-y: hidden; max-width: 100%; }
+@media (max-width: 1300px) { .scheda mjx-container[display="true"] { font-size: 90%; } }
+.sheet .scheda .step > p, .sheet .scheda .step > ul, .sheet .box-prof, .sheet .scheda mjx-container[display="true"] { break-inside: avoid; }
+.esito { display: flex; gap: 8px; margin-top: 4px; flex-wrap: wrap; align-items: center; font-family: var(--f-label); font-size: .9rem; }
+.esito button { border: 1.5px solid var(--rule); background: var(--card); border-radius: 18px; padding: 5px 12px; cursor: pointer; font: inherit; }
+.esito button.on { border-color: var(--ink); background: var(--ink); color: var(--card); }
+
+/* salvataggio nel cloud (Supabase, tabella fisica2_dati) */
+#bCloud { min-width: 40px; }
+#bCloud.ok { color: var(--accent); border-color: var(--accent); }
+dialog#dlgCloud { border: 1px solid var(--rule); border-radius: 12px; padding: 20px 22px; max-width: 22rem; font-family: var(--f-label); color: var(--ink); }
+dialog#dlgCloud::backdrop { background: rgb(24 32 46 / .35); }
+dialog#dlgCloud form { display: flex; flex-direction: column; gap: 10px; }
+dialog#dlgCloud input { font: inherit; font-size: 16px; padding: 8px 10px; border: 1.5px solid var(--rule); border-radius: 8px; }
+dialog#dlgCloud .riga { display: flex; gap: 8px; justify-content: flex-end; }
+dialog#dlgCloud .msg { font-size: .85rem; color: var(--muted); min-height: 1.2em; }
+.sheet .task { break-inside: auto; }
+.sheet .task > figure, .sheet .task > p { break-inside: avoid; }
+
+/* ===== schede di autoverifica ===== */
+.sheet .part-head { padding: 4% 0 14px; border-bottom: 2px solid var(--ink); }
+.sheet .part > section:first-of-type { break-after: auto; font-size: inherit; line-height: inherit; border-left: 0; padding: 0; }
+.sheet .es { display: block; }
+.es .s-id { font-family: var(--f-label); font-weight: 600; font-size: 1.08rem; color: var(--accent); display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; }
+.es .s-id .n { color: var(--ink); }
+.es > p + p, .es > p + mjx-container, .es > mjx-container + p { margin-top: 8px; }
+.es details { margin-top: 10px; }
+.es details details { margin-top: 10px; }
+.es details.cl > summary { color: #3b4cca; }
+.es details.aiuto > summary { color: var(--c-ris); }
+.es details.sol > summary { color: var(--c-prof); }
+.es details > div > p + p { margin-top: 6px; }
+.sheet .es details { break-inside: auto; }
+.sheet .es details > div > p, .sheet .es details > div > mjx-container, .sheet .es figure { break-inside: avoid; }
+.es figure { margin: 10px 0 0; text-align: center; }
+.es figure svg { max-width: 100%; height: auto; }
+.es figcaption { font-size: .85rem; color: var(--muted); }
+.chip.star { color: var(--c-ris); border-color: var(--c-ris); }
+.tabcas { width: 100%; }
+.tabcas td { font-size: .92rem; }
+.tabcas td:first-child { font-family: var(--f-mono); color: var(--accent); white-space: nowrap; }
+.sheet .tbl { overflow: visible; break-inside: auto; }
+.tabcas .esito { margin: 0; gap: 3px; flex-wrap: nowrap; }
+.tabcas .esito button { padding: 1px 6px; }
+.tabcas td:nth-child(3) { white-space: nowrap; }
+.tabcas tr.grp td { font-family: var(--f-label); font-weight: 600; color: var(--muted); background: #f4f6fa; }
+.sheet .tabcas tr { break-inside: avoid; }
+.uso li { break-inside: avoid; }
+</style>
+
+<div class="sheet">
+<main>
+<div class="part" id="ripasso" data-part="Come si usa">
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <span class="eyebrow">MT03 · Lezioni 7-10, 12 (+ ripasso lez. 13 e 17) · aggiornata il 4/12 con le registrazioni delle lez. 7-9 · Scheda di autoverifica</span>
+    <h1>Autoverifica MT03 · Energia potenziale e potenziale</h1>
+    <p class="sub">Lavoro e conservatività, energia di un sistema di cariche, potenziale per integrazione e da E, gradiente, rotore, sovrapposizione. 14 esercizi · tempo stimato ~4 h (misuralo tu col campo ⏱ di ogni parte).</p>
+  </header>
+  <aside class="rail" id="prog" aria-label="Avanzamento">
+    <div class="rail-pct"><b id="pgPct">0%</b><span id="pgMin"></span></div>
+    <div class="rail-body"><div class="vbar" aria-hidden="true"><div class="read" id="pgRead"></div><div class="fill" id="pgFill"></div></div>
+    <ol class="rail-list" id="pgList"></ol></div>
+  </aside>
+  <section><ol class="uso">
+<li><b>Prima classifica</b>: V per integrazione diretta (somma di scalari) o V come integrale di linea di un E già noto? Riferimento all'infinito possibile o no?</li>
+<li><b>Risolvi sul quaderno con il timer.</b> Aiuti uno alla volta, soluzione solo alla fine; poi spunta la casistica in fondo.</li>
+<li>Il metodo del prof per il moto: <b>\(L_{tot} = \Delta T\)</b>, con \(L_{cons} = U_{in} - U_{fin}\) («io preferisco sempre usare questa formulazione»).</li>
+<li>★★ = come a lezione · ★★★ = livello d'esame o «domanda da lode».</li>
+</ol>
+<p>Il prof (lez. 7-8): «Tutto quello che trovate registrato qui sono argomenti su cui io vi farò domande, nella stessa forma, con lo stesso fine». La lez. 12 (esercizi con il prof. Paoloni) non è registrata: le sue casistiche vengono dagli appunti.</p></section>
+  <nav aria-label="Indice"><ol>
+    <li><a href="#s1"><span>1</span><span>Teoria e dimostrazioni (orale)</span><span>1 es. · 25 min</span></a></li>
+    <li><a href="#s2"><span>2</span><span>Energia, potenziale e moto</span><span>5 es. · 75 min</span></a></li>
+    <li><a href="#s3"><span>3</span><span>Potenziale per integrazione diretta</span><span>3 es. · 45 min</span></a></li>
+    <li><a href="#s4"><span>4</span><span>Potenziale dal campo, a zone</span><span>2 es. · 50 min</span></a></li>
+    <li><a href="#s5"><span>5</span><span>Gradiente e superfici equipotenziali</span><span>1 es. · 20 min</span></a></li>
+    <li><a href="#s6"><span>6</span><span>Sovrapposizione</span><span>2 es. · 30 min</span></a></li>
+    <li><a href="#tabella"><span>✓</span><span>Tabella delle casistiche da spuntare</span><span>fine</span></a></li>
+  </ol></nav>
+  <button class="done" data-sec="intro" data-min="2" type="button">Segna “Come si usa” come fatto</button>
+</div>
+<div class="part" id="s1" data-part="1 · Teoria e dimostrazioni (orale)">
+  <div class="part-head"><span class="part-n">1 / 6</span><h2>Teoria e dimostrazioni (orale)</h2>
+  <span class="level">1 esercizi · stima 25 minuti</span></div>
+  <section><p>Rispondi <b>a voce</b> in un minuto per domanda, poi controlla i punti chiave.</p></section>
+  <div class="task es" id="e1">
+    <p class="s-id"><span class="n">Esercizio 1</span> <span>Conservatività, rotore e Maxwell</span> <span class="chip lez">C1, C10 · lez. 7-10</span><span class="chip star">★★</span></p>
+<p>(a) Dimostra che il lavoro della forza di Coulomb di una carica \(q_1\) su \(q_2\) non dipende dal percorso, e ricava \(U = kq_1q_2/r\). Dove si sceglie lo zero?</p>
+<p>(b) Il campo \(\vec E = c\,(y\,\hat x - x\,\hat y)\) può essere un campo elettrostatico? Rispondi con il rotore e con un'immagine delle linee di forza.</p>
+<p>(c) Scrivi le due equazioni di Maxwell dell'elettrostatica in forma globale e locale e di' da quale proprietà viene ciascuna. Quale delle due vale solo in elettrostatica? Come si passa dalla circuitazione al rotore?</p>
+<p>(d) Due cariche a distanza r: \(U = kq_1q_2/r\) è «l'energia del sistema»? Che cosa manca?</p>
+<p>(e) Perché, per V, basta un integrale e per E ne servono tre? Unità di misura di V e di E.</p>
+    <details class="cl"><summary>Classifica prima di calcolare (poi apri)</summary><div>
+<p>Dimostrazioni D di MT03: forza centrale ⇒ conservativa; circuitazione nulla ⇔ rotore nullo.</p>
+    </div></details>
+    <details class="aiuto"><summary>Aiuto 1</summary><div>
+<p>(a) Scomponi lo spostamento \(d\vec l\) in una parte radiale \(dr\) e una perpendicolare: la forza centrale fa lavoro solo con \(dr\).</p>
+<details class="aiuto"><summary>Aiuto 2</summary><div>
+<p>(b) Rotore in z: \(\partial E_y/\partial x - \partial E_x/\partial y\). Le linee di questo campo sono circonferenze attorno all'origine.</p>
+</div></details></div></details>
+    <details class="sol"><summary>Soluzione</summary><div>
+<p>(a) \(dL = \vec F\cdot d\vec l = \frac{kq_1q_2}{r^2}dr\) (solo la parte radiale conta). \(L_{A\to B} = kq_1q_2\left(\frac1{r_A} - \frac1{r_B}\right)\): dipende solo dagli estremi ⇒ conservativa, \(L = U_A - U_B\) con \(U = kq_1q_2/r\), zero all'infinito.</p>
+<p>(b) \(\partial E_y/\partial x - \partial E_x/\partial y = -c - c = -2c \neq 0\): no. Le sue linee si chiudono su se stesse (circonferenze), e il prof: rotore ≠ 0 = «tendenza delle linee a chiudersi su se stesse». Lungo una linea chiusa la circuitazione non sarebbe nulla.</p>
+<p>(c) \(\oint\vec E\cdot\hat n\,dA = q_{int}/\varepsilon_0 \leftrightarrow \nabla\cdot\vec E = \rho/\varepsilon_0\) (Gauss: le sorgenti sono le cariche; vale sempre); \(\oint\vec E\cdot d\vec l = 0 \leftrightarrow \nabla\times\vec E = 0\) (conservatività; vale solo in elettrostatica). Teorema di Stokes (senza dimostrazione): circuitazione lungo γ = flusso del rotore attraverso <b>qualsiasi</b> superficie che ha γ per bordo; se la circuitazione è nulla per ogni percorso, il rotore è nullo ovunque. Il rotore si calcola come determinante con versori, derivate e componenti.</p>
+<p>(d) No: è solo l'energia di <b>interazione</b> (= lavoro esterno per portare \(q_1\) dall'infinito vicino a \(q_2\)). Manca l'energia per «assemblare» ciascuna carica, che non si calcola (lez. 7). Per N cariche: somma su tutte le coppie, oppure \(\frac12\sum_i\sum_{j\ne i}\) (ogni coppia contata due volte).</p>
+<p>(e) V è uno scalare: un solo integrale sulle sorgenti, poi tre derivate (\(\vec E = -\nabla V\)), «derivare è sempre possibile». V in volt (J/C), E in V/m (= N/C).</p>
+    </div></details>
+  </div>
+  <div class="tempo">⏱ Stima <b>25 min</b> · tu: <input type="number" min="0" step="5" inputmode="numeric" data-id="av-mt03-s1" aria-label="Minuti impiegati"> min</div>
+  <button class="done" data-sec="s1" data-min="25" type="button">Segna “1 · Teoria e dimostrazioni (orale)” come fatto</button>
+</div>
+<div class="part" id="s2" data-part="2 · Energia, potenziale e moto">
+  <div class="part-head"><span class="part-n">2 / 6</span><h2>Energia, potenziale e moto</h2>
+  <span class="level">5 esercizi · stima 75 minuti</span></div>
+  <div class="task es" id="e2">
+    <p class="s-id"><span class="n">Esercizio 2</span> <span>Tre cariche: energia, e V = 0 ma E ≠ 0</span> <span class="chip lez">C2, C3 · lez. 7-8, 13</span><span class="chip star">★★★</span></p>
+<p>Tre cariche ai vertici di un triangolo equilatero di lato \(a\): \(+q\), \(+q\) in basso e \(-2q\) in alto.</p>
+<p>(a) Energia potenziale del sistema. Quanto lavoro esterno serve per allontanare all'infinito tutte le cariche?</p>
+<p>(b) Quanto vale il potenziale nel baricentro G? Quanto lavoro serve per portare una quarta carica \(Q\) dall'infinito a G?</p>
+<p>(c) Quanto vale \(\vec E(G)\)? Commenta (b) e (c) insieme.</p>
+    <details class="cl"><summary>Classifica prima di calcolare (poi apri)</summary><div>
+<p>Sistema di cariche puntiformi: \(U = \sum_{coppie}kq_iq_j/r_{ij}\); potenziale come somma di scalari; il campo come somma di vettori.</p>
+    </div></details>
+    <details class="aiuto"><summary>Aiuto 1</summary><div>
+<p>Distanza di G dai vertici: \(a/\sqrt3\).</p>
+<details class="aiuto"><summary>Aiuto 2</summary><div>
+<p>(c) Ognuna delle due \(+q\) dà un campo che si allontana da lei; la \(-2q\) attira verso di sé. Proietta sull'asse verticale (le componenti orizzontali si elidono).</p>
+</div></details></div></details>
+    <details class="sol"><summary>Soluzione</summary><div>
+<p>(a) \(U = \frac{k}{a}\left[q\cdot q + q(-2q) + q(-2q)\right] = -\frac{3kq^2}{a}\). Lavoro esterno per separarle: \(L_{est} = U_{fin} - U_{in} = 0 - U = +\frac{3kq^2}{a}\).</p>
+<p>(b) \(V(G) = \frac{k(q + q - 2q)}{a/\sqrt3} = 0\) ⇒ \(L_{est} = Q\,[V(G) - V(\infty)] = 0\).</p>
+<p>(c) Ogni \(+q\) dà \(3kq/a^2\), inclinato di 30° sull'orizzontale verso l'alto: componenti verticali \(2\cdot\frac{3kq}{a^2}\cdot\frac12 = \frac{3kq}{a^2}\). La \(-2q\) dà \(\frac{6kq}{a^2}\) verso l'alto. Totale \(E(G) = \frac{9kq}{a^2}\), verso la \(-2q\).
+Morale: V = 0 ma E ≠ 0. Portare Q in G costa zero, ma lì sopra Q sente una forza: «non c'è relazione biunivoca tra E = 0 e V = 0».</p>
+    </div></details>
+  </div>
+  <div class="task es" id="e3">
+    <p class="s-id"><span class="n">Esercizio 3</span> <span>Velocità e distanza minima</span> <span class="chip lez">C4 · lez. 10, 13</span><span class="chip star">★★</span></p>
+<p>Una carica \(Q = 2\ \mu\)C è fissa. Una particella con \(q = 1\ \mu\)C e massa \(m = 1\) g è lasciata ferma a \(r_0 = 10\) cm.</p>
+<p>(a) Velocità quando è a \(2r_0\) e all'infinito.</p>
+<p>(b) Ora la particella arriva da molto lontano, diretta verso Q con \(v_0 = 10\) m/s. Distanza minima?</p>
+    <details class="cl"><summary>Classifica prima di calcolare (poi apri)</summary><div>
+<p>Una sola incognita scalare ⇒ un'equazione scalare: teorema dell'energia cinetica \(L = \Delta T\) con \(L = q(V_{in} - V_{fin})\).</p>
+    </div></details>
+    <details class="aiuto"><summary>Aiuto 1</summary><div>
+<p>\(V(r) = kQ/r\). (b) Nel punto di minima distanza la velocità è nulla.</p>
+</div></details>
+    <details class="sol"><summary>Soluzione</summary><div>
+<p>(a) \(\frac12mv^2 = kQq\left(\frac1{r_0} - \frac1r\right)\), con \(kQq = 1{,}80\cdot10^{-2}\) J·m.
+All'infinito: \(\frac12mv^2 = 0{,}180\) J ⇒ \(v_\infty = 19{,}0\) m/s. A \(2r_0\): metà energia ⇒ \(v = 13{,}4\) m/s.</p>
+<p>(b) \(0 - \frac12mv_0^2 = q[V(\infty) - V(r_{min})] = -\frac{kQq}{r_{min}} \Rightarrow r_{min} = \frac{kQq}{\frac12mv_0^2} = \frac{1{,}80\cdot10^{-2}}{0{,}05} = 0{,}36\) m.</p>
+    </div></details>
+  </div>
+  <div class="task es" id="e4">
+    <p class="s-id"><span class="n">Esercizio 4</span> <span>Due cariche lasciate libere</span> <span class="chip lez">C13, C4 · lez. 7</span><span class="chip star">★★★</span></p>
+<p>Due palline cariche, \(q_1 = 1\ \mu\)C (massa 1 g) e \(q_2 = 2\ \mu\)C (massa 3 g), sono tenute ferme a 10 cm l'una dall'altra, lontano da tutto (niente gravità). Le lasci andare. Velocità finali quando sono molto lontane?</p>
+    <details class="cl"><summary>Classifica prima di calcolare (poi apri)</summary><div>
+<p>Due incognite (\(v_1\), \(v_2\)) ⇒ servono due equazioni: teorema dell'energia cinetica per il sistema e conservazione della quantità di moto (es. 7.3 del prof).</p>
+    </div></details>
+    <details class="aiuto"><summary>Aiuto 1</summary><div>
+<p>Il lavoro delle forze di Coulomb sul sistema è \(U_{in} - U_{fin} = kq_1q_2/d - 0\): dipende solo dalla distanza relativa.</p>
+<details class="aiuto"><summary>Aiuto 2</summary><div>
+<p>Forze reciproche (\(\vec F_{12} = -\vec F_{21}\)) e nessuna forza esterna ⇒ \(\vec p_{tot}\) costante = 0 ⇒ \(m_1v_1 = m_2v_2\) (versi opposti).</p>
+</div></details></div></details>
+    <details class="sol"><summary>Soluzione</summary><div>
+\[ \tfrac12m_1v_1^2 + \tfrac12m_2v_2^2 = \frac{kq_1q_2}{d} = \frac{8{,}99\cdot10^9\cdot2\cdot10^{-12}}{0{,}10} = 0{,}180\ \text{J} \]
+\[ v_2 = \frac{m_1}{m_2}v_1 \Rightarrow \tfrac12m_1v_1^2\left(1 + \frac{m_1}{m_2}\right) = 0{,}180\ \text{J} \]
+\(v_1 = 16{,}4\) m/s, \(v_2 = 5{,}5\) m/s (in versi opposti). La pallina più leggera prende più velocità e più energia (0,135 J contro 0,045 J).
+    </div></details>
+  </div>
+  <div class="task es" id="e5">
+    <p class="s-id"><span class="n">Esercizio 5</span> <span>La forza dal gradiente dell'energia</span> <span class="chip lez">C14, C2 · lez. 8</span><span class="chip star">★★★</span></p>
+<p>Tre cariche uguali q: \(q_1\) in (0, 0), \(q_2\) in (a, 0), \(q_3\) in (0, a).</p>
+<p>(a) Scrivi l'energia di interazione del sistema in funzione delle coordinate delle tre cariche.</p>
+<p>(b) Ricava le componenti della forza su \(q_3\) come \(-\partial U/\partial x_3\) e \(-\partial U/\partial y_3\), calcolate nella sua posizione.</p>
+<p>(c) Controlla il risultato con Coulomb e la somma vettoriale.</p>
+    <details class="cl"><summary>Classifica prima di calcolare (poi apri)</summary><div>
+<p>Forza conservativa dal gradiente dell'energia potenziale; con più cariche si deriva rispetto alle coordinate della carica su cui si vuole la forza (lez. 8).</p>
+    </div></details>
+    <details class="aiuto"><summary>Aiuto 1</summary><div>
+<p>Solo i termini che contengono \(x_3, y_3\) contano: \(kq^2\left[\left(x_3^2+y_3^2\right)^{-1/2} + \left((x_3-a)^2+y_3^2\right)^{-1/2}\right]\).</p>
+</div></details>
+    <details class="sol"><summary>Soluzione</summary><div>
+<p>(a) \(U = kq^2\left[\frac{1}{r_{12}} + \frac{1}{r_{13}} + \frac{1}{r_{23}}\right]\), con \(r_{ij} = \sqrt{(x_i-x_j)^2 + (y_i-y_j)^2}\); nella configurazione data \(U = kq^2\left(\frac2a + \frac{1}{a\sqrt2}\right)\).</p>
+<p>(b) \(F_x = kq^2\left[\frac{x_3}{r_{13}^3} + \frac{x_3 - a}{r_{23}^3}\right] = -\frac{kq^2}{2\sqrt2\,a^2}\), \(F_y = kq^2\left[\frac{y_3}{r_{13}^3} + \frac{y_3}{r_{23}^3}\right] = \frac{kq^2}{a^2}\left(1 + \frac{1}{2\sqrt2}\right)\).</p>
+<p>(c) Da \(q_1\): \(kq^2/a^2\) lungo +y. Da \(q_2\) (distanza \(a\sqrt2\), versore \((-1, 1)/\sqrt2\)): \(\frac{kq^2}{2a^2}\cdot\frac{1}{\sqrt2}\) per componente. Stesso risultato. ✓</p>
+    </div></details>
+  </div>
+  <div class="task es" id="e6">
+    <p class="s-id"><span class="n">Esercizio 6</span> <span>Pendolini: dove si inverte il moto</span> <span class="chip lez">C5 · lez. 10</span><span class="chip star">★★★</span></p>
+<p>Due palline uguali (massa \(m\), carica \(q\)) sono appese allo stesso punto con fili lunghi \(l\). Le porti a un angolo \(\theta_{in}\) maggiore di quello di equilibrio e le lasci ferme.</p>
+<p>(a) Che moto fanno? Perché?</p>
+<p>(b) Scrivi l'equazione che dà l'angolo di inversione \(\theta^*\) (non serve risolverla).</p>
+<p>(c) La tensione compie lavoro? Peso e forza di Coulomb sono conservative? Perché il prof non usa \(F = ma\)?</p>
+    <details class="cl"><summary>Classifica prima di calcolare (poi apri)</summary><div>
+<p>Fisica 1 + elettrostatica: \(L_{tot} = \Delta T\), con il lavoro delle forze conservative scritto come \(U_{in} - U_{fin}\).</p>
+    </div></details>
+    <details class="aiuto"><summary>Aiuto 1</summary><div>
+<p>Ai punti di inversione la velocità è nulla, come all'inizio: \(\Delta T = 0 \Rightarrow L_{tot} = 0\).</p>
+<details class="aiuto"><summary>Aiuto 2</summary><div>
+<p>Altezza di una pallina sotto il punto di sospensione: \(-l\cos\theta\). Distanza tra le palline: \(2l\sin\theta\).</p>
+</div></details></div></details>
+    <details class="sol"><summary>Soluzione</summary><div>
+<p>(a) Oscillano attorno all'angolo di equilibrio (minimo dell'energia potenziale = equilibrio stabile = centro di oscillazione): ci arrivano con velocità ≠ 0, lo superano, si fermano a \(\theta^*\) e tornano indietro.</p>
+<p>(b) Per il sistema delle due palline, \(L_{tot} = \Delta T = 0\):
+\[ \underbrace{2mgl(\cos\theta^* - \cos\theta_{in})}_{L_{peso}} + \underbrace{\frac{kq^2}{2l}\left(\frac{1}{\sin\theta_{in}} - \frac{1}{\sin\theta^*}\right)}_{L_{Coulomb}} = 0 \]
+(c) La tensione no: è una <b>forza deviatrice</b>, sempre perpendicolare allo spostamento. Peso (forza uniforme e costante) e Coulomb (forza centrale) sono conservative. Con \(F = ma\) servirebbe la legge oraria: l'energia dà subito la relazione tra le posizioni.</p>
+    </div></details>
+  </div>
+  <div class="tempo">⏱ Stima <b>75 min</b> · tu: <input type="number" min="0" step="5" inputmode="numeric" data-id="av-mt03-s2" aria-label="Minuti impiegati"> min</div>
+  <button class="done" data-sec="s2" data-min="75" type="button">Segna “2 · Energia, potenziale e moto” come fatto</button>
+</div>
+<div class="part" id="s3" data-part="3 · Potenziale per integrazione diretta">
+  <div class="part-head"><span class="part-n">3 / 6</span><h2>Potenziale per integrazione diretta</h2>
+  <span class="level">3 esercizi · stima 45 minuti</span></div>
+  <div class="task es" id="e7">
+    <p class="s-id"><span class="n">Esercizio 7</span> <span>Corona circolare carica</span> <span class="chip lez">C6 · lez. 8-9, 27</span><span class="chip star">★★★</span></p>
+<p>Una corona circolare piana (raggi \(R_1 = 5\) cm e \(R_2 = 10\) cm) ha \(\sigma = 10\) nC/m² uniforme.</p>
+<p>(a) Trova \(V(z)\) sull'asse (zero all'infinito). Ritrova il caso del disco (\(R_1 \to 0\)) e dell'anello.</p>
+<p>(b) Ricava \(E_z = -dV/dz\).</p>
+<p>(c) Una particella con \(q = 1\) nC e \(m = 1\) mg è nel centro, ferma. È in equilibrio stabile lungo l'asse? Se si sposta di pochissimo, con che velocità arriva all'infinito?</p>
+    <details class="cl"><summary>Classifica prima di calcolare (poi apri)</summary><div>
+<p>V per integrazione diretta: somma di anelli (scalari, niente componenti da elidere); E poi dal gradiente.</p>
+    </div></details>
+    <details class="aiuto"><summary>Aiuto 1</summary><div>
+<p>Anello di raggio \(r\), spessore \(dr\): \(dV = \frac{k\,\sigma2\pi r\,dr}{\sqrt{z^2+r^2}}\). Primitiva di \(r/\sqrt{z^2+r^2}\): \(\sqrt{z^2+r^2}\).</p>
+<details class="aiuto"><summary>Aiuto 2</summary><div>
+<p>(c) Guarda il segno di \(E_z\) per \(z &gt; 0\) piccolo. Poi \(L = \Delta T\) con \(L = q[V(0) - V(\infty)]\).</p>
+</div></details></div></details>
+    <details class="sol"><summary>Soluzione</summary><div>
+<p>(a) \[ V(z) = \frac{\sigma}{2\varepsilon_0}\left(\sqrt{z^2+R_2^2} - \sqrt{z^2+R_1^2}\right) \]
+Con \(R_1 = 0\): disco, \(\frac{\sigma}{2\varepsilon_0}(\sqrt{z^2+R^2} - z)\). Corona sottilissima di carica \(Q\): anello, \(kQ/\sqrt{z^2+R^2}\).</p>
+<p>(b) \[ E_z = \frac{\sigma z}{2\varepsilon_0}\left(\frac{1}{\sqrt{z^2+R_1^2}} - \frac{1}{\sqrt{z^2+R_2^2}}\right) \]
+(c) Per \(z&gt;0\) \(E_z &gt; 0\) (la parentesi è positiva): una carica positiva spostata viene spinta via ⇒ equilibrio <b>instabile</b> lungo l'asse.
+\[ V(0) = \frac{\sigma(R_2-R_1)}{2\varepsilon_0} = \frac{10^{-8}\cdot0{,}05}{1{,}77\cdot10^{-11}} = 28{,}2\ \text{V} \]
+\[ v_\infty = \sqrt{\frac{2qV(0)}{m}} = \sqrt{\frac{2\cdot10^{-9}\cdot28{,}2}{10^{-6}}} = 0{,}24\ \text{m/s} \]</p>
+    </div></details>
+  </div>
+  <div class="task es" id="e8">
+    <p class="s-id"><span class="n">Esercizio 8</span> <span>Segmento carico</span> <span class="chip lez">C6 · lez. 9, 12</span><span class="chip star">★★</span></p>
+<p>Un segmento di lunghezza \(L\) ha \(\lambda\) uniforme.</p>
+<p>(a) Potenziale in un punto del prolungamento, a distanza \(a\) dall'estremo vicino.</p>
+<p>(b) Potenziale in un punto dell'asse del segmento, a distanza \(d\) dal centro.</p>
+<p>(c) Da (a), ricava il campo sul prolungamento e confrontalo con MT01.</p>
+    <details class="cl"><summary>Classifica prima di calcolare (poi apri)</summary><div>
+<p>Filo finito: V per integrazione diretta (es. 9.3, lez. 12).</p>
+    </div></details>
+    <details class="aiuto"><summary>Aiuto 1</summary><div>
+<p>(b) Primitiva utile: \(\int\frac{dx}{\sqrt{x^2+d^2}} = \ln\left(x + \sqrt{x^2+d^2}\right)\).</p>
+</div></details>
+    <details class="sol"><summary>Soluzione</summary><div>
+<p>(a) \(V = k\lambda\int_a^{a+L}\frac{dx}{x} = k\lambda\ln\frac{L+a}{a}\).</p>
+<p>(b) \(V = k\lambda\int_{-L/2}^{L/2}\frac{dx}{\sqrt{x^2+d^2}} = 2k\lambda\ln\frac{L/2 + \sqrt{L^2/4+d^2}}{d}\).</p>
+<p>(c) Con \(x = a\) coordinata: \(E = -\frac{dV}{da} = -k\lambda\left(\frac{1}{L+a} - \frac1a\right) = \frac{k\lambda L}{a(L+a)}\): lo stesso del calcolo diretto. ✓</p>
+    </div></details>
+  </div>
+  <div class="task es" id="e9">
+    <p class="s-id"><span class="n">Esercizio 9</span> <span>La fettuccia</span> <span class="chip lez">C11 · lez. 8</span><span class="chip star">★★★</span></p>
+<p>Una striscia piana infinitamente lunga, larga \(a\), ha densità σ uniforme.</p>
+<p>(a) Campo in un punto P del piano della striscia, fuori, a distanza \(d\) dal bordo più vicino.</p>
+<p>(b) Campo in un punto Q sopra la linea di mezzo, ad altezza \(h\).</p>
+<p>(c) Che cosa diventa (b) se \(a \to \infty\)?</p>
+    <details class="cl"><summary>Classifica prima di calcolare (poi apri)</summary><div>
+<p>La striscia è un insieme di fili infiniti di larghezza \(dx\): \(\lambda = \sigma\,dx\), ognuno con \(dE = \frac{\sigma\,dx}{2\pi\varepsilon_0r}\).</p>
+    </div></details>
+    <details class="aiuto"><summary>Aiuto 1</summary><div>
+<p>(a) Tutti i fili danno un campo nella stessa direzione: basta integrare \(dx/x\) da \(d\) a \(d+a\).</p>
+<details class="aiuto"><summary>Aiuto 2</summary><div>
+<p>(b) Per simmetria resta solo la componente verticale: \(dE_z = dE\cdot h/r\), con \(r^2 = x^2 + h^2\); primitiva di \(\frac{h}{x^2+h^2}\): \(\arctan(x/h)\).</p>
+</div></details></div></details>
+    <details class="sol"><summary>Soluzione</summary><div>
+<p>(a) \(E = \frac{\sigma}{2\pi\varepsilon_0}\int_d^{d+a}\frac{dx}{x} = \frac{\sigma}{2\pi\varepsilon_0}\ln\frac{d+a}{d}\), lungo la larghezza, lontano dalla striscia.</p>
+<p>(b) \(E_z = \frac{\sigma}{2\pi\varepsilon_0}\int_{-a/2}^{a/2}\frac{h\,dx}{x^2+h^2} = \frac{\sigma}{\pi\varepsilon_0}\arctan\frac{a}{2h}\).</p>
+<p>(c) \(\arctan \to \pi/2\): \(E = \sigma/2\varepsilon_0\), il piano infinito. ✓</p>
+    </div></details>
+  </div>
+  <div class="tempo">⏱ Stima <b>45 min</b> · tu: <input type="number" min="0" step="5" inputmode="numeric" data-id="av-mt03-s3" aria-label="Minuti impiegati"> min</div>
+  <button class="done" data-sec="s3" data-min="45" type="button">Segna “3 · Potenziale per integrazione diretta” come fatto</button>
+</div>
+<div class="part" id="s4" data-part="4 · Potenziale dal campo, a zone">
+  <div class="part-head"><span class="part-n">4 / 6</span><h2>Potenziale dal campo, a zone</h2>
+  <span class="level">2 esercizi · stima 50 minuti</span></div>
+  <div class="task es" id="e10">
+    <p class="s-id"><span class="n">Esercizio 10</span> <span>Sfera piena e corona sferica, in due modi</span> <span class="chip lez">C7 · lez. 9</span><span class="chip star">★★★</span></p>
+<p>(a) Sfera di raggio \(R\) con ρ uniforme: trova \(V(r)\) per \(r&lt;R\) (zero all'infinito). Quanto vale \(V(0)/V(R)\)?</p>
+<p>(b) Corona sferica (raggi \(R_1 &lt; R_2\)) con ρ uniforme tra i due raggi e vuota dentro: trova il campo nelle tre zone e il potenziale nel centro.</p>
+<p>(c) Come il prof (es. 9.1 e 9.4): ricalcola V nel centro della sfera piena e della corona con l'<b>integrale sulle sorgenti</b>, a gusci sferici. Perché qui funziona, e per un punto fuori dal centro no?</p>
+    <details class="cl"><summary>Classifica prima di calcolare (poi apri)</summary><div>
+<p>V da un campo noto (Gauss) con l'integrale di linea \(V(P) = \int_P^\infty\vec E\cdot d\vec l\), spezzato nelle zone dove E ha espressioni diverse. Attenzione agli estremi.</p>
+    </div></details>
+    <details class="aiuto"><summary>Aiuto 1</summary><div>
+<p>(a) \(V(r) = \int_r^R\frac{\rho r'}{3\varepsilon_0}dr' + \int_R^\infty\frac{Q}{4\pi\varepsilon_0r'^2}dr'\).</p>
+<details class="aiuto"><summary>Aiuto 2</summary><div>
+<p>(b) Tra \(R_1\) e \(R_2\): \(E = \frac{\rho(r^3-R_1^3)}{3\varepsilon_0r^2}\). Nella cavità \(E = 0\) ⇒ \(V(0) = V(R_1)\).</p>
+</div></details></div></details>
+    <details class="sol"><summary>Soluzione</summary><div>
+<p>(a) \[ V(r) = \frac{\rho}{6\varepsilon_0}(R^2 - r^2) + \frac{\rho R^2}{3\varepsilon_0} = \frac{\rho}{6\varepsilon_0}(3R^2 - r^2) \]
+\(V(0)/V(R) = 3/2\).</p>
+<p>(b) \(E = 0\) per \(r&lt;R_1\); \(\frac{\rho(r^3-R_1^3)}{3\varepsilon_0r^2}\) tra i raggi; \(\frac{\rho(R_2^3-R_1^3)}{3\varepsilon_0r^2}\) fuori.
+\[ V(R_2) = \frac{\rho(R_2^3-R_1^3)}{3\varepsilon_0R_2}, \qquad V(R_1) - V(R_2) = \frac{\rho}{3\varepsilon_0}\left(\frac{R_2^2-R_1^2}{2} - R_1^2 + \frac{R_1^3}{R_2}\right) \]
+Sommando: \(V(0) = V(R_1) = \frac{\rho(R_2^2 - R_1^2)}{2\varepsilon_0}\). Controllo: con \(R_1 = 0\) torna \(\frac{\rho R^2}{2\varepsilon_0}\) di (a). ✓</p>
+<p>(c) Dal centro, un guscio di raggio r ha tutta la sua carica alla stessa distanza r: \(dV = \frac{\rho4\pi r^2dr}{4\pi\varepsilon_0r} = \frac{\rho r\,dr}{\varepsilon_0}\). Sfera: \(\int_0^R = \frac{\rho R^2}{2\varepsilon_0}\); corona: \(\int_{R_1}^{R_2} = \frac{\rho(R_2^2-R_1^2)}{2\varepsilon_0}\). Stessi risultati. Da un punto fuori centro gli elementi di un guscio non sono equidistanti: l'integrale sulle sorgenti diventa «un macello», meglio il campo.</p>
+    </div></details>
+  </div>
+  <div class="task es" id="e11">
+    <p class="s-id"><span class="n">Esercizio 11</span> <span>Quando l'infinito non va bene</span> <span class="chip lez">C8 · lez. 12</span><span class="chip star">★★★</span></p>
+<p>(a) Due piani: \(+3\sigma\) in \(x = 0\) e \(-\sigma\) in \(x = d\) (i campi li hai in MT02). Scegli \(V(0) = 0\) e trova \(V(x)\) ovunque. Perché non puoi mettere lo zero all'infinito?</p>
+<p>(b) Filo infinito con \(\lambda = 2\) nC/m: differenza di potenziale tra \(r = 1\) cm e \(r = 10\) cm, e lavoro esterno per portare \(q = 1\) nC da 10 cm a 1 cm.</p>
+    <details class="cl"><summary>Classifica prima di calcolare (poi apri)</summary><div>
+<p>Distribuzioni infinite: V si ricava da E con l'integrale di linea, ma con un riferimento a distanza finita.</p>
+    </div></details>
+    <details class="aiuto"><summary>Aiuto 1</summary><div>
+<p>(a) Campi: \(-\sigma/\varepsilon_0\) (x<0), \(2\sigma/\varepsilon_0\) (0<x<d), \(\sigma/\varepsilon_0\) (x>d). \(V(x) = V(0) - \int_0^xE_x\,dx'\).</p>
+</div></details>
+    <details class="sol"><summary>Soluzione</summary><div>
+<p>(a) \(x&lt;0:\ V = \frac{\sigma x}{\varepsilon_0}\); \(0&lt;x&lt;d:\ V = -\frac{2\sigma x}{\varepsilon_0}\); \(x&gt;d:\ V = -\frac{2\sigma d}{\varepsilon_0} - \frac{\sigma(x-d)}{\varepsilon_0}\). Il campo non va a zero lontano: V cresce senza limite, l'integrale fino all'infinito diverge.</p>
+<p>(b) \[ V(a) - V(b) = \frac{\lambda}{2\pi\varepsilon_0}\ln\frac{b}{a} = 2\cdot8{,}99\cdot10^9\cdot2\cdot10^{-9}\cdot\ln10 = 82{,}8\ \text{V} \]
+\(L_{est} = q\,[V(1\,\text{cm}) - V(10\,\text{cm})] = 8{,}3\cdot10^{-8}\) J.</p>
+    </div></details>
+  </div>
+  <div class="tempo">⏱ Stima <b>50 min</b> · tu: <input type="number" min="0" step="5" inputmode="numeric" data-id="av-mt03-s4" aria-label="Minuti impiegati"> min</div>
+  <button class="done" data-sec="s4" data-min="50" type="button">Segna “4 · Potenziale dal campo, a zone” come fatto</button>
+</div>
+<div class="part" id="s5" data-part="5 · Gradiente e superfici equipotenziali">
+  <div class="part-head"><span class="part-n">5 / 6</span><h2>Gradiente e superfici equipotenziali</h2>
+  <span class="level">1 esercizi · stima 20 minuti</span></div>
+  <div class="task es" id="e12">
+    <p class="s-id"><span class="n">Esercizio 12</span> <span>Dal potenziale al campo</span> <span class="chip lez">C9, C10 · lez. 8-9</span><span class="chip star">★★</span></p>
+<p>In una regione \(V(x,y,z) = \alpha\,x^2y\) (α costante).</p>
+<p>(a) Trova \(\vec E\).</p>
+<p>(b) Verifica che il rotore è nullo.</p>
+<p>(c) Dove serve carica? Trova ρ.</p>
+<p>(d) Il piano \(y = 0\) è una superficie equipotenziale (\(V = 0\)). Calcola \(\vec E\) nel punto \((1, 0, 0)\) e di' com'è rispetto al piano.</p>
+    <details class="cl"><summary>Classifica prima di calcolare (poi apri)</summary><div>
+<p>\(\vec E = -\nabla V\) (forma locale della relazione V-E), poi Maxwell: \(\nabla\cdot\vec E = \rho/\varepsilon_0\).</p>
+    </div></details>
+    <details class="aiuto"><summary>Aiuto 1</summary><div>
+<p>\(E_x = -\partial V/\partial x\), con y e z tenute fisse.</p>
+</div></details>
+    <details class="sol"><summary>Soluzione</summary><div>
+<p>(a) \(\vec E = (-2\alpha xy,\ -\alpha x^2,\ 0)\).</p>
+<p>(b) \(\partial E_y/\partial x - \partial E_x/\partial y = -2\alpha x + 2\alpha x = 0\) (un gradiente ha sempre rotore nullo).</p>
+<p>(c) \(\nabla\cdot\vec E = -2\alpha y \Rightarrow \rho = -2\varepsilon_0\alpha y\).</p>
+<p>(d) \(\vec E(1,0,0) = (0,\ -\alpha,\ 0)\): perpendicolare al piano \(y = 0\). È la regola generale: spostandosi su un'equipotenziale \(dV = -\vec E\cdot d\vec l = 0\), quindi \(\vec E \perp d\vec l\).</p>
+    </div></details>
+  </div>
+  <div class="tempo">⏱ Stima <b>20 min</b> · tu: <input type="number" min="0" step="5" inputmode="numeric" data-id="av-mt03-s5" aria-label="Minuti impiegati"> min</div>
+  <button class="done" data-sec="s5" data-min="20" type="button">Segna “5 · Gradiente e superfici equipotenziali” come fatto</button>
+</div>
+<div class="part" id="s6" data-part="6 · Sovrapposizione">
+  <div class="part-head"><span class="part-n">6 / 6</span><h2>Sovrapposizione</h2>
+  <span class="level">2 esercizi · stima 30 minuti</span></div>
+  <div class="task es" id="e13">
+    <p class="s-id"><span class="n">Esercizio 13</span> <span>Potenziali per sovrapposizione</span> <span class="chip lez">C12, C3 · lez. 12</span><span class="chip star">★★</span></p>
+<p>(a) Semicirconferenza di raggio \(R\): \(V(O)\) nel centro con \(\lambda\) uniforme, e con \(+\lambda\) su un quarto e \(-\lambda\) sull'altro. Confronta con i campi (MT01).</p>
+<p>(b) Sfera di raggio \(R\) con ρ uniforme e una cavità sferica di raggio \(a\) centrata a distanza \(b\) dal centro: potenziale nel centro della cavità.</p>
+    <details class="cl"><summary>Classifica prima di calcolare (poi apri)</summary><div>
+<p>V è uno scalare: si sommano i contributi, senza componenti. Cavità = sfera piena + sfera con −ρ.</p>
+    </div></details>
+    <details class="aiuto"><summary>Aiuto 1</summary><div>
+<p>(b) Usa \(V(r) = \frac{\rho}{6\varepsilon_0}(3R^2 - r^2)\) per la sfera grande (in \(r = b\)) e per la piccola (nel suo centro, \(r = 0\)).</p>
+</div></details>
+    <details class="sol"><summary>Soluzione</summary><div>
+<p>(a) Tutti gli elementi a distanza R: \(V = \frac{k}{R}\int dq\). Uniforme: \(V = \frac{k\lambda\pi R}{R} = \frac{\lambda}{4\varepsilon_0}\). ±λ: \(V = 0\), mentre \(E = \lambda/2\pi\varepsilon_0R \neq 0\).</p>
+<p>(b) \(V = \frac{\rho}{6\varepsilon_0}(3R^2 - b^2) - \frac{\rho}{6\varepsilon_0}\cdot3a^2 = \frac{\rho}{6\varepsilon_0}(3R^2 - b^2 - 3a^2)\).</p>
+    </div></details>
+  </div>
+  <div class="task es" id="e14">
+    <p class="s-id"><span class="n">Esercizio 14</span> <span>Lavoro attraverso una sfera carica</span> <span class="chip lez">C12, C7, C8 · lez. 17</span><span class="chip star">★★★</span></p>
+<p>Piano infinito \(+\sigma\) in \(x = 0\); sfera di raggio \(R\), ρ uniforme (carica Q), centro O′ in \(x = 2R\). Che lavoro devono fare le forze esterne per portare lentamente una carica \(q\) da A (\(x = 0^+\)) a O′? Che segno ha?</p>
+    <details class="cl"><summary>Classifica prima di calcolare (poi apri)</summary><div>
+<p>Lavoro esterno = \(q\,[V(O') - V(A)]\); V per sovrapposizione: piano (riferimento finito) + sfera (due regimi). Il percorso non conta: il campo è conservativo.</p>
+    </div></details>
+    <details class="aiuto"><summary>Aiuto 1</summary><div>
+<p>Piano: \(V(x) = V(0) - \frac{\sigma x}{2\varepsilon_0}\) per \(x&gt;0\). Sfera: fuori \(kQ/r\), nel centro \(\frac32kQ/R\).</p>
+<details class="aiuto"><summary>Aiuto 2</summary><div>
+<p>Ricorda \(\frac{kQ}{R} = \frac{\rho R^2}{3\varepsilon_0}\).</p>
+</div></details></div></details>
+    <details class="sol"><summary>Soluzione</summary><div>
+\[ \Delta V_{piano} = -\frac{\sigma\,2R}{2\varepsilon_0} = -\frac{\sigma R}{\varepsilon_0}, \qquad \Delta V_{sfera} = \frac32\frac{kQ}{R} - \frac{kQ}{2R} = \frac{\rho R^2}{3\varepsilon_0} \]
+\[ L_{est} = q\left(\frac{\rho R^2}{3\varepsilon_0} - \frac{\sigma R}{\varepsilon_0}\right) \]
+Positivo se \(\rho R &gt; 3\sigma\) (vince la repulsione della sfera), negativo se vince il piano che spinge q verso la sfera.
+    </div></details>
+  </div>
+  <div class="tempo">⏱ Stima <b>30 min</b> · tu: <input type="number" min="0" step="5" inputmode="numeric" data-id="av-mt03-s6" aria-label="Minuti impiegati"> min</div>
+  <button class="done" data-sec="s6" data-min="30" type="button">Segna “6 · Sovrapposizione” come fatto</button>
+</div>
+<div class="part" id="tabella" data-part="Tabella">
+  <div class="part-head"><span class="part-n">fine</span><h2>Tabella delle casistiche</h2>
+  <span class="level">spunta ✅ ⚠️ ❌ per ogni riga</span></div>
+  <section><p>✅ la riconosco e la risolvo da solo · ⚠️ ci sono arrivato con un aiuto o con un errore · ❌ non ci sono arrivato.
+  Le spunte restano sul dispositivo e, se fai l'accesso (☁︎ nella barra), nel tuo account: le vedi su Mac e iPad.
+  Le righe ⚠️ e ❌ sono quelle da ripassare nella dispensa prima dello scritto.</p></section>
+  <div class="tbl"><table class="tabcas"><thead><tr><th>#</th><th>Casistica</th><th>Esercizi</th><th>Esito</th></tr></thead><tbody>
+  <tr><td>C1</td><td>Lavoro della forza di Coulomb: indipendenza dal percorso, U = kq₁q₂/r <span class="sub">(lez. 7)</span></td><td><a href="#e1">1</a></td><td><div class="esito" data-id="av-mt03-C1"><button type="button" data-v="ok">✅</button><button type="button" data-v="mezzo">⚠️</button><button type="button" data-v="no">❌</button></div></td></tr>
+  <tr><td>C2</td><td>Energia potenziale di un sistema di cariche (somma sulle coppie o ½ΣΣ; è solo l'energia di interazione); lavoro esterno per costruire o cambiare la configurazione <span class="sub">(lez. 7-8, 11)</span></td><td><a href="#e2">2</a>, <a href="#e5">5</a></td><td><div class="esito" data-id="av-mt03-C2"><button type="button" data-v="ok">✅</button><button type="button" data-v="mezzo">⚠️</button><button type="button" data-v="no">❌</button></div></td></tr>
+  <tr><td>C3</td><td>Potenziale: definizione con la carica di prova, cariche puntiformi, unità (V, V/m); E = 0 non implica V = 0 (e viceversa) <span class="sub">(lez. 8-9, 13)</span></td><td><a href="#e2">2</a>, <a href="#e13">13</a></td><td><div class="esito" data-id="av-mt03-C3"><button type="button" data-v="ok">✅</button><button type="button" data-v="mezzo">⚠️</button><button type="button" data-v="no">❌</button></div></td></tr>
+  <tr><td>C4</td><td>Moto di una carica con l'energia: L = ΔT = q(V_in − V_fin) <span class="sub">(lez. 10, 13)</span></td><td><a href="#e3">3</a>, <a href="#e4">4</a></td><td><div class="esito" data-id="av-mt03-C4"><button type="button" data-v="ok">✅</button><button type="button" data-v="mezzo">⚠️</button><button type="button" data-v="no">❌</button></div></td></tr>
+  <tr><td>C5</td><td>Pendolini carichi (es. 10.1): angolo di inversione; la tensione non compie lavoro; equilibrio = minimo di U <span class="sub">(lez. 10)</span></td><td><a href="#e6">6</a></td><td><div class="esito" data-id="av-mt03-C5"><button type="button" data-v="ok">✅</button><button type="button" data-v="mezzo">⚠️</button><button type="button" data-v="no">❌</button></div></td></tr>
+  <tr><td>C6</td><td>V per integrazione diretta: anello, disco, corona circolare, segmento/filo finito <span class="sub">(lez. 8-9, 12)</span></td><td><a href="#e7">7</a>, <a href="#e8">8</a></td><td><div class="esito" data-id="av-mt03-C6"><button type="button" data-v="ok">✅</button><button type="button" data-v="mezzo">⚠️</button><button type="button" data-v="no">❌</button></div></td></tr>
+  <tr><td>C7</td><td>Lo stesso V in due modi (integrale sulle sorgenti e integrale di linea di E, a zone): sfera ρ, guscio σ (V uniforme dentro), corona sferica <span class="sub">(lez. 9)</span></td><td><a href="#e10">10</a>, <a href="#e14">14</a></td><td><div class="esito" data-id="av-mt03-C7"><button type="button" data-v="ok">✅</button><button type="button" data-v="mezzo">⚠️</button><button type="button" data-v="no">❌</button></div></td></tr>
+  <tr><td>C8</td><td>Distribuzioni infinite: riferimento non all'infinito (filo infinito, strato, doppio strato 3σ/−σ) <span class="sub">(lez. 12)</span></td><td><a href="#e11">11</a>, <a href="#e14">14</a></td><td><div class="esito" data-id="av-mt03-C8"><button type="button" data-v="ok">✅</button><button type="button" data-v="mezzo">⚠️</button><button type="button" data-v="no">❌</button></div></td></tr>
+  <tr><td>C9</td><td>Da V a E: gradiente; superfici equipotenziali perpendicolari a E <span class="sub">(lez. 8-9)</span></td><td><a href="#e12">12</a></td><td><div class="esito" data-id="av-mt03-C9"><button type="button" data-v="ok">✅</button><button type="button" data-v="mezzo">⚠️</button><button type="button" data-v="no">❌</button></div></td></tr>
+  <tr><td>C10</td><td>Rotore (determinante, significato), teorema di Stokes, conservatività, equazioni di Maxwell dell'elettrostatica <span class="sub">(lez. 9-10)</span></td><td><a href="#e1">1</a>, <a href="#e12">12</a></td><td><div class="esito" data-id="av-mt03-C10"><button type="button" data-v="ok">✅</button><button type="button" data-v="mezzo">⚠️</button><button type="button" data-v="no">❌</button></div></td></tr>
+  <tr><td>C11</td><td>Fettuccia σ (es. 8.1): campo sommando fili infiniti <span class="sub">(lez. 8)</span></td><td><a href="#e9">9</a></td><td><div class="esito" data-id="av-mt03-C11"><button type="button" data-v="ok">✅</button><button type="button" data-v="mezzo">⚠️</button><button type="button" data-v="no">❌</button></div></td></tr>
+  <tr><td>C12</td><td>Sovrapposizione per V e lavori in configurazioni miste (archi ±λ, cavità, sfera + piano) <span class="sub">(lez. 12, 17)</span></td><td><a href="#e13">13</a>, <a href="#e14">14</a></td><td><div class="esito" data-id="av-mt03-C12"><button type="button" data-v="ok">✅</button><button type="button" data-v="mezzo">⚠️</button><button type="button" data-v="no">❌</button></div></td></tr>
+  <tr><td>C13</td><td>Due cariche libere che si respingono: energia + conservazione della quantità di moto <span class="sub">(lez. 7)</span></td><td><a href="#e4">4</a></td><td><div class="esito" data-id="av-mt03-C13"><button type="button" data-v="ok">✅</button><button type="button" data-v="mezzo">⚠️</button><button type="button" data-v="no">❌</button></div></td></tr>
+  <tr><td>C14</td><td>Forza su una carica dal gradiente dell'energia del sistema (derivare rispetto alle coordinate di quella carica) <span class="sub">(lez. 8)</span></td><td><a href="#e5">5</a></td><td><div class="esito" data-id="av-mt03-C14"><button type="button" data-v="ok">✅</button><button type="button" data-v="mezzo">⚠️</button><button type="button" data-v="no">❌</button></div></td></tr>
+  </tbody></table></div>
+</div>
+<footer>Autoverifica MT03 · Energia potenziale e potenziale · schede di autoverifica del 4/12/2026. Fonti: inventari delle lezioni, esercizi svolti, «Detto dal prof». Dimmi in chat cosa cambiare.</footer>
+</main>
+</div>
+
+
+<script>
+// Formule troppo larghe per la pagina: rimpicciolite quanto basta (non meno del 70%).
+(function () {
+  function adatta(root) {
+    (root || document).querySelectorAll('mjx-container[display="true"]').forEach(m => {
+      m.style.fontSize = '';
+      const w = m.clientWidth, s = m.scrollWidth;
+      if (w > 0 && s > w + 2) m.style.fontSize = Math.max(70, Math.floor(100 * w / s)) + '%';
+    });
+  }
+  addEventListener('load', () => {
+    const mj = window.MathJax;
+    (mj && mj.startup && mj.startup.promise ? mj.startup.promise : Promise.resolve()).then(() => adatta());
+  });
+  document.addEventListener('toggle', e => { if (e.target.open) adatta(e.target); }, true);
+  addEventListener('resize', () => adatta());
+})();
+</script>
+<div class="toolbar" id="toolbar" role="toolbar" aria-label="Sfoglia la dispensa">
+  <button class="tb-btn" id="bIdx" type="button" title="Vai all'indice">Indice</button>
+  <span class="tb-sep"></span>
+  <button class="tb-btn arrow" id="bPrev" type="button" aria-label="Pagina precedente">‹</button>
+  <span id="pgNum" aria-live="polite">pag. 1</span>
+  <button class="tb-btn arrow" id="bNext" type="button" aria-label="Pagina successiva">›</button>
+  <span class="tb-sep"></span>
+  <button class="tb-btn" id="bFlip" type="button" title="Quante pagine girare a ogni passo">sfoglia di 2</button>
+  <button class="tb-btn" id="bSmall" type="button" aria-label="Testo più piccolo">A−</button>
+  <button class="tb-btn" id="bBig" type="button" aria-label="Testo più grande">A+</button>
+  <span class="tb-sep"></span>
+  <span id="railSlot"></span>
+  <button class="tb-btn" id="bCloud" type="button" title="Salvataggio dei minuti nel tuo account">☁︎</button>
+</div>
+<dialog id="dlgCloud">
+  <form method="dialog" id="fCloud">
+    <b>Salva minuti ed esiti nel tuo account</b>
+    <span class="msg">Stessa email e password delle tue app (Cattura, Bussola…). Se sei già entrato in una di loro su questo dispositivo, sei già dentro.</span>
+    <input type="email" id="cEmail" autocomplete="username" placeholder="email" required>
+    <input type="password" id="cPass" autocomplete="current-password" placeholder="password" required>
+    <span class="msg" id="cMsg"></span>
+    <div class="riga"><button class="tb-btn" value="annulla" formnovalidate type="submit">Chiudi</button><button class="tb-btn" id="cEntra" type="button">Entra</button></div>
+  </form>
+</dialog>
+
+<script>
+(function () {
+  const box = document.getElementById('formulario'), b = document.getElementById('bQuiz');
+  if (!box || !b) return;
+  b.addEventListener('click', () => {
+    const on = box.classList.toggle('quiz');
+    box.querySelectorAll('.f-eq.show').forEach(e => e.classList.remove('show'));
+    b.textContent = on ? 'Mostra tutte le formule' : 'Mettiti alla prova';
+  });
+  box.addEventListener('click', ev => {
+    const e = ev.target.closest('.f-eq');
+    if (e && box.classList.contains('quiz')) e.classList.toggle('show');
+  });
+})();
+</script>
+
+
+<script>
+/* Avanzamento: pieno = parti segnate come fatte (pesate sui minuti), chiaro = dove sei arrivato a leggere.
+   Le spunte restano salvate solo in questo browser. */
+(function () {
+  const KEY = 'av-mt03-fatto';   // ← cambiare per ogni dispensa
+  const btns = [...document.querySelectorAll('.done')];
+  const total = btns.reduce((a, b) => a + +b.dataset.min, 0);
+  let done = {};
+  try { done = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { done = {}; }
+  const fill = document.getElementById('pgFill'), read = document.getElementById('pgRead');
+  const pct = document.getElementById('pgPct'), mins = document.getElementById('pgMin'), list = document.getElementById('pgList');
+  btns.forEach(b => b.dataset.label = b.textContent.match(/“(.*)”/)[1]);
+  const target = sec => sec === 'intro' ? 'ripasso' : sec;
+  list.innerHTML = btns.map(b => `<li data-sec="${b.dataset.sec}"><a href="#${target(b.dataset.sec)}"><span class="ck"></span><span>${b.dataset.label}</span></a></li>`).join('');
+  const lis = [...list.children];
+  let cur = 'intro';
+
+  function paint() {
+    let m = 0;
+    btns.forEach((b, i) => {
+      const on = !!done[b.dataset.sec];
+      b.classList.toggle('is-done', on);
+      b.setAttribute('aria-pressed', on);
+      b.textContent = on ? '✓ ' + b.dataset.label + ' · fatto' : 'Segna “' + b.dataset.label + '” come fatto';
+      lis[i].classList.toggle('done', on);
+      lis[i].querySelector('.ck').textContent = on ? '✓' : '';
+      if (on) m += +b.dataset.min;
+    });
+    lis.forEach(li => li.classList.toggle('cur', li.dataset.sec === cur));
+    const p = Math.round(m / total * 100);
+    fill.style.width = p + '%';
+    pct.textContent = p + '%';
+    mins.textContent = p < 100 ? 'fatto · ~' + (total - m) + ' min' : 'fatto';
+  }
+  btns.forEach(b => b.addEventListener('click', () => {
+    done[b.dataset.sec] = !done[b.dataset.sec];
+    try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (e) {}
+    paint();
+  }));
+
+  const parts = [...document.querySelectorAll('[data-part]')];
+  const secOf = id => (id === 'ripasso' || id === 'quadro') ? 'intro' : (/^s\d+$/.test(id) ? id : null);
+  function onScroll() {
+    const h = document.documentElement.scrollHeight - innerHeight;
+    read.style.height = (h > 0 ? Math.min(100, scrollY / h * 100) : 0) + '%';
+    let c = 'intro';
+    for (const el of parts) if (el.getBoundingClientRect().top < innerHeight * 0.35) c = secOf(el.id) || c;
+    if (c !== cur) { cur = c; paint(); }
+  }
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  paint(); onScroll();
+})();
+</script>
+<script>
+// Minuti impiegati ed esiti delle schede: sempre salvati su questo dispositivo (localStorage);
+// se c'è l'accesso, lo script del cloud qui sotto li copia anche su Supabase (tabella fisica2_dati).
+(() => {
+  const salva = (k, v) => { try { v === null || v === '' ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+  const leggi = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const avvisa = (chiave, valore) => document.dispatchEvent(new CustomEvent('fisica2:cambio', { detail: { chiave, valore } }));
+  const esiti = {}, minuti = {};
+  document.querySelectorAll('.esito').forEach(box => {
+    const id = box.dataset.id; let v = leggi('esito-' + id);
+    const paint = () => box.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.v === v));
+    box.querySelectorAll('button').forEach(b => b.onclick = () => {
+      v = v === b.dataset.v ? null : b.dataset.v; salva('esito-' + id, v); paint();
+      avvisa('esito:' + id, v ? { v, il: new Date().toISOString() } : null);
+    });
+    esiti[id] = nv => { v = nv; salva('esito-' + id, v); paint(); };
+    paint();
+  });
+  document.querySelectorAll('.tempo input').forEach(inp => {
+    const id = inp.dataset.id;
+    inp.value = leggi('minuti-' + id) || '';
+    inp.addEventListener('change', () => {
+      const n = inp.value === '' ? null : Math.max(0, Math.round(+inp.value));
+      salva('minuti-' + id, n === null ? null : String(n));
+      avvisa('minuti:' + id, n === null ? null : { min: n, il: new Date().toISOString() });
+    });
+    minuti[id] = n => { inp.value = n == null ? '' : n; salva('minuti-' + id, n == null ? null : String(n)); };
+  });
+  // usato dallo script del cloud: tutti i valori locali, e come applicare un valore arrivato dal server
+  window.F2 = {
+    locali() {
+      const out = {};
+      for (const id in minuti) { const m = leggi('minuti-' + id); if (m) out['minuti:' + id] = { min: +m }; }
+      for (const id in esiti) { const v = leggi('esito-' + id); if (v) out['esito:' + id] = { v }; }
+      return out;
+    },
+    applica(chiave, valore) {
+      const [tipo, id] = [chiave.slice(0, chiave.indexOf(':')), chiave.slice(chiave.indexOf(':') + 1)];
+      if (tipo === 'minuti' && minuti[id]) minuti[id](valore ? valore.min : null);
+      if (tipo === 'esito' && esiti[id]) esiti[id](valore ? valore.v : null);
+    }
+  };
+})();
+</script>
+<script type="module">
+// Salvataggio su Supabase: stesso progetto e stesso account delle altre app (valori PUBBLICI: la sicurezza
+// sta nelle regole RLS di strumenti/fisica2.sql). Sulla stessa origine (gfeola21gf-ai.github.io) l'accesso
+// fatto in un'altra app vale anche qui. Se qualcosa non va, la dispensa funziona lo stesso (solo locale).
+const URL = "https://hcseefgwbxfmtjccbrkq.supabase.co";
+const CHIAVE = "sb_publishable_2m7zEzOSvmB2Gl8d5lEXfg_k3NSaOQr";
+const PREFISSO = "av-mt03-";
+const b = document.getElementById('bCloud'), dlg = document.getElementById('dlgCloud');
+const msg = document.getElementById('cMsg');
+const stato = (t, ok) => { b.textContent = t; b.classList.toggle('ok', !!ok); };
+let sb = null, utente = null;
+try {
+  const { createClient } = await import("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.116.0/+esm");
+  sb = createClient(URL, CHIAVE);
+} catch (e) { stato('☁︎ ✕'); b.title = 'Salvataggio nel cloud non disponibile: i minuti restano su questo dispositivo'; }
+
+async function sincronizza() {
+  if (!sb || !utente) return;
+  stato('☁︎ …');
+  const { data, error } = await sb.from('fisica2_dati').select('chiave, valore')
+    .or(`chiave.like.minuti:${PREFISSO}%,chiave.like.esito:${PREFISSO}%`);
+  if (error) { stato('☁︎ !'); b.title = 'Errore: ' + error.message; return; }
+  const server = {};
+  for (const r of data) { server[r.chiave] = r.valore; window.F2.applica(r.chiave, r.valore); }
+  const nuovi = Object.entries(window.F2.locali()).filter(([k]) => !(k in server))
+    .map(([chiave, valore]) => ({ chiave, valore: { ...valore, il: new Date().toISOString() } }));
+  if (nuovi.length) await sb.from("fisica2_dati").upsert(nuovi, { onConflict: "user_id,chiave" });
+  stato('☁︎ ✓', true); b.title = 'Minuti ed esiti salvati nel tuo account (' + (utente.email || '') + ')';
+}
+
+document.addEventListener('fisica2:cambio', async ev => {
+  if (!sb || !utente) return;
+  const { chiave, valore } = ev.detail;
+  stato('☁︎ …');
+  const { error } = await sb.from("fisica2_dati").upsert({ chiave, valore }, { onConflict: "user_id,chiave" });
+  error ? stato('☁︎ !') : stato('☁︎ ✓', true);
+});
+
+b.addEventListener('click', () => {
+  if (!sb) return;
+  if (utente) { msg.textContent = 'Sei dentro come ' + (utente.email || '') + '.'; }
+  dlg.showModal();
+});
+document.getElementById('cEntra').addEventListener('click', async () => {
+  if (!sb) return;
+  const email = document.getElementById('cEmail').value.trim(), password = document.getElementById('cPass').value;
+  if (!email || !password) { msg.textContent = 'Scrivi email e password.'; return; }
+  msg.textContent = 'Entro…';
+  const { data, error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) { msg.textContent = 'Non riesco a entrare: ' + error.message; return; }
+  utente = data.user; document.getElementById('cPass').value = ''; msg.textContent = ''; dlg.close();
+  sincronizza();
+});
+
+if (sb) {
+  const { data } = await sb.auth.getSession();
+  utente = data.session ? data.session.user : null;
+  if (utente) sincronizza(); else stato('☁︎ Accedi');
+}
+</script>
+<script>
+/* Modalità libro: la dispensa è divisa in colonne alte quanto lo schermo (le pagine); si sfoglia spostando la vista di una o due colonne. */
+(function () {
+  const main = document.querySelector('.sheet main');
+  document.getElementById('railSlot').appendChild(document.getElementById('prog'));
+  const num = document.getElementById('pgNum'), prev = document.getElementById('bPrev'), next = document.getElementById('bNext');
+  const flipBtn = document.getElementById('bFlip');
+  const KEY = 'av-mt03-libro';   // ← cambiare per ogni dispensa
+  let st = { fs: 16, flip: 2, frac: 0 };
+  try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let count = 2, gap = 72, step = 1, total = 1, idx = 0;
+
+  function measure() {
+    count = innerWidth >= 900 ? 2 : 1;
+    gap = count === 2 ? 72 : 40;
+    document.documentElement.style.setProperty('--fs', st.fs + 'px');
+    main.style.columnCount = count;
+    main.style.columnGap = gap + 'px';
+    const pw = (main.clientWidth - gap * (count - 1)) / count, ph = main.clientHeight;
+    document.querySelectorAll('.lab canvas').forEach(c => {
+      c.style.width = Math.max(160, Math.min(pw - 30, ph * 0.5 * c.width / c.height)) + 'px';
+    });
+    step = pw + gap;
+    total = Math.max(1, Math.round((main.scrollWidth + gap) / step));
+  }
+  const maxIdx = () => Math.max(0, total - count);
+  const align = () => { if (count === 2 && st.flip === 2) idx -= idx % 2; };
+  function show(anim) {
+    idx = Math.min(Math.max(0, idx), maxIdx());
+    const before = main.scrollLeft;
+    main.scrollLeft = Math.round(idx * step);
+    // effetto "pagina che gira": breve scivolata nella direzione in cui si sfoglia
+    if (anim && !reduce && main.animate && main.scrollLeft !== before) {
+      const dir = main.scrollLeft > before ? 1 : -1;
+      main.animate([{ opacity: 0.2, transform: 'translateX(' + (dir * 28) + 'px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 220, easing: 'ease-out' });
+    }
+    const a = idx + 1, b = Math.min(total, idx + count);
+    num.textContent = 'pag. ' + (a === b ? a : a + '–' + b) + ' di ' + total;
+    prev.disabled = idx <= 0;
+    next.disabled = idx >= maxIdx();
+    flipBtn.hidden = count !== 2;
+    flipBtn.textContent = st.flip === 2 ? 'sfoglia di 2' : 'sfoglia di 1';
+    st.frac = total > 1 ? idx / (total - 1) : 0;
+    save();
+  }
+  function layout() { measure(); idx = Math.round(st.frac * (total - 1)); align(); show(false); }
+  function relayout() { measure(); show(false); }
+  function turn(dir) { idx += dir * (count === 2 ? st.flip : 1); show(true); }
+  function pageOf(el) {
+    const r = el.getBoundingClientRect(), m = main.getBoundingClientRect();
+    return Math.floor((r.left - m.left + main.scrollLeft + 2) / step);
+  }
+
+  prev.addEventListener('click', () => turn(-1));
+  next.addEventListener('click', () => turn(1));
+  flipBtn.addEventListener('click', () => { st.flip = 3 - st.flip; align(); show(false); });
+  document.getElementById('bSmall').addEventListener('click', () => { st.fs = Math.max(13, st.fs - 1); layout(); });
+  document.getElementById('bBig').addEventListener('click', () => { st.fs = Math.min(24, st.fs + 1); layout(); });
+  document.getElementById('bIdx').addEventListener('click', () => { idx = pageOf(document.querySelector('nav')); align(); show(true); });
+
+  // link interni (indice, rimandi): vai alla pagina giusta invece di scorrere
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const t = document.querySelector(a.getAttribute('href'));
+    if (!t) return;
+    e.preventDefault();
+    idx = pageOf(t); align(); show(true);
+  });
+  // tastiera
+  addEventListener('keydown', e => {
+    if (e.target.closest('input, textarea, select')) return;
+    if (['ArrowRight', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); turn(1); }
+    if (['ArrowLeft', 'PageUp'].includes(e.key)) { e.preventDefault(); turn(-1); }
+  });
+  // swipe con il dito (iPad) o con il mouse trascinando
+  let sx = null, sy = 0;
+  main.addEventListener('pointerdown', e => {
+    sx = e.target.closest('canvas, input, button, summary, a, .lab') ? null : e.clientX; sy = e.clientY;
+  });
+  main.addEventListener('pointerup', e => {
+    if (sx === null) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) turn(dx < 0 ? 1 : -1);
+    sx = null;
+  });
+  // trackpad e rotella: un gesto = una pagina
+  let acc = 0, lastTurn = 0, accTimer = 0;
+  main.addEventListener('wheel', e => {
+    if (e.target.closest('mjx-container') && Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    e.preventDefault();
+    acc += Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    clearTimeout(accTimer); accTimer = setTimeout(() => { acc = 0; }, 200);
+    const now = Date.now();
+    if (Math.abs(acc) > 60 && now - lastTurn > 500) { turn(acc > 0 ? 1 : -1); acc = 0; lastTurn = now; }
+  }, { passive: false });
+  // se il browser sposta la vista da solo (es. passando con Tab), riallinea alla pagina
+  let scTimer = 0;
+  main.addEventListener('scroll', () => {
+    clearTimeout(scTimer);
+    scTimer = setTimeout(() => {
+      if (Math.abs(main.scrollLeft - idx * step) > 4) { idx = Math.round(main.scrollLeft / step); align(); show(false); }
+    }, 200);
+  });
+  // aprire o chiudere una risposta cambia il numero di pagine
+  document.addEventListener('toggle', relayout, true);
+  addEventListener('resize', layout);
+
+  layout();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+  addEventListener('load', () => {
+    const mj = window.MathJax;
+    if (mj && mj.startup && mj.startup.promise) mj.startup.promise.then(layout); else layout();
+  });
+})();
+</script>
