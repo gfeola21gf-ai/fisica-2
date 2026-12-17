@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="it"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MT06 · Pratica a gradini</title>
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icona-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7a1d30">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<script>
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' }, options: { enableMenu: false } };
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js" defer></script>
+<style>
+/* Foglio d'esame: carta chiara, tre linguette (Istruzioni · Scritto · Orale · Correzione) invece di una pagina che scorre all'infinito. */
+:root {
+  --paper:#f5f7fa; --card:#fff; --ink:#18202e; --muted:#5a6477; --rule:#d8dee8;
+  --accent:#7a1d30; --accent-soft:#f6e9ec; --ok:#1d7a4a; --ok-soft:#e3f3ea; --warn:#9a5b00; --warn-soft:#fbf1e1;
+  --f-body:"Literata", Georgia, serif; --f-label:"IBM Plex Sans Condensed", "Arial Narrow", system-ui, sans-serif; --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font-family:var(--f-body); font-size:17px; line-height:1.6; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 16px 80px; }
+header { padding: 22px 0 8px; }
+.eyebrow { font-family:var(--f-label); text-transform:uppercase; letter-spacing:.08em; color:var(--accent); font-size:.85rem; }
+h1 { font-size:1.75rem; line-height:1.2; margin:.2em 0 .2em; }
+.sub { color:var(--muted); margin:0; }
+nav.tabs { position: sticky; top:0; z-index:5; background:var(--paper); display:flex; gap:6px; padding:10px 0; border-bottom:1px solid var(--rule); flex-wrap:wrap; align-items:center; }
+nav.tabs button { font-family:var(--f-label); font-size:1rem; padding:8px 14px; border-radius:999px; border:1px solid var(--rule); background:var(--card); color:var(--ink); cursor:pointer; min-height:40px; }
+nav.tabs button[aria-selected="true"] { background:var(--accent); color:#fff; border-color:var(--accent); }
+nav.tabs button:disabled { opacity:.45; cursor:not-allowed; }
+.timer { margin-left:auto; font-family:var(--f-mono); font-size:1.05rem; padding:6px 10px; border-radius:8px; background:var(--card); border:1px solid var(--rule); }
+.timer.fine { background:var(--accent-soft); color:var(--accent); border-color:var(--accent); }
+section.tab { display:none; padding-top:14px; }
+section.tab.on { display:block; }
+.card { background:var(--card); border:1px solid var(--rule); border-radius:12px; padding:16px 18px; margin:14px 0; }
+.card h2 { font-size:1.25rem; margin:0 0 .4em; }
+.card h3 { font-size:1.05rem; margin:1em 0 .3em; }
+.punti { font-family:var(--f-label); color:var(--muted); font-size:.9rem; }
+ol.dom { padding-left:1.4em; margin:.4em 0; }
+ol.dom li { margin:.35em 0; }
+.fig { display:flex; justify-content:center; margin:10px 0; }
+.fig svg { max-width:100%; height:auto; }
+.nota { font-size:.92rem; color:var(--muted); }
+.btn { font-family:var(--f-label); font-size:1rem; padding:10px 16px; border-radius:10px; border:1px solid var(--accent); background:var(--accent); color:#fff; cursor:pointer; min-height:44px; }
+.btn.chiaro { background:var(--card); color:var(--accent); }
+.dati { font-family:var(--f-mono); font-size:.88rem; background:var(--paper); border-radius:8px; padding:8px 10px; }
+table.gr { width:100%; border-collapse:collapse; font-size:.92rem; }
+table.gr td, table.gr th { border-top:1px solid var(--rule); padding:8px 6px; vertical-align:top; text-align:left; }
+table.gr th { font-family:var(--f-label); font-weight:600; color:var(--muted); }
+.voce { border-top:1px solid var(--rule); padding:12px 0; }
+.voce:first-of-type { border-top:0; }
+.voce .tit { display:flex; justify-content:space-between; gap:8px; align-items:baseline; font-family:var(--f-label); font-weight:600; }
+.cas { font-family:var(--f-label); font-size:.85rem; color:var(--accent); background:var(--accent-soft); border-radius:6px; padding:2px 8px; display:inline-block; margin:4px 0; }
+.sol { background:var(--ok-soft); border-left:4px solid var(--ok); border-radius:6px; padding:8px 12px; margin:6px 0; overflow-x:auto; }
+.ctrl { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin-top:6px; font-family:var(--f-label); }
+.ctrl input[type=number] { width:76px; font-size:1rem; padding:6px; border:1px solid var(--rule); border-radius:8px; }
+.ctrl select { font-size:.95rem; padding:6px; border:1px solid var(--rule); border-radius:8px; background:#fff; }
+.totale { font-family:var(--f-label); font-size:1.15rem; }
+.big { font-size:2.4rem; font-family:var(--f-label); font-weight:600; }
+.esito-ok { color:var(--ok); } .esito-no { color:var(--accent); }
+.lista-check li { margin:.2em 0; }
+.chip { display:inline-block; font-family:var(--f-label); font-size:.85rem; border:1px solid var(--rule); border-radius:999px; padding:2px 10px; margin:2px; background:#fff; }
+@media (max-width:480px) { body { font-size:16px; } h1 { font-size:1.45rem; } .card { padding:14px 12px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">MT06 Dielettrici · Scheda di pratica a gradini · metodo nuovo</div>
+  <h1>Pratica a gradini</h1>
+  <p class="sub">1 esercizio svolto del prof → 2 da completare → 4 da solo, mescolati, a tempo. Tutte le 11 casistiche di MT06 almeno una volta. Stima: ~2 h 30 (scrivi i minuti veri).</p>
+</header>
+
+<nav class="tabs" role="tablist">
+  <button role="tab" data-t="g1" aria-selected="true">1 · Svolto</button>
+  <button role="tab" data-t="g2">2 · Completa</button>
+  <button role="tab" data-t="g3">3 · Da solo</button>
+  <button role="tab" data-t="err">Errori e tempi</button>
+  <span class="timer" id="timer">--:--</span>
+</nav>
+
+<!-- ================= GRADINO 1 ================= -->
+<section class="tab on" id="g1">
+  <div class="card">
+    <h2>Esercizio svolto · la lastra spessa <span class="punti">· compito della lez. 16, risolto dal prof nella lez. 17</span></h2>
+    <p>Un condensatore piano, caricato alla tensione \(\Delta V_0 = 1\) kV e poi isolato, ha le armature a distanza \(d_0 = 1\) mm. Si inserisce una lastra spessa \(d_1 = d_0/4\) che riempie tutta la lunghezza ma non tutto lo spessore: la tensione diventa \(\Delta V = 0{,}8\,\Delta V_0\). Trova \(\sigma_L\), \(\varepsilon_r\), \(\sigma_p\).</p>
+    <p class="nota">Leggilo come si legge una ricetta: per ogni passo chiediti <b>perché</b> il prof fa proprio quello. Le parole in corsivo sono le domande che si fa lui.</p>
+    <ol class="dom">
+      <li><i>Isolato o attaccato?</i> Isolato ⇒ <b>carica costante</b>: \(\sigma_L\) e il campo nel vuoto \(E_0 = \sigma_L/\varepsilon_0\) non cambiano.</li>
+      <li><i>Che cosa conosco all'inizio?</i> \(E_0 = \Delta V_0/d_0 = 10^6\) V/m ⇒ \(\sigma_L = \varepsilon_0E_0 = 8{,}85\cdot10^{-6}\) C/m².</li>
+      <li><i>Il testo non dice dove sta la lastra:</i> metto due tratti vuoti generici \(d_2, d_3\). \(\Delta V = E_0d_2 + Ed_1 + E_0d_3 = Ed_1 + E_0(d_0 - d_1)\): <b>non dipende dalla posizione</b>.</li>
+      <li>Numeri: \(800 = E\cdot2{,}5\cdot10^{-4} + 750\) ⇒ \(E = 2\cdot10^5\) V/m ⇒ \(\varepsilon_r = E_0/E = 5\).</li>
+      <li><i>Le due formule del campo nella lastra:</i> \(\sigma_L/\varepsilon_0\varepsilon_r = (\sigma_L - \sigma_p)/\varepsilon_0\) ⇒ \(\sigma_p = \sigma_L(1 - 1/\varepsilon_r) = 7{,}08\cdot10^{-6}\) C/m².</li>
+      <li><i>Schema:</i> lastra contro un'armatura + lamina conduttrice immaginaria ⇒ due condensatori in serie.</li>
+    </ol>
+    <p><span class="cas">Casistiche: MT06-C7 lastra in serie · MT06-C4 ε_r e σ_p</span></p>
+    <div class="ctrl"><label>⏱ minuti <input type="number" min="0" data-min="g1"></label></div>
+  </div>
+</section>
+
+<!-- ================= GRADINO 2 ================= -->
+<section class="tab" id="g2">
+  <div class="card">
+    <h2>2a · Serie, prima attaccata poi staccata</h2>
+    <p>Due condensatori piani uguali, \(C_0 = 6\) nF, sono in serie e collegati a un generatore \(V_0 = 300\) V. (i) Con il generatore attaccato si riempie \(C_1\) di dielettrico \(\varepsilon_r = 3\). (ii) Poi si stacca il generatore e si riempie \(C_2\) con \(\varepsilon_r = 2\). Trova carica, energia e lavori in ogni fase.</p>
+    <p class="nota">Completa gli spazi ▢ sul quaderno, poi controlla.</p>
+    <ol class="dom">
+      <li>Prima: \(C_s = ▢\) nF, \(q_0 = C_sV_0 = ▢\) nC, \(U_0 = ▢\).</li>
+      <li>(i) Processo a ▢ costante. \(C_1' = ▢\), \(C_s' = \dfrac{C_1'C_0}{C_1' + C_0} = ▢\), \(q' = ▢\), \(\Delta q = ▢\).</li>
+      <li>\(L_{gen} = ▢\cdot V_0 = ▢\); \(\Delta U_{sist} = \tfrac12 ▢ = ▢\). Dove va il resto?</li>
+      <li>(ii) Processo a ▢ costante. \(C_s'' = ▢\); \(U'' = \dfrac{▢^2}{2C_s''} = ▢\); \(\Delta U = ▢\) (segno?). Nuova tensione \(V'' = ▢\).</li>
+    </ol>
+    <details><summary>Controlla</summary><div class="sol">
+      1. \(C_s = 3\) nF, \(q_0 = 900\) nC, \(U_0 = \tfrac12C_sV_0^2 = 1{,}35\cdot10^{-4}\) J.<br>
+      2. Tensione costante. \(C_1' = 18\) nF, \(C_s' = 4{,}5\) nF, \(q' = 1350\) nC, \(\Delta q = 450\) nC.<br>
+      3. \(L_{gen} = \Delta q\,V_0 = 1{,}35\cdot10^{-4}\) J; \(\Delta U_{sist} = \tfrac12\Delta q\,V_0 = 6{,}75\cdot10^{-5}\) J; l'altra metà è lavoro meccanico: il dielettrico è risucchiato.<br>
+      4. Carica costante (\(q' = 1350\) nC). \(C_2' = 12\) nF, \(C_s'' = 7{,}2\) nF; \(U'' = q'^2/2C_s'' = 1{,}27\cdot10^{-4}\) J; \(\Delta U = -7{,}6\cdot10^{-5}\) J (< 0: risucchiato di nuovo); \(V'' = q'/C_s'' = 187{,}5\) V.
+    </div></details>
+    <p><span class="cas">MT06-C10 serie con dielettrici (19.2-19.3) · MT06-C9 L_gen = 2ΔU</span></p>
+    <div class="ctrl"><label>⏱ minuti <input type="number" min="0" data-min="g2a"></label></div>
+  </div>
+  <div class="card">
+    <h2>2b · La lastra entra per 4 cm</h2>
+    <p>Condensatore piano con armature quadrate di lato \(L = H = 10\) cm, a distanza \(d = 2\) mm, caricato a \(V = 1000\) V e isolato. Una lastra \(\varepsilon_r = 4\), spessa quanto tutto lo spazio, entra per \(D = 4\) cm.</p>
+    <ol class="dom">
+      <li>\(C_0 = ▢\), \(Q_0 = ▢\), \(\sigma_{L0} = ▢\).</li>
+      <li><i>Che cosa è uguale dappertutto?</i> ▢ ⇒ le due zone sono in ▢: \(C' = ▢\).</li>
+      <li>\(V' = Q_0/C' = ▢\); \(\sigma_{L2} = ▢\), \(\sigma_{L1} = ▢\cdot\sigma_{L2} = ▢\).</li>
+      <li>\(U_0 = ▢\), \(U' = ▢\). La forza sulla lastra in quel punto: modulo ▢, verso ▢. Lasciata libera che cosa fa?</li>
+      <li>Se invece il generatore fosse rimasto attaccato: \(Q' = ▢\), \(\sigma_{L2} = ▢\), \(\sigma_{L1} = ▢\).</li>
+    </ol>
+    <details><summary>Controlla</summary><div class="sol">
+      1. \(C_0 = \varepsilon_0LH/d = 44{,}3\) pF, \(Q_0 = 44{,}3\) nC, \(\sigma_{L0} = \varepsilon_0V/d = 4{,}43\cdot10^{-6}\) C/m².<br>
+      2. La tensione (armature equipotenziali) ⇒ parallelo: \(C' = \frac{\varepsilon_0H}{d}[L + D(\varepsilon_r-1)] = 97{,}4\) pF.<br>
+      3. \(V' = 455\) V; \(\sigma_{L2} = \sigma_{L0}\frac{L}{L + D(\varepsilon_r-1)} = 2{,}01\cdot10^{-6}\), \(\sigma_{L1} = \varepsilon_r\sigma_{L2} = 8{,}05\cdot10^{-6}\) C/m².<br>
+      4. \(U_0 = Q_0^2/2C_0 = 22{,}1\) μJ, \(U' = 10{,}1\) μJ. \(F_x = \frac{Q_0^2}{2\varepsilon_0H/d}\frac{\varepsilon_r-1}{[L+x(\varepsilon_r-1)]^2} = 1{,}4\cdot10^{-4}\) N verso l'interno: risucchiata; senza attriti oscilla attorno a «tutta dentro».<br>
+      5. \(Q' = C'V = 97{,}4\) nC; \(\sigma_{L2} = 4{,}43\cdot10^{-6}\) (invariata), \(\sigma_{L1} = \varepsilon_r\sigma_{L0} = 1{,}77\cdot10^{-5}\) C/m².
+    </div></details>
+    <p><span class="cas">MT06-C8 dielettrico per un tratto · MT06-C9 forza e oscillazione · MT06-C11 serie o parallelo?</span></p>
+    <div class="ctrl"><label>⏱ minuti <input type="number" min="0" data-min="g2b"></label></div>
+  </div>
+</section>
+
+<!-- ================= GRADINO 3 ================= -->
+<section class="tab" id="g3">
+  <div class="card">
+    <h2>Da solo · 4 esercizi mescolati · 60 minuti</h2>
+    <p class="nota">Niente dispensa. Prima di risolvere ognuno scrivi in una riga <b>che tipo è</b> (casistica) e <b>Q o V costante?</b>. Le soluzioni si aprono quando il tempo finisce o con «Ho finito».</p>
+    <p><button class="btn" id="avvia3">▶ Avvia i 60 minuti</button></p>
+  </div>
+  <div class="card">
+    <h3>A · Sfera nell'olio</h3>
+    <p>Una sfera conduttrice di raggio \(R = 5\) cm, con carica \(Q = 20\) nC, è immersa in un olio indefinito con \(\varepsilon_r = 2{,}5\). Trova D ed E a distanza r dal centro, il potenziale della sfera e la carica di polarizzazione sulla superficie dell'olio a contatto con la sfera (segno e valore totale). Perché il campo è più debole che nel vuoto?</p>
+    <div class="ctrl"><label>⏱ minuti <input type="number" min="0" data-min="g3a"></label></div>
+  </div>
+  <div class="card">
+    <h3>B · Due dielettrici, due modi</h3>
+    <p>Condensatore piano, \(A = 100\) cm², \(d = 4\) mm, collegato a \(V = 600\) V. Caso 1: due lastre sovrapposte spesse 2 mm ciascuna, \(\varepsilon_{r1} = 2\) e \(\varepsilon_{r2} = 4\). Caso 2: le stesse due lastre affiancate, ognuna su metà area e per tutto lo spessore. In ciascun caso: capacità, campo in ogni lastra, D o σ_L. Che cosa è uguale dappertutto, e perché? Dimostra la condizione al contorno che usi.</p>
+    <div class="ctrl"><label>⏱ minuti <input type="number" min="0" data-min="g3b"></label></div>
+  </div>
+  <div class="card">
+    <h3>C · Estrarre la lastra</h3>
+    <p>Un condensatore piano pieno di dielettrico (\(\varepsilon_r = 3\); vuoto avrebbe \(C_0 = 2\) nF) è caricato a \(V_0 = 500\) V. Si estrae la lastra lentamente. (a) Generatore staccato: lavoro della forza esterna. (b) Generatore attaccato: variazione di energia del condensatore, lavoro del generatore, lavoro della forza esterna. Spiega i segni.</p>
+    <div class="ctrl"><label>⏱ minuti <input type="number" min="0" data-min="g3c"></label></div>
+  </div>
+  <div class="card">
+    <h3>D · Domande d'orale (a voce, 2 minuti l'una)</h3>
+    <ol class="dom" type="a">
+      <li>Inserisco un dielettrico in un condensatore isolato: perché la tensione scende?</li>
+      <li>Due meccanismi di polarizzazione: quale dipende dalla temperatura e perché?</li>
+      <li>Una lastra con P uniforme ha una faccia inclinata di 30° rispetto a P: quanto vale σ_p su quella faccia? E dentro la lastra?</li>
+      <li>Perché si introduce D? Quando posso scrivere \(\nabla\cdot\vec E = \rho_L/\varepsilon_0\varepsilon_r\)?</li>
+    </ol>
+    <div class="ctrl"><label>⏱ minuti <input type="number" min="0" data-min="g3d"></label></div>
+  </div>
+  <p style="text-align:center"><button class="btn chiaro" id="finito3">Ho finito: apri le soluzioni</button></p>
+  <div id="sol3" hidden>
+    <div class="card"><h3>Soluzione A <span class="cas">MT06-C5 Gauss per D, simmetria sferica · MT06-C3 σ_p = P·n̂</span></h3><div class="sol">
+      Gauss per D (solo carica libera): \(D = \dfrac{Q}{4\pi r^2}\) radiale; \(E = \dfrac{D}{\varepsilon_0\varepsilon_r} = \dfrac{Q}{4\pi\varepsilon_0\varepsilon_r r^2}\) (in R: 2,88·10⁴ V/m).<br>
+      \(V_{sfera} = \dfrac{Q}{4\pi\varepsilon_0\varepsilon_r R} = 1{,}44\) kV.<br>
+      \(P = D - \varepsilon_0E = D\,\dfrac{\varepsilon_r-1}{\varepsilon_r}\); sulla superficie dell'olio la normale uscente dall'olio punta verso la sfera (\(-\hat r\)) ⇒ \(\sigma_p = -P(R) = -3{,}8\cdot10^{-7}\) C/m², totale \(q_p = -Q\dfrac{\varepsilon_r-1}{\varepsilon_r} = -12\) nC. Più debole perché la carica −12 nC avvolge la sfera: la carica vista da fuori è 8 nC = Q/ε_r.</div></div>
+    <div class="card"><h3>Soluzione B <span class="cas">MT06-C11 serie o parallelo · MT06-C6 condizioni al contorno</span></h3><div class="sol">
+      <b>Sovrapposte (serie):</b> uguale è D (⊥ al confine, \(D_n\) continuo, scatoletta senza carica libera). \(C_1 = 2\varepsilon_0A/2\,\text{mm} = 88{,}5\) pF, \(C_2 = 177\) pF ⇒ \(C = 59\) pF. \(D = \sigma_L = CV/A = 3{,}54\cdot10^{-6}\) C/m²; \(E_1 = D/2\varepsilon_0 = 2\cdot10^5\), \(E_2 = 10^5\) V/m (tensioni 400 V e 200 V).<br>
+      <b>Affiancate (parallelo):</b> uguale è E (armature equipotenziali, \(E_t\) continuo, rettangolino con circuitazione nulla): \(E = V/d = 1{,}5\cdot10^5\) V/m in entrambe. \(\sigma_{L1} = 2\varepsilon_0E = 2{,}66\cdot10^{-6}\), \(\sigma_{L2} = 4\varepsilon_0E = 5{,}31\cdot10^{-6}\) C/m²; \(C = 66{,}4\) pF.</div></div>
+    <div class="card"><h3>Soluzione C <span class="cas">MT06-C4 condensatore pieno a Q e a V costante · MT06-C9 L_gen = 2ΔU</span></h3><div class="sol">
+      \(C = \varepsilon_rC_0 = 6\) nF, \(Q = 3\) μC.<br>
+      (a) Q costante: \(L_{est} = \Delta U = \dfrac{Q^2}{2C_0} - \dfrac{Q^2}{2C} = 2{,}25 - 0{,}75 = 1{,}5\) mJ > 0: devo tirare (la lastra è attratta).<br>
+      (b) V costante: \(\Delta U = \tfrac12(C_0 - C)V_0^2 = -0{,}5\) mJ; \(\Delta q = (C_0 - C)V_0 = -2\) μC (la carica torna nel generatore) ⇒ \(L_{gen} = \Delta q\,V_0 = -1\) mJ \(= 2\Delta U\); \(L_{est} = \Delta U - L_{gen} = +0{,}5\) mJ.</div></div>
+    <div class="card"><h3>Soluzione D <span class="cas">MT06-C1 · MT06-C2 · MT06-C3 · MT06-C5</span></h3><div class="sol">
+      (a) Isolato ⇒ Q libera costante; compaiono \(\mp\sigma_p\) affacciate a \(\pm\sigma_L\): \(E = (\sigma_L - \sigma_p)/\varepsilon_0\) cala, V = Ed cala, C sale.<br>
+      (b) Deformazione (dipolo indotto, indipendente da T); orientamento di dipoli propri: ⟨p⟩ cala se T sale (agitazione contro l'allineamento).<br>
+      (c) \(\sigma_p = \vec P\cdot\hat n = P\cos\theta\), con θ angolo fra P e la normale: se la faccia è inclinata di 30° rispetto a P, la normale forma 60° con P ⇒ \(\sigma_p = P\cos60^\circ = P/2\) (segno: + se P esce). Dentro: P uniforme ⇒ \(\rho_p = 0\).<br>
+      (d) Per scrivere Gauss con le sole cariche libere: \(\nabla\cdot\vec D = \rho_L\). \(\nabla\cdot\vec E = \rho_L/\varepsilon_0\varepsilon_r\) solo se il dielettrico è omogeneo (χ esce dalla divergenza).</div></div>
+  </div>
+</section>
+
+<!-- ================= ERRORI E TEMPI ================= -->
+<section class="tab" id="err">
+  <div class="card">
+    <h2>Le 11 casistiche di MT06</h2>
+    <p class="nota">Dopo aver corretto, segna per ogni casistica com'è andata. Così vedi che le hai svolte tutte almeno una volta.</p>
+    <table class="gr" id="tabCas"></table>
+  </div>
+  <div class="card">
+    <h2>Elenco degli errori</h2>
+    <p class="nota">Un errore per riga: esercizio, che cosa hai sbagliato, tipo (teoria / riconoscere il tipo / calcolo).</p>
+    <div id="errori"></div>
+    <p><button class="btn chiaro" id="aggErr">+ Aggiungi un errore</button></p>
+  </div>
+  <div class="card" id="riep"></div>
+</section>
+</div>
+<script>
+const CAS = [["C1", "Fenomenologia: V′ < V₀, cariche di polarizzazione, C aumenta", "D"], ["C2", "Deformazione e orientamento, temperatura", "D"], ["C3", "P = σ_p, σ_p = P·n̂, ρ_p", "A, D"], ["C4", "P = ε₀χE, ε_r, condensatore pieno a Q e V costante", "1, C"], ["C5", "Vettore D, Gauss per D, simmetria sferica", "A, D"], ["C6", "Condizioni al contorno D_n, E_t", "B"], ["C7", "Lastra «in serie» (compito)", "1"], ["C8", "Dielettrico per un tratto", "2b"], ["C9", "Energia e forza sul dielettrico, L_gen = 2ΔU", "2a, 2b, C"], ["C10", "Serie riempite di dielettrici (19.2-19.3)", "2a"], ["C11", "Serie o parallelo: che cosa è uguale dappertutto?", "2b, B"]];
+const KEY = 'fisica2:mt06n-pratica';
+let st = { min:{}, cas:{}, err:[], fine3:null, aperta3:false };
+try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const salva = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const tabs = [...document.querySelectorAll('nav.tabs button')];
+function mostra(t) { tabs.forEach(b => b.setAttribute('aria-selected', b.dataset.t === t)); document.querySelectorAll('section.tab').forEach(s => s.classList.toggle('on', s.id === t)); window.scrollTo(0, 0); }
+tabs.forEach(b => b.onclick = () => mostra(b.dataset.t));
+document.querySelectorAll('input[data-min]').forEach(i => { i.value = st.min[i.dataset.min] ?? ''; i.oninput = () => { st.min[i.dataset.min] = i.value === '' ? undefined : +i.value; salva(); riep(); }; });
+// timer del gradino 3
+const elT = document.getElementById('timer');
+document.getElementById('avvia3').onclick = () => { st.fine3 = Date.now() + 60 * 60000; salva(); };
+function apri3() { st.aperta3 = true; salva(); document.getElementById('sol3').hidden = false; if (window.MathJax && MathJax.typesetPromise) MathJax.typesetPromise([document.getElementById('sol3')]); }
+document.getElementById('finito3').onclick = () => { if (confirm('Aprire le soluzioni del gradino 3?')) apri3(); };
+setInterval(() => {
+  if (!st.fine3) return;
+  const r = Math.round((st.fine3 - Date.now()) / 1000);
+  if (r <= 0) { elT.textContent = 'tempo!'; elT.classList.add('fine'); if (!st.aperta3) apri3(); return; }
+  elT.textContent = String(Math.floor(r / 60)).padStart(2, '0') + ':' + String(r % 60).padStart(2, '0');
+}, 1000);
+if (st.aperta3) document.getElementById('sol3').hidden = false;
+// casistiche
+const tab = document.getElementById('tabCas');
+tab.innerHTML = '<tr><th>#</th><th>Casistica</th><th>Esercizi</th><th>Esito</th></tr>' + CAS.map(([c, n, e]) =>
+  `<tr><td>${c}</td><td>${n}</td><td>${e}</td><td><select data-cas="${c}"><option value="">—</option><option value="ok">✅</option><option value="mezzo">⚠️</option><option value="no">❌</option></select></td></tr>`).join('');
+tab.querySelectorAll('select').forEach(s => { s.value = st.cas[s.dataset.cas] || ''; s.onchange = () => { st.cas[s.dataset.cas] = s.value; salva(); riep(); }; });
+// errori
+function disegnaErr() {
+  const box = document.getElementById('errori');
+  box.innerHTML = st.err.map((e, k) => `<div class="ctrl" style="border-top:1px solid var(--rule);padding:8px 0">
+    <input style="width:60px" data-k="${k}" data-f="es" placeholder="es." value="${e.es || ''}">
+    <input style="flex:1;min-width:160px" data-k="${k}" data-f="cosa" placeholder="che cosa ho sbagliato" value="${(e.cosa || '').replace(/"/g, '&quot;')}">
+    <select data-k="${k}" data-f="tipo"><option value="">tipo</option><option value="T" ${e.tipo === 'T' ? 'selected' : ''}>Teoria</option><option value="R" ${e.tipo === 'R' ? 'selected' : ''}>Riconoscere il tipo</option><option value="C" ${e.tipo === 'C' ? 'selected' : ''}>Calcolo</option></select>
+    <button class="btn chiaro" data-del="${k}" aria-label="Togli">✕</button></div>`).join('') || '<p class="nota">Nessun errore annotato.</p>';
+  box.querySelectorAll('[data-f]').forEach(i => i.oninput = i.onchange = () => { st.err[+i.dataset.k][i.dataset.f] = i.value; salva(); riep(); });
+  box.querySelectorAll('[data-del]').forEach(b => b.onclick = () => { st.err.splice(+b.dataset.del, 1); salva(); disegnaErr(); riep(); });
+}
+document.getElementById('aggErr').onclick = () => { st.err.push({}); salva(); disegnaErr(); };
+function riep() {
+  const tot = Object.values(st.min).filter(v => v != null).reduce((a, b) => a + b, 0);
+  const fatte = CAS.filter(([c]) => st.cas[c]).length;
+  const n = t => st.err.filter(e => e.tipo === t).length;
+  const testo = `MT06 pratica a gradini: ${tot} minuti in tutto (${Object.entries(st.min).filter(([, v]) => v != null).map(([k, v]) => k + ' ' + v).join(', ')}). ` +
+    `Casistiche segnate ${fatte}/11: ${CAS.map(([c]) => c + (st.cas[c] === 'ok' ? '✅' : st.cas[c] === 'mezzo' ? '⚠️' : st.cas[c] === 'no' ? '❌' : '·')).join(' ')}. ` +
+    `Errori: teoria ${n('T')}, riconoscere ${n('R')}, calcolo ${n('C')}. ` + st.err.map(e => `[${e.es || '?'} ${e.tipo || '?'}] ${e.cosa || ''}`).join(' ');
+  document.getElementById('riep').innerHTML = `<h2>Riepilogo</h2><p class="totale">⏱ ${tot} minuti · casistiche segnate ${fatte}/11 · errori T ${n('T')} · R ${n('R')} · C ${n('C')}</p>
+    <p><button class="btn" id="copia">Copia il riepilogo</button> <span class="nota">e incollalo a Claude per il confronto con la dispensa vecchia.</span></p>`;
+  document.getElementById('copia').onclick = () => navigator.clipboard.writeText(testo).then(() => alert('Copiato.'));
+}
+disegnaErr(); riep();
+</script>
+</body></html>
