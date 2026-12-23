@@ -1,0 +1,323 @@
+[
+ {
+  "id": "MT06-01",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Infili una lastra di vetro in un condensatore carico e **isolato**. La tensione…",
+  "opzioni": [
+   "Sale",
+   "Scende",
+   "Resta uguale"
+  ],
+  "giusta": 1,
+  "risposta": "**Scende.**",
+  "perche": "Sul vetro, davanti a ogni armatura, compaiono cariche di segno opposto. Indeboliscono il campo, quindi anche $V = Ed$.",
+  "dr": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 125\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M50 14H250\" class=\"p\" style=\"stroke-width:4\"/><path d=\"M50 112H250\" class=\"a\" style=\"stroke-width:4\"/><rect x=\"62\" y=\"30\" width=\"176\" height=\"66\" rx=\"6\" class=\"i\"/><text x=\"256\" y=\"19\" class=\"tp\">+</text><text x=\"256\" y=\"117\" class=\"ta\">−</text><text x=\"150\" y=\"45\" text-anchor=\"middle\" class=\"ta\">−  −  −  −</text><text x=\"150\" y=\"91\" text-anchor=\"middle\" class=\"tp\">+  +  +  +</text><path d=\"M150 52V74\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"162\" y=\"68\" class=\"tm\">E più debole</text></svg>",
+  "mappa": "MT06"
+ },
+ {
+  "id": "MT06-02",
+  "tipo": "vf",
+  "cat": "Vero o falso",
+  "domanda": "Se tiri fuori la lastra dal condensatore, la lastra resta **carica**.",
+  "vero": false,
+  "risposta": "**Falso.** Senza campo la polarizzazione sparisce.",
+  "perche": "E anche dentro il campo la carica totale della lastra era zero: $+\\sigma_p$ su una faccia, $-\\sigma_p$ sull'altra.",
+  "mappa": "MT06"
+ },
+ {
+  "id": "MT06-03",
+  "tipo": "gira",
+  "cat": "Teoria",
+  "domanda": "In quali **due modi** si polarizza un dielettrico?",
+  "risposta": "Per **deformazione** e per **orientamento**.",
+  "perche": "Il campo sposta la nuvola di elettroni e crea un dipolo che non c'era. Oppure allinea molecole che sono già dipoli, come l'acqua.",
+  "mappa": "MT06"
+ },
+ {
+  "id": "MT06-04",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Quale polarizzazione si **indebolisce** se scaldi il materiale?",
+  "opzioni": [
+   "Quella per deformazione",
+   "Quella per orientamento",
+   "Tutte e due"
+  ],
+  "giusta": 1,
+  "risposta": "Quella per **orientamento**.",
+  "perche": "L'agitazione termica rimescola i dipoli già esistenti. La deformazione della nuvola invece avviene a ogni temperatura.",
+  "mappa": "MT06"
+ },
+ {
+  "id": "MT06-05",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "L'acqua ha $\\varepsilon_r \\approx 80$, il vetro meno di 10. Da dove viene la differenza?",
+  "risposta": "Le molecole d'acqua sono **già dipoli**.",
+  "perche": "Alla deformazione si aggiunge l'orientamento, che allinea dipoli grandi. Nei materiali non polari c'è solo la deformazione.",
+  "mappa": "MT06"
+ },
+ {
+  "id": "MT06-06",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "Che cos'è il **vettore polarizzazione** $\\vec P$?",
+  "risposta": "Il **momento di dipolo per unità di volume**: $\\vec P = n\\,\\langle\\vec p\\rangle$",
+  "perche": "Si misura in $\\text{C/m}^2$, come una densità di carica superficiale. Non è un caso: sulle facce $|\\vec P| = |\\sigma_p|$.",
+  "mappa": "MT06"
+ },
+ {
+  "id": "MT06-07",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "Come si trova $\\sigma_p$, con il **segno giusto**, da $\\vec P$?",
+  "risposta": "$$\\sigma_p = \\vec P\\cdot\\hat n$$",
+  "perche": "$\\hat n$ è la normale **uscente**. $\\vec P$ va dalle cariche negative alle positive, come un dipolo.",
+  "mappa": "MT06"
+ },
+ {
+  "id": "MT06-08",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Lastra con $\\vec P$ **uniforme**. Dove sono le cariche di polarizzazione?",
+  "opzioni": [
+   "In tutto il volume",
+   "Solo sulle facce",
+   "Sulle facce e dentro"
+  ],
+  "giusta": 1,
+  "risposta": "Solo sulle **facce**.",
+  "perche": "Dentro, ogni $+$ ha accanto un $-$ del dipolo vicino e si compensano. In formule $\\rho_p = -\\nabla\\cdot\\vec P = 0$.",
+  "mappa": "MT06"
+ },
+ {
+  "id": "MT06-09",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "Che legame c'è fra $\\vec P$, $\\vec E$ e $\\varepsilon_r$ in un dielettrico omogeneo e isotropo?",
+  "risposta": "$$\\vec P = \\varepsilon_0\\chi\\vec E,\\qquad \\varepsilon_r = 1+\\chi$$",
+  "perche": "$\\chi$ (suscettività) dice quanto facilmente il materiale si polarizza.",
+  "mappa": "MT06"
+ },
+ {
+  "id": "MT06-10",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Un materiale con $\\chi = 2$ riempie un condensatore **isolato**. La tensione diventa…",
+  "opzioni": [
+   "La metà",
+   "Un terzo",
+   "Il doppio"
+  ],
+  "giusta": 1,
+  "risposta": "**Un terzo.**",
+  "perche": "$\\varepsilon_r = 1 + \\chi = 3$, e a carica costante $V = V_0/\\varepsilon_r$. La trappola è dividere per $\\chi$.",
+  "mappa": "MT06"
+ },
+ {
+  "id": "MT06-11",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "Quanta carica $\\sigma_p$ compare sul dielettrico, rispetto alla carica libera $\\sigma_L$?",
+  "risposta": "$$\\sigma_p = \\sigma_L\\,\\dfrac{\\varepsilon_r - 1}{\\varepsilon_r}$$",
+  "perche": "Nel vuoto ($\\varepsilon_r = 1$) è zero. Con $\\varepsilon_r$ enorme tende a $\\sigma_L$: il dielettrico si comporta quasi da metallo.",
+  "mappa": "MT06"
+ },
+ {
+  "id": "MT06-12",
+  "tipo": "vf",
+  "cat": "Vero o falso",
+  "domanda": "Con un dielettrico molto buono $\\sigma_p$ può **superare** $\\sigma_L$ e invertire il campo.",
+  "vero": false,
+  "risposta": "**Falso.** $\\sigma_p$ è sempre minore di $\\sigma_L$.",
+  "perche": "Il campo si indebolisce ma non cambia verso. È lui che tiene polarizzato il materiale: se si annullasse, sparirebbe anche $\\sigma_p$.",
+  "mappa": "MT06"
+ },
+ {
+  "id": "MT06-13",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "Come si definisce il vettore $\\vec D$?",
+  "risposta": "$$\\vec D = \\varepsilon_0\\vec E + \\vec P$$",
+  "perche": "Nei dielettrici omogenei e isotropi diventa $\\varepsilon_0\\varepsilon_r\\vec E$. È comodo, ma la fisica sta in $\\vec E$.",
+  "mappa": "MT06"
+ },
+ {
+  "id": "MT06-14",
+  "tipo": "gira",
+  "cat": "Teoria",
+  "domanda": "Nella legge di Gauss per $\\vec D$, quali cariche contano?",
+  "risposta": "Solo le cariche **libere**: $\\nabla\\cdot\\vec D = \\rho_L$",
+  "perche": "Quelle di polarizzazione sono già nascoste dentro $\\vec D$. Per $\\vec E$ invece contano tutte.",
+  "mappa": "MT06"
+ },
+ {
+  "id": "MT06-15",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Lastra dielettrica parallela alle armature, con vuoto sopra e sotto. Che cosa è **uguale** nel vuoto e nella lastra?",
+  "opzioni": [
+   "$\\vec E$",
+   "$\\vec D$",
+   "$\\vec P$"
+  ],
+  "giusta": 1,
+  "risposta": "$\\vec D$",
+  "perche": "È perpendicolare alla superficie e vale $\\sigma_L$ dappertutto. $\\vec E$ invece nella lastra è $\\varepsilon_r$ volte più debole.",
+  "mappa": "MT06"
+ },
+ {
+  "id": "MT06-16",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Lastra dielettrica a metà fra le armature, con vuoto ai due lati. Quale grafico è il campo $E(x)$?",
+  "opzioni": [
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 88\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M26 70H290\" class=\"i\" marker-end=\"url(#fi)\"/><path d=\"M26 70V8\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"286\" y=\"84\" text-anchor=\"end\" class=\"tm\">x</text><text x=\"33\" y=\"14\" class=\"tm\">E</text><path d=\"M26.0 25.8 L27.3 25.8 L28.6 25.8 L29.9 25.8 L31.2 25.8 L32.5 25.8 L33.8 25.8 L35.1 25.8 L36.4 25.8 L37.7 25.8 L39.0 25.8 L40.3 25.8 L41.6 25.8 L42.9 25.8 L44.2 25.8 L45.5 25.8 L46.8 25.8 L48.1 25.8 L49.4 25.8 L50.7 25.8 L52.0 25.8 L53.3 25.8 L54.6 25.8 L55.9 25.8 L57.2 25.8 L58.5 25.8 L59.8 25.8 L61.1 25.8 L62.4 25.8 L63.7 25.8 L65.0 25.8 L66.3 25.8 L67.6 25.8 L68.9 25.8 L70.2 25.8 L71.5 25.8 L72.8 25.8 L74.1 25.8 L75.4 25.8 L76.6 25.8 L77.9 25.8 L79.2 25.8 L80.5 25.8 L81.8 25.8 L83.1 25.8 L84.4 25.8 L85.7 25.8 L87.0 25.8 L88.3 25.8 L89.6 25.8 L90.9 25.8 L92.2 25.8 L93.5 25.8 L94.8 25.8 L96.1 25.8 L97.4 25.8 L98.7 25.8 L100.0 25.8 L101.3 25.8 L102.6 25.8 L103.9 25.8\" class=\"p\"/><path d=\"M104.0 54.4 L105.3 54.4 L106.6 54.4 L107.9 54.4 L109.2 54.4 L110.5 54.4 L111.8 54.4 L113.1 54.4 L114.4 54.4 L115.7 54.4 L117.0 54.4 L118.3 54.4 L119.6 54.4 L120.9 54.4 L122.2 54.4 L123.5 54.4 L124.8 54.4 L126.1 54.4 L127.4 54.4 L128.7 54.4 L130.0 54.4 L131.3 54.4 L132.6 54.4 L133.9 54.4 L135.2 54.4 L136.5 54.4 L137.8 54.4 L139.1 54.4 L140.4 54.4 L141.7 54.4 L143.0 54.4 L144.3 54.4 L145.6 54.4 L146.9 54.4 L148.2 54.4 L149.5 54.4 L150.8 54.4 L152.1 54.4 L153.4 54.4 L154.7 54.4 L156.0 54.4 L157.3 54.4 L158.6 54.4 L159.9 54.4 L161.2 54.4 L162.5 54.4 L163.8 54.4 L165.1 54.4 L166.4 54.4 L167.7 54.4 L169.0 54.4 L170.3 54.4 L171.6 54.4 L172.9 54.4 L174.2 54.4 L175.5 54.4 L176.8 54.4 L178.1 54.4 L179.4 54.4 L180.7 54.4 L182.0 54.4\" class=\"p\"/><path d=\"M182.1 25.8 L183.4 25.8 L184.7 25.8 L186.0 25.8 L187.3 25.8 L188.6 25.8 L189.9 25.8 L191.2 25.8 L192.5 25.8 L193.8 25.8 L195.1 25.8 L196.4 25.8 L197.7 25.8 L199.0 25.8 L200.3 25.8 L201.6 25.8 L202.9 25.8 L204.2 25.8 L205.5 25.8 L206.8 25.8 L208.1 25.8 L209.4 25.8 L210.6 25.8 L211.9 25.8 L213.2 25.8 L214.5 25.8 L215.8 25.8 L217.1 25.8 L218.4 25.8 L219.7 25.8 L221.0 25.8 L222.3 25.8 L223.6 25.8 L224.9 25.8 L226.2 25.8 L227.5 25.8 L228.8 25.8 L230.1 25.8 L231.4 25.8 L232.7 25.8 L234.0 25.8 L235.3 25.8 L236.6 25.8 L237.9 25.8 L239.2 25.8 L240.5 25.8 L241.8 25.8 L243.1 25.8 L244.4 25.8 L245.7 25.8 L247.0 25.8 L248.3 25.8 L249.6 25.8 L250.9 25.8 L252.2 25.8 L253.5 25.8 L254.8 25.8 L256.1 25.8 L257.4 25.8 L258.7 25.8 L260.0 25.8\" class=\"p\"/></svg>",
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 88\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M26 70H290\" class=\"i\" marker-end=\"url(#fi)\"/><path d=\"M26 70V8\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"286\" y=\"84\" text-anchor=\"end\" class=\"tm\">x</text><text x=\"33\" y=\"14\" class=\"tm\">E</text><path d=\"M26.0 54.4 L27.3 54.4 L28.6 54.4 L29.9 54.4 L31.2 54.4 L32.5 54.4 L33.8 54.4 L35.1 54.4 L36.4 54.4 L37.7 54.4 L39.0 54.4 L40.3 54.4 L41.6 54.4 L42.9 54.4 L44.2 54.4 L45.5 54.4 L46.8 54.4 L48.1 54.4 L49.4 54.4 L50.7 54.4 L52.0 54.4 L53.3 54.4 L54.6 54.4 L55.9 54.4 L57.2 54.4 L58.5 54.4 L59.8 54.4 L61.1 54.4 L62.4 54.4 L63.7 54.4 L65.0 54.4 L66.3 54.4 L67.6 54.4 L68.9 54.4 L70.2 54.4 L71.5 54.4 L72.8 54.4 L74.1 54.4 L75.4 54.4 L76.6 54.4 L77.9 54.4 L79.2 54.4 L80.5 54.4 L81.8 54.4 L83.1 54.4 L84.4 54.4 L85.7 54.4 L87.0 54.4 L88.3 54.4 L89.6 54.4 L90.9 54.4 L92.2 54.4 L93.5 54.4 L94.8 54.4 L96.1 54.4 L97.4 54.4 L98.7 54.4 L100.0 54.4 L101.3 54.4 L102.6 54.4 L103.9 54.4\" class=\"p\"/><path d=\"M104.0 25.8 L105.3 25.8 L106.6 25.8 L107.9 25.8 L109.2 25.8 L110.5 25.8 L111.8 25.8 L113.1 25.8 L114.4 25.8 L115.7 25.8 L117.0 25.8 L118.3 25.8 L119.6 25.8 L120.9 25.8 L122.2 25.8 L123.5 25.8 L124.8 25.8 L126.1 25.8 L127.4 25.8 L128.7 25.8 L130.0 25.8 L131.3 25.8 L132.6 25.8 L133.9 25.8 L135.2 25.8 L136.5 25.8 L137.8 25.8 L139.1 25.8 L140.4 25.8 L141.7 25.8 L143.0 25.8 L144.3 25.8 L145.6 25.8 L146.9 25.8 L148.2 25.8 L149.5 25.8 L150.8 25.8 L152.1 25.8 L153.4 25.8 L154.7 25.8 L156.0 25.8 L157.3 25.8 L158.6 25.8 L159.9 25.8 L161.2 25.8 L162.5 25.8 L163.8 25.8 L165.1 25.8 L166.4 25.8 L167.7 25.8 L169.0 25.8 L170.3 25.8 L171.6 25.8 L172.9 25.8 L174.2 25.8 L175.5 25.8 L176.8 25.8 L178.1 25.8 L179.4 25.8 L180.7 25.8 L182.0 25.8\" class=\"p\"/><path d=\"M182.1 54.4 L183.4 54.4 L184.7 54.4 L186.0 54.4 L187.3 54.4 L188.6 54.4 L189.9 54.4 L191.2 54.4 L192.5 54.4 L193.8 54.4 L195.1 54.4 L196.4 54.4 L197.7 54.4 L199.0 54.4 L200.3 54.4 L201.6 54.4 L202.9 54.4 L204.2 54.4 L205.5 54.4 L206.8 54.4 L208.1 54.4 L209.4 54.4 L210.6 54.4 L211.9 54.4 L213.2 54.4 L214.5 54.4 L215.8 54.4 L217.1 54.4 L218.4 54.4 L219.7 54.4 L221.0 54.4 L222.3 54.4 L223.6 54.4 L224.9 54.4 L226.2 54.4 L227.5 54.4 L228.8 54.4 L230.1 54.4 L231.4 54.4 L232.7 54.4 L234.0 54.4 L235.3 54.4 L236.6 54.4 L237.9 54.4 L239.2 54.4 L240.5 54.4 L241.8 54.4 L243.1 54.4 L244.4 54.4 L245.7 54.4 L247.0 54.4 L248.3 54.4 L249.6 54.4 L250.9 54.4 L252.2 54.4 L253.5 54.4 L254.8 54.4 L256.1 54.4 L257.4 54.4 L258.7 54.4 L260.0 54.4\" class=\"p\"/></svg>",
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 88\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M26 70H290\" class=\"i\" marker-end=\"url(#fi)\"/><path d=\"M26 70V8\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"286\" y=\"84\" text-anchor=\"end\" class=\"tm\">x</text><text x=\"33\" y=\"14\" class=\"tm\">E</text><path d=\"M26.0 25.8 L29.9 26.3 L33.8 26.8 L37.7 27.4 L41.6 27.9 L45.5 28.4 L49.4 28.9 L53.3 29.4 L57.2 30.0 L61.1 30.5 L65.0 31.0 L68.9 31.5 L72.8 32.0 L76.7 32.6 L80.6 33.1 L84.5 33.6 L88.4 34.1 L92.3 34.6 L96.2 35.2 L100.1 35.7 L104.0 36.2 L107.9 36.7 L111.8 37.2 L115.7 37.8 L119.6 38.3 L123.5 38.8 L127.4 39.3 L131.3 39.8 L135.2 40.4 L139.1 40.9 L143.0 41.4 L146.9 41.9 L150.8 42.4 L154.7 43.0 L158.6 43.5 L162.5 44.0 L166.4 44.5 L170.3 45.0 L174.2 45.6 L178.1 46.1 L182.0 46.6 L185.9 47.1 L189.8 47.6 L193.7 48.2 L197.6 48.7 L201.5 49.2 L205.4 49.7 L209.3 50.2 L213.2 50.8 L217.1 51.3 L221.0 51.8 L224.9 52.3 L228.8 52.8 L232.7 53.4 L236.6 53.9 L240.5 54.4 L244.4 54.9 L248.3 55.4 L252.2 56.0 L256.1 56.5 L260.0 57.0\" class=\"p\"/></svg>"
+  ],
+  "giusta": 0,
+  "risposta": "Forte nel vuoto, **debole** nella lastra, di nuovo forte.",
+  "perche": "Il campo salta alle due facce, dove stanno le cariche $\\sigma_p$. Nei due vuoti ha lo stesso valore.",
+  "mappa": "MT06"
+ },
+ {
+  "id": "MT06-17",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Una lastra occupa parte dello spazio fra le armature. La sposti **più vicino** a una delle due: la capacità…",
+  "opzioni": [
+   "Aumenta",
+   "Diminuisce",
+   "Resta uguale"
+  ],
+  "giusta": 2,
+  "risposta": "**Resta uguale.**",
+  "perche": "Conta solo quanto vuoto c'è in totale, non come è diviso fra sopra e sotto.",
+  "mappa": "MT06"
+ },
+ {
+  "id": "MT06-18",
+  "tipo": "gira",
+  "cat": "Teoria",
+  "domanda": "Al confine fra **due dielettrici**, senza cariche libere, che cosa si conserva?",
+  "risposta": "$D$ **normale** ed $E$ **tangente**.",
+  "perche": "La prima viene da Gauss per $\\vec D$, la seconda dal fatto che il campo è conservativo.",
+  "mappa": "MT06"
+ },
+ {
+  "id": "MT06-19",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Due dielettrici affiancati: ognuno tocca **tutte e due** le armature. Sono condensatori in…",
+  "opzioni": [
+   "Serie",
+   "Parallelo",
+   "Nessuno dei due"
+  ],
+  "giusta": 1,
+  "risposta": "**Parallelo.**",
+  "perche": "Hanno gli stessi estremi, quindi la stessa tensione e lo stesso $E$. Uno sopra l'altro sarebbero in serie, con lo stesso $D$.",
+  "mappa": "MT06"
+ },
+ {
+  "id": "MT06-20",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Una lastra entra **solo a metà** nel condensatore. Dove si addensa di più la carica libera?",
+  "opzioni": [
+   "Davanti alla lastra",
+   "Davanti al vuoto",
+   "È uguale ovunque"
+  ],
+  "giusta": 0,
+  "risposta": "Davanti alla **lastra**: $\\sigma_{L1} = \\varepsilon_r\\,\\sigma_{L2}$",
+  "perche": "Le armature sono equipotenziali, quindi $E$ è lo stesso nelle due zone. Per averlo uguale serve più carica dove c'è il dielettrico.",
+  "mappa": "MT06"
+ },
+ {
+  "id": "MT06-21",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Lasci una lastra sul bordo di un condensatore carico. Che cosa le succede?",
+  "opzioni": [
+   "Viene risucchiata dentro",
+   "Viene spinta fuori",
+   "Resta ferma"
+  ],
+  "giusta": 0,
+  "risposta": "Viene **risucchiata dentro**.",
+  "perche": "A carica costante, più entra e più l'energia $Q^2/2C$ scende. Un sistema libero va verso l'energia minima.",
+  "mappa": "MT06"
+ },
+ {
+  "id": "MT06-22",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Condensatore isolato, **nessun attrito**: la lastra entra e arriva al centro. E poi?",
+  "opzioni": [
+   "Si ferma lì",
+   "Lo supera e oscilla",
+   "Viene espulsa per sempre"
+  ],
+  "giusta": 1,
+  "risposta": "**Lo supera e oscilla.**",
+  "perche": "Al centro l'energia potenziale è minima, ma la velocità è massima. È come una molla: Fisica 1 in un altro contesto.",
+  "mappa": "MT06"
+ },
+ {
+  "id": "MT06-23",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Riempi un condensatore tenendo il **generatore attaccato**. La sua energia…",
+  "opzioni": [
+   "Aumenta",
+   "Diminuisce",
+   "Resta uguale"
+  ],
+  "giusta": 0,
+  "risposta": "**Aumenta** di $\\varepsilon_r$ volte.",
+  "perche": "$V$ è fissa e $C$ cresce: $U = \\tfrac12CV^2$ sale. A generatore staccato, invece, $U = Q^2/2C$ scende.",
+  "mappa": "MT06"
+ },
+ {
+  "id": "MT06-24",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "Generatore attaccato: spende il **doppio** di quanto cresce l'energia. Dove va l'altra metà?",
+  "risposta": "Nel **lavoro meccanico** che tira dentro il dielettrico.",
+  "perche": "$L_{gen} = V\\,\\Delta Q = 2\\,\\Delta U$.",
+  "mappa": "MT06"
+ },
+ {
+  "id": "MT06-25",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Condensatore isolato: al posto del vetro infili una lastra di **metallo** dello stesso spessore. La tensione scende…",
+  "opzioni": [
+   "Di meno",
+   "Di più",
+   "Allo stesso modo"
+  ],
+  "giusta": 1,
+  "risposta": "**Di più.**",
+  "perche": "Nel metallo il campo è zero, nel vetro è solo più debole. Il metallo è il caso limite $\\varepsilon_r \\to \\infty$.",
+  "mappa": "MT06"
+ },
+ {
+  "id": "MT06-26",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Due cariche passano dal vuoto a un olio con $\\varepsilon_r = 2$, alla stessa distanza. La forza…",
+  "opzioni": [
+   "Raddoppia",
+   "Resta uguale",
+   "Si dimezza"
+  ],
+  "giusta": 2,
+  "risposta": "**Si dimezza.**",
+  "perche": "L'olio si polarizza attorno a ogni carica e ne scherma una parte: $F = F_0/\\varepsilon_r$.",
+  "mappa": "MT06"
+ }
+]

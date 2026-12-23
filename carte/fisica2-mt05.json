@@ -1,0 +1,336 @@
+[
+ {
+  "id": "MT05-01",
+  "tipo": "gira",
+  "cat": "Teoria",
+  "domanda": "Perché nel volume di un conduttore in **equilibrio** il campo è zero?",
+  "risposta": "Perché altrimenti le cariche libere si **muoverebbero**.",
+  "perche": "È la condizione di staticità. Le cariche si spostano finché il loro campo annulla quello esterno: solo allora si fermano.",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-02",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Una sfera di **metallo** è carica. Dove sta la carica?",
+  "opzioni": [
+   "In tutto il volume",
+   "Solo sulla superficie",
+   "Al centro"
+  ],
+  "giusta": 1,
+  "risposta": "Solo sulla **superficie**.",
+  "perche": "Dentro il campo è nullo, quindi ogni gaussiana disegnata nel metallo racchiude carica zero: $\\rho = 0$.",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-03",
+  "tipo": "vf",
+  "cat": "Vero o falso",
+  "domanda": "Dentro un conduttore in equilibrio $E = 0$, quindi anche $V = 0$.",
+  "vero": false,
+  "risposta": "**Falso.** $V$ è **costante**, non nullo.",
+  "perche": "$\\vec E = -\\nabla V$: campo nullo vuol dire che il potenziale non cambia da un punto all'altro. Ha lo stesso valore della superficie.",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-04",
+  "tipo": "gira",
+  "cat": "Teoria",
+  "domanda": "Appena fuori da un conduttore il campo è **perpendicolare** alla superficie. Perché?",
+  "risposta": "Perché la superficie è **equipotenziale**.",
+  "perche": "Se ci fosse una componente lungo la superficie, le cariche ci scorrerebbero sopra: non sarebbe equilibrio.",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-05",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Un guscio conduttore ha carica totale $+5\\,\\mu\\text{C}$. Nella cavità metti $-2\\,\\mu\\text{C}$. Quanta carica c'è sulla faccia **esterna**?",
+  "opzioni": [
+   "$+7\\,\\mu\\text{C}$",
+   "$+5\\,\\mu\\text{C}$",
+   "$+3\\,\\mu\\text{C}$"
+  ],
+  "giusta": 2,
+  "risposta": "$+3\\,\\mu\\text{C}$",
+  "perche": "Nel metallo $E = 0$, quindi la faccia interna deve portare $+2$. Il totale del guscio resta $+5$: fuori rimane $5 - 2 = 3$.",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-06",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "Perché in **auto** sei al sicuro durante un temporale?",
+  "risposta": "La carrozzeria fa da **gabbia di Faraday**.",
+  "perche": "In una cavità vuota dentro un conduttore il campo è nullo. Le cariche del fulmine restano sulla superficie esterna.",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-07",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Metti una carica $q$ nella cavità di un conduttore **neutro e isolato**. Fuori dal conduttore c'è campo?",
+  "opzioni": [
+   "No, il metallo lo scherma",
+   "Sì",
+   "Solo se la carica tocca la parete"
+  ],
+  "giusta": 1,
+  "risposta": "**Sì.** Sulla faccia esterna compare $+q$.",
+  "perche": "Lo schermo funziona da fuori verso dentro. Per schermare anche da dentro verso fuori bisogna collegare il conduttore a **terra**.",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-08",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "**Teorema di Coulomb**: quanto vale il campo appena fuori da un conduttore?",
+  "risposta": "$$\\vec E = \\dfrac{\\sigma}{\\varepsilon_0}\\,\\hat n$$",
+  "perche": "$\\sigma$ è la densità di carica in quel punto. Vale solo vicinissimo alla superficie.",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-09",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "Conduttore: $\\sigma/\\varepsilon_0$. Strato isolato: $\\sigma/2\\varepsilon_0$. Da dove viene il fattore **2**?",
+  "risposta": "Nel conduttore il flusso esce da **una sola** base.",
+  "perche": "Il cilindretto di Gauss ha una base nel metallo, dove $E = 0$. Nello strato isolato invece il flusso si divide fra le due basi.",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-10",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Due sfere metalliche lontane, una grande e una piccola, sono collegate da un **filo**. Che cosa hanno uguale?",
+  "opzioni": [
+   "La carica",
+   "Il potenziale",
+   "Il campo in superficie"
+  ],
+  "giusta": 1,
+  "risposta": "Il **potenziale**.",
+  "perche": "Il filo le rende un conduttore solo. Da $q_1/R_1 = q_2/R_2$ la sfera grande ha più carica, ma la piccola ha più **densità**.",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-11",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "Perché il **parafulmine** ha la punta?",
+  "risposta": "Sulle punte la carica si addensa e il campo è **più intenso**.",
+  "perche": "A parità di potenziale $\\sigma_1R_1 = \\sigma_2R_2$: raggio piccolo, $\\sigma$ grande. Lì l'aria si ionizza per prima e il fulmine trova la strada.",
+  "dr": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 125\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><circle cx=\"85\" cy=\"65\" r=\"44\" class=\"i\"/><circle cx=\"245\" cy=\"65\" r=\"16\" class=\"p\"/><path d=\"M129 65H229\" class=\"m\"/><text x=\"85\" y=\"62\" text-anchor=\"middle\">grande</text><text x=\"85\" y=\"78\" text-anchor=\"middle\" class=\"tm\">campo debole</text><text x=\"245\" y=\"36\" text-anchor=\"middle\" class=\"tp\">piccola</text><text x=\"245\" y=\"104\" text-anchor=\"middle\" class=\"tp\">campo forte</text><text x=\"179\" y=\"57\" text-anchor=\"middle\" class=\"tm\">stesso V</text></svg>",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-12",
+  "tipo": "vf",
+  "cat": "Vero o falso",
+  "domanda": "Se raddoppi la carica di un condensatore, la sua **capacità** raddoppia.",
+  "vero": false,
+  "risposta": "**Falso.** Raddoppia la tensione, il rapporto $C = Q/V$ resta uguale.",
+  "perche": "La capacità dipende solo dalla geometria e dal materiale fra le armature.",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-13",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "Capacità del **condensatore piano**?",
+  "risposta": "$$C = \\dfrac{\\varepsilon_0 A}{d}$$",
+  "perche": "Armature grandi e vicine: più capacità. Ogni capacità è sempre $\\varepsilon_0$ per una lunghezza.",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-14",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Condensatore piano: raddoppi l'**area** e raddoppi la **distanza**. La capacità…",
+  "opzioni": [
+   "Raddoppia",
+   "Si dimezza",
+   "Resta uguale"
+  ],
+  "giusta": 2,
+  "risposta": "**Resta uguale.**",
+  "perche": "$C = \\varepsilon_0A/d$: raddoppiano sia il numeratore sia il denominatore.",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-15",
+  "tipo": "gira",
+  "cat": "Teoria",
+  "domanda": "Quali sono le **tre mosse** per trovare la capacità di qualunque condensatore?",
+  "risposta": "**Gauss** dà $E$, l'**integrale** di $E$ dà $V$, poi $C = q/V$.",
+  "perche": "La carica $q$ si semplifica sempre: resta solo la geometria. Se non sparisce, c'è un errore.",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-16",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Condensatore **cilindrico**: come dipende il campo dalla distanza $r$ dall'asse, fra le armature?",
+  "opzioni": [
+   "Come $1/r$",
+   "Come $1/r^2$",
+   "È uniforme"
+  ],
+  "giusta": 0,
+  "risposta": "Come $1/r$.",
+  "perche": "La gaussiana è un cilindro e la sua area cresce come $r$. Per questo nella capacità compare $\\ln(R_2/R_1)$.",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-17",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Sfera metallica carica dentro un guscio metallico **neutro**, isolato e concentrico. Quale grafico è $E(r)$?",
+  "opzioni": [
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 88\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M26 70H290\" class=\"i\" marker-end=\"url(#fi)\"/><path d=\"M26 70V8\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"286\" y=\"84\" text-anchor=\"end\" class=\"tm\">r</text><text x=\"33\" y=\"14\" class=\"tm\">E</text><path d=\"M26.0 70.0 L27.0 70.0 L27.9 70.0 L28.9 70.0 L29.9 70.0 L30.9 70.0 L31.8 70.0 L32.8 70.0 L33.8 70.0 L34.8 70.0 L35.7 70.0 L36.7 70.0 L37.7 70.0 L38.7 70.0 L39.6 70.0 L40.6 70.0 L41.6 70.0 L42.6 70.0 L43.5 70.0 L44.5 70.0 L45.5 70.0 L46.4 70.0 L47.4 70.0 L48.4 70.0 L49.4 70.0 L50.3 70.0 L51.3 70.0 L52.3 70.0 L53.3 70.0 L54.2 70.0 L55.2 70.0 L56.2 70.0 L57.2 70.0 L58.1 70.0 L59.1 70.0 L60.1 70.0 L61.1 70.0 L62.0 70.0 L63.0 70.0 L64.0 70.0 L64.9 70.0 L65.9 70.0 L66.9 70.0 L67.9 70.0 L68.8 70.0 L69.8 70.0 L70.8 70.0 L71.8 70.0 L72.7 70.0 L73.7 70.0 L74.7 70.0 L75.7 70.0 L76.6 70.0 L77.6 70.0 L78.6 70.0 L79.6 70.0 L80.5 70.0 L81.5 70.0 L82.5 70.0 L83.4 70.0 L84.4 70.0\" class=\"p\"/><path d=\"M84.5 19.2 L87.7 24.3 L90.9 28.7 L94.1 32.4 L97.2 35.7 L100.4 38.6 L103.6 41.1 L106.8 43.3 L110.0 45.3 L113.2 47.1 L116.3 48.7 L119.5 50.1 L122.7 51.4 L125.9 52.6 L129.1 53.6 L132.3 54.6 L135.5 55.5 L138.6 56.3 L141.8 57.0 L145.0 57.7 L148.2 58.3 L151.4 58.9 L154.6 59.5 L157.8 60.0 L160.9 60.4 L164.1 60.9 L167.3 61.3 L170.5 61.7 L173.7 62.0 L176.9 62.4 L180.1 62.7 L183.2 63.0 L186.4 63.2 L189.6 63.5 L192.8 63.7 L196.0 64.0 L199.2 64.2 L202.3 64.4 L205.5 64.6 L208.7 64.8 L211.9 65.0 L215.1 65.1 L218.3 65.3 L221.5 65.4 L224.6 65.6 L227.8 65.7 L231.0 65.9 L234.2 66.0 L237.4 66.1 L240.6 66.2 L243.8 66.3 L246.9 66.4 L250.1 66.5 L253.3 66.6 L256.5 66.7 L259.7 66.8 L262.9 66.9 L266.0 67.0 L269.2 67.1 L272.4 67.1 L275.6 67.2\" class=\"p\"/></svg>",
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 88\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M26 70H290\" class=\"i\" marker-end=\"url(#fi)\"/><path d=\"M26 70V8\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"286\" y=\"84\" text-anchor=\"end\" class=\"tm\">r</text><text x=\"33\" y=\"14\" class=\"tm\">E</text><path d=\"M26.0 70.0 L27.0 70.0 L27.9 70.0 L28.9 70.0 L29.9 70.0 L30.9 70.0 L31.8 70.0 L32.8 70.0 L33.8 70.0 L34.8 70.0 L35.7 70.0 L36.7 70.0 L37.7 70.0 L38.7 70.0 L39.6 70.0 L40.6 70.0 L41.6 70.0 L42.6 70.0 L43.5 70.0 L44.5 70.0 L45.5 70.0 L46.4 70.0 L47.4 70.0 L48.4 70.0 L49.4 70.0 L50.3 70.0 L51.3 70.0 L52.3 70.0 L53.3 70.0 L54.2 70.0 L55.2 70.0 L56.2 70.0 L57.2 70.0 L58.1 70.0 L59.1 70.0 L60.1 70.0 L61.1 70.0 L62.0 70.0 L63.0 70.0 L64.0 70.0 L64.9 70.0 L65.9 70.0 L66.9 70.0 L67.9 70.0 L68.8 70.0 L69.8 70.0 L70.8 70.0 L71.8 70.0 L72.7 70.0 L73.7 70.0 L74.7 70.0 L75.7 70.0 L76.6 70.0 L77.6 70.0 L78.6 70.0 L79.6 70.0 L80.5 70.0 L81.5 70.0 L82.5 70.0 L83.4 70.0 L84.4 70.0\" class=\"p\"/><path d=\"M84.5 19.2 L85.3 20.6 L86.2 22.0 L87.0 23.3 L87.9 24.6 L88.7 25.8 L89.6 26.9 L90.4 28.1 L91.3 29.1 L92.1 30.2 L93.0 31.2 L93.8 32.1 L94.6 33.1 L95.5 34.0 L96.3 34.8 L97.2 35.7 L98.0 36.5 L98.9 37.2 L99.7 38.0 L100.6 38.7 L101.4 39.4 L102.2 40.1 L103.1 40.7 L103.9 41.4 L104.8 42.0 L105.6 42.6 L106.5 43.1 L107.3 43.7 L108.2 44.2 L109.0 44.7 L109.8 45.3 L110.7 45.7 L111.5 46.2 L112.4 46.7 L113.2 47.1 L114.1 47.6 L114.9 48.0 L115.8 48.4 L116.6 48.8 L117.5 49.2 L118.3 49.6 L119.1 49.9 L120.0 50.3 L120.8 50.7 L121.7 51.0 L122.5 51.3 L123.4 51.6 L124.2 52.0 L125.1 52.3 L125.9 52.6 L126.7 52.9 L127.6 53.1 L128.4 53.4 L129.3 53.7 L130.1 54.0 L131.0 54.2 L131.8 54.5 L132.7 54.7 L133.5 54.9 L134.4 55.2 L135.2 55.4\" class=\"p\"/><path d=\"M135.3 70.0 L135.9 70.0 L136.6 70.0 L137.2 70.0 L137.9 70.0 L138.5 70.0 L139.2 70.0 L139.8 70.0 L140.5 70.0 L141.1 70.0 L141.8 70.0 L142.4 70.0 L143.0 70.0 L143.7 70.0 L144.3 70.0 L145.0 70.0 L145.6 70.0 L146.3 70.0 L146.9 70.0 L147.6 70.0 L148.2 70.0 L148.9 70.0 L149.5 70.0 L150.2 70.0 L150.8 70.0 L151.5 70.0 L152.1 70.0 L152.8 70.0 L153.4 70.0 L154.1 70.0 L154.7 70.0 L155.3 70.0 L156.0 70.0 L156.6 70.0 L157.3 70.0 L157.9 70.0 L158.6 70.0 L159.2 70.0 L159.9 70.0 L160.5 70.0 L161.2 70.0 L161.8 70.0 L162.5 70.0 L163.1 70.0 L163.8 70.0 L164.4 70.0 L165.1 70.0 L165.7 70.0 L166.4 70.0 L167.0 70.0 L167.6 70.0 L168.3 70.0 L168.9 70.0 L169.6 70.0 L170.2 70.0 L170.9 70.0 L171.5 70.0 L172.2 70.0 L172.8 70.0 L173.5 70.0 L174.1 70.0\" class=\"p\"/><path d=\"M174.2 62.1 L175.9 62.3 L177.6 62.4 L179.3 62.6 L181.0 62.8 L182.7 62.9 L184.3 63.1 L186.0 63.2 L187.7 63.3 L189.4 63.5 L191.1 63.6 L192.8 63.7 L194.5 63.9 L196.2 64.0 L197.9 64.1 L199.6 64.2 L201.2 64.3 L202.9 64.4 L204.6 64.5 L206.3 64.6 L208.0 64.7 L209.7 64.8 L211.4 64.9 L213.1 65.0 L214.8 65.1 L216.4 65.2 L218.1 65.3 L219.8 65.4 L221.5 65.4 L223.2 65.5 L224.9 65.6 L226.6 65.7 L228.3 65.7 L230.0 65.8 L231.7 65.9 L233.3 66.0 L235.0 66.0 L236.7 66.1 L238.4 66.1 L240.1 66.2 L241.8 66.3 L243.5 66.3 L245.2 66.4 L246.9 66.4 L248.6 66.5 L250.2 66.5 L251.9 66.6 L253.6 66.6 L255.3 66.7 L257.0 66.7 L258.7 66.8 L260.4 66.8 L262.1 66.9 L263.8 66.9 L265.5 67.0 L267.1 67.0 L268.8 67.0 L270.5 67.1 L272.2 67.1 L273.9 67.2 L275.6 67.2\" class=\"p\"/></svg>",
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 88\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M26 70H290\" class=\"i\" marker-end=\"url(#fi)\"/><path d=\"M26 70V8\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"286\" y=\"84\" text-anchor=\"end\" class=\"tm\">r</text><text x=\"33\" y=\"14\" class=\"tm\">E</text><path d=\"M26.0 70.0 L27.0 70.0 L27.9 70.0 L28.9 70.0 L29.9 70.0 L30.9 70.0 L31.8 70.0 L32.8 70.0 L33.8 70.0 L34.8 70.0 L35.7 70.0 L36.7 70.0 L37.7 70.0 L38.7 70.0 L39.6 70.0 L40.6 70.0 L41.6 70.0 L42.6 70.0 L43.5 70.0 L44.5 70.0 L45.5 70.0 L46.4 70.0 L47.4 70.0 L48.4 70.0 L49.4 70.0 L50.3 70.0 L51.3 70.0 L52.3 70.0 L53.3 70.0 L54.2 70.0 L55.2 70.0 L56.2 70.0 L57.2 70.0 L58.1 70.0 L59.1 70.0 L60.1 70.0 L61.1 70.0 L62.0 70.0 L63.0 70.0 L64.0 70.0 L64.9 70.0 L65.9 70.0 L66.9 70.0 L67.9 70.0 L68.8 70.0 L69.8 70.0 L70.8 70.0 L71.8 70.0 L72.7 70.0 L73.7 70.0 L74.7 70.0 L75.7 70.0 L76.6 70.0 L77.6 70.0 L78.6 70.0 L79.6 70.0 L80.5 70.0 L81.5 70.0 L82.5 70.0 L83.4 70.0 L84.4 70.0\" class=\"p\"/><path d=\"M84.5 19.2 L85.3 20.6 L86.2 22.0 L87.0 23.3 L87.9 24.6 L88.7 25.8 L89.6 26.9 L90.4 28.1 L91.3 29.1 L92.1 30.2 L93.0 31.2 L93.8 32.1 L94.6 33.1 L95.5 34.0 L96.3 34.8 L97.2 35.7 L98.0 36.5 L98.9 37.2 L99.7 38.0 L100.6 38.7 L101.4 39.4 L102.2 40.1 L103.1 40.7 L103.9 41.4 L104.8 42.0 L105.6 42.6 L106.5 43.1 L107.3 43.7 L108.2 44.2 L109.0 44.7 L109.8 45.3 L110.7 45.7 L111.5 46.2 L112.4 46.7 L113.2 47.1 L114.1 47.6 L114.9 48.0 L115.8 48.4 L116.6 48.8 L117.5 49.2 L118.3 49.6 L119.1 49.9 L120.0 50.3 L120.8 50.7 L121.7 51.0 L122.5 51.3 L123.4 51.6 L124.2 52.0 L125.1 52.3 L125.9 52.6 L126.7 52.9 L127.6 53.1 L128.4 53.4 L129.3 53.7 L130.1 54.0 L131.0 54.2 L131.8 54.5 L132.7 54.7 L133.5 54.9 L134.4 55.2 L135.2 55.4\" class=\"p\"/><path d=\"M135.3 70.0 L137.6 70.0 L140.0 70.0 L142.3 70.0 L144.6 70.0 L147.0 70.0 L149.3 70.0 L151.6 70.0 L154.0 70.0 L156.3 70.0 L158.7 70.0 L161.0 70.0 L163.3 70.0 L165.7 70.0 L168.0 70.0 L170.4 70.0 L172.7 70.0 L175.0 70.0 L177.4 70.0 L179.7 70.0 L182.1 70.0 L184.4 70.0 L186.7 70.0 L189.1 70.0 L191.4 70.0 L193.7 70.0 L196.1 70.0 L198.4 70.0 L200.8 70.0 L203.1 70.0 L205.4 70.0 L207.8 70.0 L210.1 70.0 L212.5 70.0 L214.8 70.0 L217.1 70.0 L219.5 70.0 L221.8 70.0 L224.1 70.0 L226.5 70.0 L228.8 70.0 L231.2 70.0 L233.5 70.0 L235.8 70.0 L238.2 70.0 L240.5 70.0 L242.9 70.0 L245.2 70.0 L247.5 70.0 L249.9 70.0 L252.2 70.0 L254.6 70.0 L256.9 70.0 L259.2 70.0 L261.6 70.0 L263.9 70.0 L266.2 70.0 L268.6 70.0 L270.9 70.0 L273.3 70.0 L275.6 70.0\" class=\"p\"/></svg>"
+  ],
+  "giusta": 1,
+  "risposta": "Campo zero nei **due metalli**, $1/r^2$ negli spazi vuoti.",
+  "perche": "Fuori dal guscio il campo riprende come se il guscio non ci fosse: la carica racchiusa è ancora quella della sfera.",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-18",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Una sfera metallica carica sta dentro un guscio metallico. Colleghi il guscio a **terra**: che cosa cambia?",
+  "opzioni": [
+   "Sparisce il campo tra sfera e guscio",
+   "Sparisce il campo fuori dal guscio",
+   "Non cambia niente"
+  ],
+  "giusta": 1,
+  "risposta": "Sparisce il campo **fuori**.",
+  "perche": "La carica della faccia esterna se ne va a terra. Quella interna resta, trattenuta dalla sfera: lì dentro il campo non cambia.",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-19",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "**Energia** di un condensatore carico?",
+  "risposta": "$$U = \\tfrac12 QV = \\tfrac12 CV^2 = \\tfrac12\\dfrac{Q^2}{C}$$",
+  "perche": "Il $\\tfrac12$ c'è perché mentre carichi la tensione cresce da $0$ a $V$: in media vale la metà.",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-20",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "**Densità di energia** del campo elettrico nel vuoto?",
+  "risposta": "$$w = \\tfrac12\\,\\varepsilon_0 E^2$$",
+  "perche": "L'energia abita dove c'è campo. Sommando $w$ su tutto il volume ritrovi $\\tfrac12Q^2/C$.",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-21",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Due condensatori scarichi collegati in **serie** e poi caricati. Che cosa hanno per forza uguale?",
+  "opzioni": [
+   "La tensione",
+   "La carica",
+   "L'energia"
+  ],
+  "giusta": 1,
+  "risposta": "La **carica**.",
+  "perche": "Le armature centrali sono isolate dal resto: quanto esce da una va sull'altra. In parallelo invece è uguale la tensione.",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-22",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Due condensatori in **serie**, uno più piccolo dell'altro. Quale prende più tensione?",
+  "opzioni": [
+   "Il più piccolo",
+   "Il più grande",
+   "Si dividono a metà"
+  ],
+  "giusta": 0,
+  "risposta": "Il **più piccolo**.",
+  "perche": "La carica è la stessa e $V = Q/C$: con $C$ piccola la tensione è grande.",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-23",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "Armature che si spostano, dielettrici che entrano. Qual è la **prima domanda** da farti?",
+  "risposta": "Il generatore è **attaccato** o **staccato**?",
+  "perche": "Attaccato: resta costante $V$. Staccato: resta costante $Q$. Da qui discende tutto il resto.",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-24",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Condensatore piano con generatore **staccato**: raddoppi la distanza. Il campo fra le armature…",
+  "opzioni": [
+   "Si dimezza",
+   "Resta uguale",
+   "Raddoppia"
+  ],
+  "giusta": 1,
+  "risposta": "**Resta uguale.**",
+  "perche": "La carica non può andarsene, quindi $E = \\sigma/\\varepsilon_0$ non cambia. Raddoppiano la tensione $V = Ed$ e l'energia.",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-25",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Condensatore piano con generatore **attaccato**: raddoppi la distanza. La sua energia…",
+  "opzioni": [
+   "Si dimezza",
+   "Resta uguale",
+   "Raddoppia"
+  ],
+  "giusta": 0,
+  "risposta": "**Si dimezza.**",
+  "perche": "$V$ è fissa e $C$ si dimezza, quindi $U = \\tfrac12CV^2$ si dimezza. Parte della carica torna al generatore.",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-26",
+  "tipo": "vf",
+  "cat": "Vero o falso",
+  "domanda": "Colleghi un condensatore carico a uno scarico: si conservano sia la **carica** sia l'**energia**.",
+  "vero": false,
+  "risposta": "**Falso.** Si conserva solo la carica.",
+  "perche": "La stessa carica si sparge su una capacità più grande e $U = Q^2/2C$ cala. L'energia mancante si dissipa nei fili.",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-27",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "Due condensatori carichi vengono collegati al contrario, **+ con −**. Quanta carica resta in tutto?",
+  "risposta": "La **differenza**: $|q_1| - |q_2|$.",
+  "perche": "Le cariche opposte si neutralizzano in parte. Poi quella rimasta si divide fino ad avere la stessa tensione.",
+  "mappa": "MT05"
+ },
+ {
+  "id": "MT05-28",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Un condensatore carico e isolato: le sue armature…",
+  "opzioni": [
+   "Si attraggono",
+   "Si respingono",
+   "Non sentono forze"
+  ],
+  "giusta": 0,
+  "risposta": "**Si attraggono.**",
+  "perche": "Hanno cariche opposte. Con l'energia: $U = Q^2d/2\\varepsilon_0A$ cresce con $d$, e il sistema va da solo verso l'energia minore.",
+  "mappa": "MT05"
+ }
+]

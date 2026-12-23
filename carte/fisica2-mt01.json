@@ -1,0 +1,195 @@
+[
+ {
+  "id": "MT01-01",
+  "tipo": "gira",
+  "cat": "Teoria",
+  "domanda": "Quali sono le due proprietà fondamentali della **carica elettrica**?",
+  "risposta": "Si **conserva** e è **quantizzata**.",
+  "perche": "In un sistema isolato la somma algebrica delle cariche non cambia mai. Ogni carica è un multiplo di $e = 1{,}6\\cdot10^{-19}\\,\\text{C}$.",
+  "mappa": "MT01"
+ },
+ {
+  "id": "MT01-02",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "Una bacchetta carica attira un pezzetto di carta **neutro**. Perché, se la carta è neutra?",
+  "risposta": "La carta si **polarizza**: le cariche opposte alla bacchetta le si avvicinano.",
+  "perche": "La forza va come $1/r^2$: le cariche vicine (attratte) pesano più di quelle lontane (respinte), quindi vince l'attrazione.",
+  "mappa": "MT01"
+ },
+ {
+  "id": "MT01-03",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Avvicini una bacchetta **positiva** a una sfera metallica collegata a terra, poi stacchi il filo con la bacchetta ancora vicina. Che carica resta sulla sfera?",
+  "opzioni": [
+   "Positiva",
+   "Negativa",
+   "Nessuna"
+  ],
+  "giusta": 1,
+  "risposta": "Resta carica **negativa**.",
+  "perche": "Le cariche negative restano attirate vicino alla bacchetta; le positive, respinte, scappano a terra. Staccato il filo, non possono più tornare.",
+  "mappa": "MT01"
+ },
+ {
+  "id": "MT01-04",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "Come si scrive la **legge di Coulomb** in forma vettoriale (forza su $q_1$)?",
+  "risposta": "$$\\vec F_{12} = \\dfrac{q_1 q_2}{4\\pi\\varepsilon_0\\, r_{12}^2}\\,\\hat r_{12}$$",
+  "perche": "È diretta lungo la congiungente, da $q_2$ verso $q_1$: con cariche dello stesso segno $q_1$ viene spinta via.",
+  "mappa": "MT01"
+ },
+ {
+  "id": "MT01-05",
+  "tipo": "vf",
+  "cat": "Vero o falso",
+  "domanda": "Con più cariche, la forza totale su una di esse si trova sommando i **moduli** delle forze.",
+  "vero": false,
+  "risposta": "**Falso.** Si sommano i **vettori**, componente per componente.",
+  "perche": "È il principio di sovrapposizione: ogni coppia agisce come se le altre non ci fossero, ma le forze hanno direzioni diverse.",
+  "mappa": "MT01"
+ },
+ {
+  "id": "MT01-06",
+  "tipo": "gira",
+  "cat": "Teoria",
+  "domanda": "Perché per definire il campo serve una carica di prova **piccola** e **positiva**?",
+  "risposta": "Piccola per non spostare le cariche sorgenti; positiva per convenzione sul verso.",
+  "perche": "Così $\\vec E = \\vec F/q_0$ è una proprietà del punto dello spazio e non dipende dalla carica di prova.",
+  "mappa": "MT01"
+ },
+ {
+  "id": "MT01-07",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Tre cariche **uguali** ai vertici di un triangolo equilatero. Quanto vale il campo nel **baricentro**?",
+  "opzioni": [
+   "$0$",
+   "$\\dfrac{3q}{4\\pi\\varepsilon_0 d^2}$",
+   "$\\dfrac{q}{4\\pi\\varepsilon_0 d^2}$"
+  ],
+  "giusta": 0,
+  "risposta": "$$\\vec E = 0$$",
+  "perche": "Tre vettori uguali a 120° uno dall'altro: per simmetria si annullano.",
+  "mappa": "MT01"
+ },
+ {
+  "id": "MT01-08",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "Cariche $+4q$ e $-q$ a distanza $d$. Il punto con campo **nullo** è tra le due o fuori? Da che parte?",
+  "risposta": "**Fuori**, dalla parte della carica più piccola ($-q$).",
+  "perche": "Tra le due i campi hanno lo stesso verso e si sommano. Dalla parte di $+4q$ vincerebbe sempre lei: è più grande **e** più vicina. Solo oltre $-q$ i due possono pareggiarsi.",
+  "mappa": "MT01"
+ },
+ {
+  "id": "MT01-09",
+  "tipo": "gira",
+  "cat": "Teoria",
+  "domanda": "Che cosa ti dicono le **linee di forza** sul campo?",
+  "risposta": "La **direzione** (tangente) e l'**intensità** (quanto sono fitte).",
+  "perche": "Il modulo di $E$ è proporzionale al numero di linee per unità di superficie. Escono dalle cariche $+$ ed entrano nelle $-$.",
+  "mappa": "MT01"
+ },
+ {
+  "id": "MT01-10",
+  "tipo": "vf",
+  "cat": "Vero o falso",
+  "domanda": "Due linee di forza possono **incrociarsi**.",
+  "vero": false,
+  "risposta": "**Falso.**",
+  "perche": "In ogni punto il campo ha una sola direzione: se due linee si incrociassero, lì ce ne sarebbero due.",
+  "mappa": "MT01"
+ },
+ {
+  "id": "MT01-11",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "Che cos'è $dq$ per una distribuzione **lineare**, **superficiale** e **di volume**?",
+  "risposta": "$$dq = \\lambda\\,dl \\qquad dq = \\sigma\\,dA \\qquad dq = \\rho\\,d\\tau$$",
+  "perche": "Il pezzetto di carica è sempre «densità × pezzetto di dimensione giusta». Poi si integra.",
+  "mappa": "MT01"
+ },
+ {
+  "id": "MT01-12",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "Campo di un **filo infinito** con densità $\\lambda$, a distanza $r$?",
+  "risposta": "$$E = \\dfrac{\\lambda}{2\\pi\\varepsilon_0\\, r}$$",
+  "perche": "Cala come $1/r$, non come $1/r^2$: le linee escono a raggiera solo nel piano perpendicolare al filo, quindi si diradano in una direzione sola.",
+  "mappa": "MT01"
+ },
+ {
+  "id": "MT01-13",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "Filo **finito** con $\\lambda$ uniforme: che campo vedi molto **vicino** al filo? E molto **lontano**?",
+  "risposta": "Vicino come un filo infinito, $\\dfrac{\\lambda}{2\\pi\\varepsilon_0 d}$; lontano come una carica puntiforme, $\\dfrac{Q}{4\\pi\\varepsilon_0 d^2}$.",
+  "perche": "Da vicino le estremità sono lontanissime e il filo «sembra infinito». Da lontano ogni distribuzione finita sembra un punto.",
+  "mappa": "MT01"
+ },
+ {
+  "id": "MT01-14",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "Filo finito, punto sul suo **prolungamento**: perché qui puoi sommare direttamente i moduli dei $dE$?",
+  "risposta": "Perché tutti i $dE$ hanno la **stessa direzione**: lungo il filo.",
+  "perche": "Niente componenti da scomporre: l'integrale è una somma di numeri. Fuori dal prolungamento invece servono le componenti.",
+  "mappa": "MT01"
+ },
+ {
+  "id": "MT01-15",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "**Anello** carico, punto sul suo asse: quale componente del campo sopravvive, e perché?",
+  "risposta": "Solo quella **lungo l'asse**.",
+  "perche": "Due pezzetti opposti dell'anello danno componenti perpendicolari uguali e contrarie, che si annullano.",
+  "dr": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 130\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><ellipse cx=\"70\" cy=\"65\" rx=\"15\" ry=\"46\" class=\"p\"/><path d=\"M20 65H290\" class=\"m\"/><circle cx=\"70\" cy=\"19\" r=\"4\" class=\"pf\"/><circle cx=\"70\" cy=\"111\" r=\"4\" class=\"pf\"/><circle cx=\"170\" cy=\"65\" r=\"3.5\" class=\"if\"/><text x=\"160\" y=\"56\" text-anchor=\"end\">P</text><path d=\"M170 65L232 41\" class=\"a\" marker-end=\"url(#fa)\"/><path d=\"M170 65L232 89\" class=\"a\" marker-end=\"url(#fa)\"/><path d=\"M240 30V100\" class=\"m\"/><path d=\"M170 65H262\" class=\"i\" style=\"stroke-width:2.6\" marker-end=\"url(#fi)\"/><text x=\"240\" y=\"20\" text-anchor=\"middle\" class=\"ta\">⊥ si annullano</text><text x=\"170\" y=\"124\" text-anchor=\"middle\" class=\"tm\">resta solo la parte lungo l'asse</text></svg>",
+  "mappa": "MT01"
+ },
+ {
+  "id": "MT01-16",
+  "tipo": "vf",
+  "cat": "Vero o falso",
+  "domanda": "Nel **centro** di un anello carico uniformemente il campo è nullo.",
+  "vero": true,
+  "risposta": "**Vero.** $E = 0$ nel centro.",
+  "perche": "Ogni pezzetto ha il suo opposto dall'altra parte, alla stessa distanza: i due contributi si annullano. Il potenziale invece lì non è zero.",
+  "mappa": "MT01"
+ },
+ {
+  "id": "MT01-17",
+  "tipo": "scelta",
+  "cat": "Scegli il grafico",
+  "domanda": "Quale grafico è il campo $E(z)$ sull'**asse di un anello** carico, partendo dal centro?",
+  "opzioni": [
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 88\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M26 70H290\" class=\"i\" marker-end=\"url(#fi)\"/><path d=\"M26 70V8\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"286\" y=\"84\" text-anchor=\"end\" class=\"tm\">z</text><text x=\"33\" y=\"14\" class=\"tm\">E</text><path d=\"M35.4 18.0 L39.4 18.0 L43.4 18.0 L47.4 18.0 L51.4 18.0 L55.4 26.0 L59.4 35.9 L63.4 42.8 L67.4 47.8 L71.4 51.6 L75.4 54.4 L79.4 56.7 L83.4 58.5 L87.4 59.9 L91.4 61.1 L95.4 62.1 L99.4 63.0 L103.4 63.7 L107.4 64.3 L111.4 64.8 L115.4 65.3 L119.4 65.7 L123.4 66.0 L127.5 66.3 L131.5 66.6 L135.5 66.8 L139.5 67.1 L143.5 67.2 L147.5 67.4 L151.5 67.6 L155.5 67.7 L159.5 67.9 L163.5 68.0 L167.5 68.1 L171.5 68.2 L175.5 68.3 L179.5 68.4 L183.5 68.5 L187.5 68.5 L191.5 68.6 L195.5 68.7 L199.5 68.7 L203.5 68.8 L207.5 68.8 L211.5 68.9 L215.5 68.9 L219.5 69.0 L223.5 69.0 L227.6 69.1 L231.6 69.1 L235.6 69.1 L239.6 69.2 L243.6 69.2 L247.6 69.2 L251.6 69.3 L255.6 69.3 L259.6 69.3 L263.6 69.3 L267.6 69.3 L271.6 69.4 L275.6 69.4\" class=\"p\"/></svg>",
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 88\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M26 70H290\" class=\"i\" marker-end=\"url(#fi)\"/><path d=\"M26 70V8\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"286\" y=\"84\" text-anchor=\"end\" class=\"tm\">z</text><text x=\"33\" y=\"14\" class=\"tm\">E</text><path d=\"M26.0 37.8 L30.2 37.8 L34.3 37.8 L38.5 37.8 L42.6 37.8 L46.8 37.8 L51.0 37.8 L55.1 37.8 L59.3 37.8 L63.4 37.8 L67.6 37.8 L71.8 37.8 L75.9 37.8 L80.1 37.8 L84.2 37.8 L88.4 37.8 L92.6 37.8 L96.7 37.8 L100.9 37.8 L105.0 37.8 L109.2 37.8 L113.4 37.8 L117.5 37.8 L121.7 39.1 L125.8 41.7 L130.0 43.9 L134.2 45.9 L138.3 47.6 L142.5 49.2 L146.6 50.6 L150.8 51.9 L155.0 53.0 L159.1 54.1 L163.3 55.0 L167.4 55.9 L171.6 56.7 L175.8 57.4 L179.9 58.1 L184.1 58.7 L188.2 59.3 L192.4 59.8 L196.6 60.3 L200.7 60.7 L204.9 61.2 L209.0 61.6 L213.2 61.9 L217.4 62.3 L221.5 62.6 L225.7 62.9 L229.8 63.2 L234.0 63.5 L238.2 63.7 L242.3 64.0 L246.5 64.2 L250.6 64.4 L254.8 64.6 L259.0 64.8 L263.1 65.0 L267.3 65.1 L271.4 65.3 L275.6 65.5\" class=\"p\"/></svg>",
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 88\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M26 70H290\" class=\"i\" marker-end=\"url(#fi)\"/><path d=\"M26 70V8\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"286\" y=\"84\" text-anchor=\"end\" class=\"tm\">z</text><text x=\"33\" y=\"14\" class=\"tm\">E</text><path d=\"M26.0 70.0 L30.2 65.4 L34.3 60.9 L38.5 56.5 L42.6 52.3 L46.8 48.2 L51.0 44.4 L55.1 40.8 L59.3 37.5 L63.4 34.5 L67.6 31.8 L71.8 29.5 L75.9 27.4 L80.1 25.6 L84.2 24.2 L88.4 23.0 L92.6 22.1 L96.7 21.4 L100.9 20.9 L105.0 20.7 L109.2 20.6 L113.4 20.7 L117.5 21.0 L121.7 21.3 L125.8 21.8 L130.0 22.4 L134.2 23.0 L138.3 23.8 L142.5 24.5 L146.6 25.4 L150.8 26.2 L155.0 27.1 L159.1 28.0 L163.3 28.9 L167.4 29.8 L171.6 30.8 L175.8 31.7 L179.9 32.6 L184.1 33.5 L188.2 34.4 L192.4 35.3 L196.6 36.1 L200.7 37.0 L204.9 37.8 L209.0 38.6 L213.2 39.4 L217.4 40.2 L221.5 41.0 L225.7 41.7 L229.8 42.4 L234.0 43.1 L238.2 43.8 L242.3 44.5 L246.5 45.1 L250.6 45.7 L254.8 46.3 L259.0 46.9 L263.1 47.5 L267.3 48.0 L271.4 48.6 L275.6 49.1\" class=\"p\"/></svg>"
+  ],
+  "giusta": 2,
+  "risposta": "Parte da **zero** nel centro, sale a un massimo e poi cala come $1/z^2$.",
+  "perche": "Nel centro i contributi si annullano; lontano l'anello è come una carica puntiforme. In mezzo c'è per forza un massimo (in $z = R/\\sqrt2$).",
+  "mappa": "MT01"
+ },
+ {
+  "id": "MT01-18",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "**Disco** carico con $\\sigma$: che cosa diventa il campo sull'asse se $R \\to \\infty$? E molto lontano?",
+  "risposta": "Con $R\\to\\infty$ diventa $\\dfrac{\\sigma}{2\\varepsilon_0}$ (piano infinito); lontano $\\dfrac{Q}{4\\pi\\varepsilon_0 z^2}$.",
+  "perche": "Il disco è una somma di anelli: allargandolo all'infinito diventa un piano; visto da lontano, un punto.",
+  "mappa": "MT01"
+ },
+ {
+  "id": "MT01-19",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "Semicerchio con $+\\lambda$ sulla metà superiore e $-\\lambda$ su quella inferiore: com'è il campo nel **centro**?",
+  "risposta": "È diretto **lungo il diametro**, dalla parte $+$ verso la parte $-$.",
+  "perche": "Per ogni pezzetto $+$ c'è un pezzetto $-$ simmetrico: le componenti perpendicolari al diametro si annullano, quelle lungo il diametro si sommano.",
+  "mappa": "MT01"
+ }
+]

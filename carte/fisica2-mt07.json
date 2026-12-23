@@ -1,0 +1,368 @@
+[
+ {
+  "id": "MT07-01",
+  "tipo": "gira",
+  "cat": "Teoria",
+  "domanda": "Colleghi con un filo due conduttori a potenziale diverso. **Quando** smette di passare corrente?",
+  "risposta": "Quando arrivano allo **stesso potenziale**.",
+  "perche": "Allora il campo nel filo è zero e niente spinge più le cariche. Dura pochissimo: per una corrente che continua serve un generatore.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-02",
+  "tipo": "vf",
+  "cat": "Vero o falso",
+  "domanda": "La forza elettromotrice è una **forza**.",
+  "vero": false,
+  "risposta": "**Falso.** È una **tensione**: si misura in volt.",
+  "perche": "È il lavoro per unità di carica che il generatore fa per riportare le cariche da un polo all'altro.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-03",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "Che cos'è la **corrente** attraverso una superficie?",
+  "risposta": "La carica che la attraversa nell'unità di tempo: $I = \\dfrac{dq}{dt}$",
+  "perche": "È uno scalare, in ampere. Non dice in che direzione vanno le cariche: per quello c'è $\\vec J$.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-04",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "Come si scrive la **densità di corrente** $\\vec J$?",
+  "risposta": "$$\\vec J = nq\\,\\langle\\vec v\\rangle$$",
+  "perche": "Quante cariche per metro cubo, quanta carica ciascuna, quanto veloci. La corrente è il flusso di $\\vec J$ attraverso la sezione.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-05",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Un filo si **restringe** a metà sezione, in regime stazionario. Nella strozzatura…",
+  "opzioni": [
+   "Raddoppia la corrente",
+   "Raddoppia $|\\vec J|$",
+   "Non cambia niente"
+  ],
+  "giusta": 1,
+  "risposta": "Raddoppia $|\\vec J|$, la corrente **resta uguale**.",
+  "perche": "In regime stazionario ogni sezione è attraversata dalla stessa $I$. Con metà area le cariche vanno più veloci.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-06",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "In un metallo si muovono gli **elettroni**. Rispetto alla loro velocità, $\\vec J$ ha…",
+  "opzioni": [
+   "Lo stesso verso",
+   "Verso opposto",
+   "Direzione perpendicolare"
+  ],
+  "giusta": 1,
+  "risposta": "**Verso opposto.**",
+  "perche": "In $\\vec J = nq\\vec v$ la carica entra con il suo segno, e per gli elettroni è negativa.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-07",
+  "tipo": "vf",
+  "cat": "Vero o falso",
+  "domanda": "La velocità di deriva è la velocità con cui gli elettroni **corrono** nel metallo.",
+  "vero": false,
+  "risposta": "**Falso.** È la **media vettoriale** delle loro velocità.",
+  "perche": "Gli elettroni corrono velocissimi ma a caso, e senza campo la media è zero. Con il campo resta una deriva lentissima.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-08",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "**Conservazione della carica** in forma locale?",
+  "risposta": "$$\\nabla\\cdot\\vec J = -\\dfrac{\\partial\\rho}{\\partial t}$$",
+  "perche": "Se da un punto esce corrente, lì la carica sta calando. Come una stanza che si svuota.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-09",
+  "tipo": "gira",
+  "cat": "Teoria",
+  "domanda": "Che cosa vuol dire corrente **stazionaria**?",
+  "risposta": "In ogni istante passa la **stessa** corrente in **ogni** sezione.",
+  "perche": "La carica non si accumula da nessuna parte: $\\nabla\\cdot\\vec J = 0$ e le linee di $\\vec J$ sono chiuse. È più di «corrente costante».",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-10",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "**Seconda legge di Ohm**: da che cosa dipende la resistenza di un filo?",
+  "risposta": "$$R = \\rho_R\\,\\dfrac{l}{A}$$",
+  "perche": "Più lungo: più ostacoli. Più largo: più spazio per passare. $\\rho_R$ dipende solo da materiale e temperatura.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-11",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Raddoppi il **diametro** di un filo, a parità di lunghezza. La resistenza diventa…",
+  "opzioni": [
+   "La metà",
+   "Un quarto",
+   "Il doppio"
+  ],
+  "giusta": 1,
+  "risposta": "**Un quarto.**",
+  "perche": "L'area va con il quadrato del diametro: diventa 4 volte più grande, e $R$ è inversamente proporzionale ad $A$.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-12",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Scaldi un filo di **metallo**. La sua resistività…",
+  "opzioni": [
+   "Cresce",
+   "Cala",
+   "Non cambia"
+  ],
+  "giusta": 0,
+  "risposta": "**Cresce**, in modo lineare con la temperatura.",
+  "perche": "Nei semiconduttori puri succede il contrario: scaldandoli si liberano più portatori e la resistività cala.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-13",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Due resistenze in **parallelo**. Quella equivalente è…",
+  "opzioni": [
+   "Più grande di tutte e due",
+   "Una via di mezzo",
+   "Più piccola di tutte e due"
+  ],
+  "giusta": 2,
+  "risposta": "**Più piccola** di tutte e due.",
+  "perche": "Aggiungi una strada in più, quindi passa più corrente. Le formule sono opposte a quelle dei condensatori.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-14",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "Legge di Ohm in **forma locale**?",
+  "risposta": "$$\\vec E = \\rho_R\\,\\vec J$$",
+  "perche": "Oppure $\\vec J = \\sigma\\vec E$, con $\\sigma = 1/\\rho_R$. In ogni punto il campo spinge e la corrente lo segue.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-15",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "Il campo spinge gli elettroni di continuo. Perché la loro velocità di deriva resta **costante**?",
+  "risposta": "Perché gli **urti** con il reticolo fanno da attrito.",
+  "perche": "Spinta e forza resistente si bilanciano: $q\\vec E + \\vec F_R = 0$. È un equilibrio dinamico, e l'energia diventa calore.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-16",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "**Potenza** dissipata in una resistenza?",
+  "risposta": "$$P = VI = I^2R = \\dfrac{V^2}{R}$$",
+  "perche": "Usa $I^2R$ quando è comune la corrente (serie), $V^2/R$ quando è comune la tensione (parallelo).",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-17",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Due resistenze diverse in **serie**. Quale scalda di più?",
+  "opzioni": [
+   "La più grande",
+   "La più piccola",
+   "Uguale"
+  ],
+  "giusta": 0,
+  "risposta": "La **più grande**.",
+  "perche": "La corrente è la stessa: $P = I^2R$ cresce con $R$.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-18",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Due resistenze diverse in **parallelo**. Quale scalda di più?",
+  "opzioni": [
+   "La più grande",
+   "La più piccola",
+   "Uguale"
+  ],
+  "giusta": 1,
+  "risposta": "La **più piccola**.",
+  "perche": "La tensione è la stessa: $P = V^2/R$ cresce quando $R$ cala. Dalla più piccola passa più corrente.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-19",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "Lo sciatore scende e l'attrito lo frena. Nel circuito, che cos'è lo **skilift**?",
+  "risposta": "Il **generatore**.",
+  "perche": "Sul giro completo il campo elettrostatico fa lavoro nullo, come il peso. Serve qualcuno che riporti le cariche in cima: il campo elettromotore, non conservativo.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-20",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "Tensione ai morsetti di un **generatore reale** che eroga corrente?",
+  "risposta": "$$V_{AB} = \\mathcal E_0 - I R_i$$",
+  "perche": "Una parte della f.e.m. si perde dentro il generatore, sulla resistenza interna $R_i$.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-21",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Quando la tensione ai morsetti è **uguale** alla f.e.m.?",
+  "opzioni": [
+   "In corto circuito",
+   "A circuito aperto",
+   "Sempre"
+  ],
+  "giusta": 1,
+  "risposta": "A **circuito aperto**.",
+  "perche": "Se $I = 0$ non c'è caduta su $R_i$. Per questo, per misurare la f.e.m., si fa in modo che nel generatore non passi corrente.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-22",
+  "tipo": "gira",
+  "cat": "Teoria",
+  "domanda": "Le due **leggi di Kirchhoff**: quali grandezze si conservano?",
+  "risposta": "Nodi: la **carica**. Maglie: l'**energia**.",
+  "perche": "Nodo: $\\sum I = 0$. Maglia: $\\sum\\mathcal E = \\sum IR$, cioè l'energia per unità di carica.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-23",
+  "tipo": "vf",
+  "cat": "Vero o falso",
+  "domanda": "Risolvi una rete e una corrente viene **negativa**: hai sbagliato i conti.",
+  "vero": false,
+  "risposta": "**Falso.** Il verso vero è opposto a quello che avevi scelto.",
+  "perche": "I versi all'inizio sono arbitrari, il sistema ti dà valore e segno. L'errore è cambiarli a metà conto.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-24",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "**Scarica** di un condensatore su una resistenza: come cala la carica?",
+  "risposta": "$$q = q_0\\,e^{-t/\\tau},\\qquad \\tau = RC$$",
+  "perche": "Come una vasca che si svuota: meno acqua c'è, più debole è il getto.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-25",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Dopo un tempo $\\tau$ di **scarica**, quanta carica è rimasta?",
+  "opzioni": [
+   "Circa il 37%",
+   "La metà",
+   "Niente"
+  ],
+  "giusta": 0,
+  "risposta": "Circa il **37%**.",
+  "perche": "$e^{-1} \\approx 0{,}37$. Dopo $5\\tau$ resta meno dell'1%: in pratica è finita.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-26",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Un condensatore si sta **caricando**. Quale grafico è la carica $q(t)$?",
+  "opzioni": [
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 88\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M26 70H290\" class=\"i\" marker-end=\"url(#fi)\"/><path d=\"M26 70V8\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"286\" y=\"84\" text-anchor=\"end\" class=\"tm\">t</text><text x=\"33\" y=\"14\" class=\"tm\"></text><path d=\"M26.0 70.0 L30.2 69.2 L34.3 68.4 L38.5 67.6 L42.6 66.8 L46.8 66.0 L51.0 65.2 L55.1 64.4 L59.3 63.6 L63.4 62.8 L67.6 62.0 L71.8 61.2 L75.9 60.3 L80.1 59.5 L84.2 58.7 L88.4 57.9 L92.6 57.1 L96.7 56.3 L100.9 55.5 L105.0 54.7 L109.2 53.9 L113.4 53.1 L117.5 52.3 L121.7 51.5 L125.8 50.7 L130.0 49.9 L134.2 49.1 L138.3 48.3 L142.5 47.5 L146.6 46.7 L150.8 45.9 L155.0 45.1 L159.1 44.3 L163.3 43.5 L167.4 42.7 L171.6 41.9 L175.8 41.0 L179.9 40.2 L184.1 39.4 L188.2 38.6 L192.4 37.8 L196.6 37.0 L200.7 36.2 L204.9 35.4 L209.0 34.6 L213.2 33.8 L217.4 33.0 L221.5 32.2 L225.7 31.4 L229.8 30.6 L234.0 29.8 L238.2 29.0 L242.3 28.2 L246.5 27.4 L250.6 26.6 L254.8 25.8 L259.0 25.0 L263.1 24.2 L267.3 23.4 L271.4 22.5 L275.6 21.7\" class=\"p\"/></svg>",
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 88\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M26 70H290\" class=\"i\" marker-end=\"url(#fi)\"/><path d=\"M26 70V8\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"286\" y=\"84\" text-anchor=\"end\" class=\"tm\">t</text><text x=\"33\" y=\"14\" class=\"tm\"></text><path d=\"M26.0 70.0 L30.2 66.4 L34.3 63.1 L38.5 60.0 L42.6 57.2 L46.8 54.6 L51.0 52.2 L55.1 49.9 L59.3 47.9 L63.4 46.0 L67.6 44.2 L71.8 42.6 L75.9 41.1 L80.1 39.7 L84.2 38.5 L88.4 37.3 L92.6 36.2 L96.7 35.2 L100.9 34.3 L105.0 33.4 L109.2 32.6 L113.4 31.9 L117.5 31.3 L121.7 30.6 L125.8 30.1 L130.0 29.5 L134.2 29.0 L138.3 28.6 L142.5 28.2 L146.6 27.8 L150.8 27.4 L155.0 27.1 L159.1 26.8 L163.3 26.5 L167.4 26.3 L171.6 26.0 L175.8 25.8 L179.9 25.6 L184.1 25.4 L188.2 25.3 L192.4 25.1 L196.6 25.0 L200.7 24.8 L204.9 24.7 L209.0 24.6 L213.2 24.5 L217.4 24.4 L221.5 24.3 L225.7 24.2 L229.8 24.1 L234.0 24.1 L238.2 24.0 L242.3 23.9 L246.5 23.9 L250.6 23.8 L254.8 23.8 L259.0 23.7 L263.1 23.7 L267.3 23.7 L271.4 23.6 L275.6 23.6\" class=\"p\"/></svg>",
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 88\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M26 70H290\" class=\"i\" marker-end=\"url(#fi)\"/><path d=\"M26 70V8\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"286\" y=\"84\" text-anchor=\"end\" class=\"tm\">t</text><text x=\"33\" y=\"14\" class=\"tm\"></text><path d=\"M26.0 20.6 L30.2 24.4 L34.3 27.9 L38.5 31.1 L42.6 34.1 L46.8 36.9 L51.0 39.4 L55.1 41.8 L59.3 44.0 L63.4 46.0 L67.6 47.8 L71.8 49.5 L75.9 51.1 L80.1 52.5 L84.2 53.9 L88.4 55.1 L92.6 56.3 L96.7 57.3 L100.9 58.3 L105.0 59.2 L109.2 60.0 L113.4 60.8 L117.5 61.5 L121.7 62.2 L125.8 62.8 L130.0 63.3 L134.2 63.8 L138.3 64.3 L142.5 64.7 L146.6 65.1 L150.8 65.5 L155.0 65.9 L159.1 66.2 L163.3 66.5 L167.4 66.7 L171.6 67.0 L175.8 67.2 L179.9 67.4 L184.1 67.6 L188.2 67.8 L192.4 68.0 L196.6 68.1 L200.7 68.3 L204.9 68.4 L209.0 68.5 L213.2 68.7 L217.4 68.8 L221.5 68.8 L225.7 68.9 L229.8 69.0 L234.0 69.1 L238.2 69.2 L242.3 69.2 L246.5 69.3 L250.6 69.3 L254.8 69.4 L259.0 69.4 L263.1 69.5 L267.3 69.5 L271.4 69.6 L275.6 69.6\" class=\"p\"/></svg>"
+  ],
+  "giusta": 1,
+  "risposta": "Sale veloce, poi si **appiattisce** al valore $\\mathcal E_0C$.",
+  "perche": "Più si carica, più la sua tensione si oppone al generatore, e meno carica arriva.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-27",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Un condensatore si sta **caricando**. Quale grafico è la corrente $I(t)$?",
+  "opzioni": [
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 88\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M26 70H290\" class=\"i\" marker-end=\"url(#fi)\"/><path d=\"M26 70V8\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"286\" y=\"84\" text-anchor=\"end\" class=\"tm\">t</text><text x=\"33\" y=\"14\" class=\"tm\"></text><path d=\"M26.0 20.6 L30.2 24.4 L34.3 27.9 L38.5 31.1 L42.6 34.1 L46.8 36.9 L51.0 39.4 L55.1 41.8 L59.3 44.0 L63.4 46.0 L67.6 47.8 L71.8 49.5 L75.9 51.1 L80.1 52.5 L84.2 53.9 L88.4 55.1 L92.6 56.3 L96.7 57.3 L100.9 58.3 L105.0 59.2 L109.2 60.0 L113.4 60.8 L117.5 61.5 L121.7 62.2 L125.8 62.8 L130.0 63.3 L134.2 63.8 L138.3 64.3 L142.5 64.7 L146.6 65.1 L150.8 65.5 L155.0 65.9 L159.1 66.2 L163.3 66.5 L167.4 66.7 L171.6 67.0 L175.8 67.2 L179.9 67.4 L184.1 67.6 L188.2 67.8 L192.4 68.0 L196.6 68.1 L200.7 68.3 L204.9 68.4 L209.0 68.5 L213.2 68.7 L217.4 68.8 L221.5 68.8 L225.7 68.9 L229.8 69.0 L234.0 69.1 L238.2 69.2 L242.3 69.2 L246.5 69.3 L250.6 69.3 L254.8 69.4 L259.0 69.4 L263.1 69.5 L267.3 69.5 L271.4 69.6 L275.6 69.6\" class=\"p\"/></svg>",
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 88\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M26 70H290\" class=\"i\" marker-end=\"url(#fi)\"/><path d=\"M26 70V8\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"286\" y=\"84\" text-anchor=\"end\" class=\"tm\">t</text><text x=\"33\" y=\"14\" class=\"tm\"></text><path d=\"M26.0 38.8 L30.2 38.8 L34.3 38.8 L38.5 38.8 L42.6 38.8 L46.8 38.8 L51.0 38.8 L55.1 38.8 L59.3 38.8 L63.4 38.8 L67.6 38.8 L71.8 38.8 L75.9 38.8 L80.1 38.8 L84.2 38.8 L88.4 38.8 L92.6 38.8 L96.7 38.8 L100.9 38.8 L105.0 38.8 L109.2 38.8 L113.4 38.8 L117.5 38.8 L121.7 38.8 L125.8 38.8 L130.0 38.8 L134.2 38.8 L138.3 38.8 L142.5 38.8 L146.6 38.8 L150.8 38.8 L155.0 38.8 L159.1 38.8 L163.3 38.8 L167.4 38.8 L171.6 38.8 L175.8 38.8 L179.9 38.8 L184.1 38.8 L188.2 38.8 L192.4 38.8 L196.6 38.8 L200.7 38.8 L204.9 38.8 L209.0 38.8 L213.2 38.8 L217.4 38.8 L221.5 38.8 L225.7 38.8 L229.8 38.8 L234.0 38.8 L238.2 38.8 L242.3 38.8 L246.5 38.8 L250.6 38.8 L254.8 38.8 L259.0 38.8 L263.1 38.8 L267.3 38.8 L271.4 38.8 L275.6 38.8\" class=\"p\"/></svg>",
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 88\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M26 70H290\" class=\"i\" marker-end=\"url(#fi)\"/><path d=\"M26 70V8\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"286\" y=\"84\" text-anchor=\"end\" class=\"tm\">t</text><text x=\"33\" y=\"14\" class=\"tm\"></text><path d=\"M26.0 70.0 L30.2 66.4 L34.3 63.1 L38.5 60.0 L42.6 57.2 L46.8 54.6 L51.0 52.2 L55.1 49.9 L59.3 47.9 L63.4 46.0 L67.6 44.2 L71.8 42.6 L75.9 41.1 L80.1 39.7 L84.2 38.5 L88.4 37.3 L92.6 36.2 L96.7 35.2 L100.9 34.3 L105.0 33.4 L109.2 32.6 L113.4 31.9 L117.5 31.3 L121.7 30.6 L125.8 30.1 L130.0 29.5 L134.2 29.0 L138.3 28.6 L142.5 28.2 L146.6 27.8 L150.8 27.4 L155.0 27.1 L159.1 26.8 L163.3 26.5 L167.4 26.3 L171.6 26.0 L175.8 25.8 L179.9 25.6 L184.1 25.4 L188.2 25.3 L192.4 25.1 L196.6 25.0 L200.7 24.8 L204.9 24.7 L209.0 24.6 L213.2 24.5 L217.4 24.4 L221.5 24.3 L225.7 24.2 L229.8 24.1 L234.0 24.1 L238.2 24.0 L242.3 23.9 L246.5 23.9 L250.6 23.8 L254.8 23.8 L259.0 23.7 L263.1 23.7 L267.3 23.7 L271.4 23.6 L275.6 23.6\" class=\"p\"/></svg>"
+  ],
+  "giusta": 0,
+  "risposta": "Parte da $\\mathcal E_0/R$ e **cala** fino a zero.",
+  "perche": "All'inizio il condensatore è vuoto e non si oppone. Quando è carico non passa più niente: il transitorio è finito.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-28",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Scarichi lo stesso condensatore su una resistenza **doppia**. L'energia dissipata…",
+  "opzioni": [
+   "Raddoppia",
+   "Resta uguale",
+   "Si dimezza"
+  ],
+  "giusta": 1,
+  "risposta": "**Resta uguale**: $\\tfrac12 q_0^2/C$.",
+  "perche": "È tutta l'energia che c'era nel condensatore. La resistenza cambia quanto dura, non quanto si dissipa.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-29",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "Un generatore carica un condensatore attraverso $R$. Come si divide l'energia che fornisce?",
+  "risposta": "**Metà** nel condensatore, **metà** in calore.",
+  "perche": "Il generatore dà $C\\mathcal E_0^2$, il condensatore tiene $\\tfrac12C\\mathcal E_0^2$. Vale per qualsiasi $R$, anche piccolissima.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-30",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "$C_1$ carico si scarica su $C_2$ scarico attraverso $R$. **Durante** il passaggio i due condensatori sono in…",
+  "opzioni": [
+   "Serie",
+   "Parallelo",
+   "Prima parallelo, poi serie"
+  ],
+  "giusta": 0,
+  "risposta": "**Serie.**",
+  "perche": "La corrente è la stessa, le tensioni sono diverse. Solo alla fine le tensioni sono uguali: parallelo.",
+  "mappa": "MT07"
+ },
+ {
+  "id": "MT07-31",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "$C_1$ carico si scarica su $C_2$ attraverso $R$. Qual è la **costante di tempo**?",
+  "opzioni": [
+   "$R(C_1+C_2)$",
+   "$R\\,\\dfrac{C_1C_2}{C_1+C_2}$",
+   "$RC_1$"
+  ],
+  "giusta": 1,
+  "risposta": "$\\tau = R\\,C_s$, con $C_s$ la capacità **in serie**.",
+  "perche": "La trappola è usare $C_1 + C_2$, che vale solo alla fine, quando sono in parallelo.",
+  "mappa": "MT07"
+ }
+]

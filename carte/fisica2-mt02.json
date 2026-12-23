@@ -1,0 +1,675 @@
+[
+ {
+  "id": "MT02-01",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "Che cosa dice il **teorema di Gauss**? Quali cariche contano nel flusso?",
+  "risposta": "$$\\oint \\vec E\\cdot d\\vec A = \\dfrac{q_{\\text{int}}}{\\varepsilon_0}$$",
+  "perche": "Contano solo le cariche **dentro** la superficie chiusa: quelle fuori danno flusso zero.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-02",
+  "tipo": "gira",
+  "cat": "Teoria",
+  "domanda": "Perché una carica **fuori** da una superficie chiusa dà flusso totale zero?",
+  "risposta": "Ogni linea di campo che **entra** poi **esce**: i due contributi si annullano.",
+  "perche": "Con l'angolo solido: ogni cono taglia la superficie due volte, con segni opposti.",
+  "dr": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 130\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><ellipse cx=\"170\" cy=\"65\" rx=\"70\" ry=\"45\" class=\"i\"/><circle cx=\"40\" cy=\"65\" r=\"10\" class=\"pf\"/><text x=\"40\" y=\"69\" text-anchor=\"middle\" class=\"tb\">+</text><path d=\"M52 60L285 42\" class=\"a\" marker-end=\"url(#fa)\"/><path d=\"M52 70L285 92\" class=\"a\" marker-end=\"url(#fa)\"/><text x=\"112\" y=\"30\" class=\"ta\">entra</text><text x=\"222\" y=\"30\" class=\"ta\">esce</text><text x=\"170\" y=\"125\" text-anchor=\"middle\" class=\"tm\">ogni linea entra e poi esce</text></svg>",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-03",
+  "tipo": "vf",
+  "cat": "Vero o falso",
+  "domanda": "Se il flusso attraverso una superficie chiusa è **zero**, il campo su quella superficie è zero.",
+  "vero": false,
+  "risposta": "**Falso.**",
+  "perche": "Il campo può entrare da una parte e uscire dall'altra: flusso zero vuol dire solo che non c'è carica netta dentro.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-04",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "Che cos'è l'**angolo solido** e quanto vale tutto attorno a un punto?",
+  "risposta": "$$d\\Omega = \\dfrac{dA\\cos\\theta}{r^2} \\qquad \\oint d\\Omega = 4\\pi$$",
+  "perche": "È la «fetta di cielo» che una superficie occupa vista dal punto. È lui che rende il flusso indipendente dalla forma della superficie.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-05",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Una carica $q$ sta al **centro di un cubo**. Flusso attraverso **una** faccia?",
+  "opzioni": [
+   "$\\dfrac{q}{\\varepsilon_0}$",
+   "$\\dfrac{q}{8\\varepsilon_0}$",
+   "$\\dfrac{q}{6\\varepsilon_0}$"
+  ],
+  "giusta": 2,
+  "risposta": "$$\\Phi_{\\text{faccia}} = \\dfrac{q}{6\\varepsilon_0}$$",
+  "perche": "Il flusso totale è $q/\\varepsilon_0$ e, per simmetria, si divide in parti uguali tra le 6 facce.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-06",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Una carica $q$ sta in un **vertice** di un cubo. Flusso **totale** attraverso il cubo?",
+  "opzioni": [
+   "$\\dfrac{q}{\\varepsilon_0}$",
+   "$\\dfrac{q}{8\\varepsilon_0}$",
+   "$\\dfrac{q}{6\\varepsilon_0}$"
+  ],
+  "giusta": 1,
+  "risposta": "$$\\Phi = \\dfrac{q}{8\\varepsilon_0}$$",
+  "perche": "Attorno al vertice ci stanno 8 cubi uguali: il nostro ne «vede» un ottavo. Le 3 facce che toccano $q$ hanno flusso zero (il campo le sfiora).",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-07",
+  "tipo": "gira",
+  "cat": "Teoria",
+  "domanda": "Quando il teorema di Gauss serve davvero a **trovare** $E$?",
+  "risposta": "Quando c'è una **simmetria** (sferica, cilindrica o piana).",
+  "perche": "Solo allora puoi scegliere una superficie su cui $E$ è costante e perpendicolare, e tirarlo fuori dall'integrale: $E\\cdot A = q_{\\text{int}}/\\varepsilon_0$.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-08",
+  "tipo": "scelta",
+  "cat": "Scegli il grafico",
+  "domanda": "Ti allontani da un **piano infinito** con $\\sigma$ uniforme. Come cambia il campo con la distanza $d$?",
+  "opzioni": [
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 88\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M26 70H290\" class=\"i\" marker-end=\"url(#fi)\"/><path d=\"M26 70V8\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"286\" y=\"84\" text-anchor=\"end\" class=\"tm\">d</text><text x=\"33\" y=\"14\" class=\"tm\">E</text><path d=\"M26.0 41.4 L30.2 41.4 L34.3 41.4 L38.5 41.4 L42.6 41.4 L46.8 41.4 L51.0 41.4 L55.1 41.4 L59.3 41.4 L63.4 41.4 L67.6 41.4 L71.8 41.4 L75.9 41.4 L80.1 41.4 L84.2 41.4 L88.4 41.4 L92.6 41.4 L96.7 41.4 L100.9 41.4 L105.0 41.4 L109.2 41.4 L113.4 41.4 L117.5 41.4 L121.7 41.4 L125.8 41.4 L130.0 41.4 L134.2 41.4 L138.3 41.4 L142.5 41.4 L146.6 41.4 L150.8 41.4 L155.0 41.4 L159.1 41.4 L163.3 41.4 L167.4 41.4 L171.6 41.4 L175.8 41.4 L179.9 41.4 L184.1 41.4 L188.2 41.4 L192.4 41.4 L196.6 41.4 L200.7 41.4 L204.9 41.4 L209.0 41.4 L213.2 41.4 L217.4 41.4 L221.5 41.4 L225.7 41.4 L229.8 41.4 L234.0 41.4 L238.2 41.4 L242.3 41.4 L246.5 41.4 L250.6 41.4 L254.8 41.4 L259.0 41.4 L263.1 41.4 L267.3 41.4 L271.4 41.4 L275.6 41.4\" class=\"p\"/></svg>",
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 88\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M26 70H290\" class=\"i\" marker-end=\"url(#fi)\"/><path d=\"M26 70V8\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"286\" y=\"84\" text-anchor=\"end\" class=\"tm\">d</text><text x=\"33\" y=\"14\" class=\"tm\">E</text><path d=\"M26.0 18.0 L30.2 18.0 L34.3 18.0 L38.5 18.0 L42.6 26.1 L46.8 34.9 L51.0 40.8 L55.1 44.9 L59.3 48.1 L63.4 50.5 L67.6 52.5 L71.8 54.0 L75.9 55.4 L80.1 56.5 L84.2 57.5 L88.4 58.3 L92.6 59.0 L96.7 59.7 L100.9 60.2 L105.0 60.8 L109.2 61.2 L113.4 61.6 L117.5 62.0 L121.7 62.4 L125.8 62.7 L130.0 63.0 L134.2 63.2 L138.3 63.5 L142.5 63.7 L146.6 63.9 L150.8 64.2 L155.0 64.3 L159.1 64.5 L163.3 64.7 L167.4 64.8 L171.6 65.0 L175.8 65.1 L179.9 65.3 L184.1 65.4 L188.2 65.5 L192.4 65.6 L196.6 65.7 L200.7 65.8 L204.9 65.9 L209.0 66.0 L213.2 66.1 L217.4 66.2 L221.5 66.3 L225.7 66.3 L229.8 66.4 L234.0 66.5 L238.2 66.6 L242.3 66.6 L246.5 66.7 L250.6 66.8 L254.8 66.8 L259.0 66.9 L263.1 66.9 L267.3 67.0 L271.4 67.0 L275.6 67.1\" class=\"p\"/></svg>",
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 88\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M26 70H290\" class=\"i\" marker-end=\"url(#fi)\"/><path d=\"M26 70V8\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"286\" y=\"84\" text-anchor=\"end\" class=\"tm\">d</text><text x=\"33\" y=\"14\" class=\"tm\">E</text><path d=\"M26.0 18.0 L30.2 18.0 L34.3 18.0 L38.5 18.0 L42.6 18.0 L46.8 33.4 L51.0 44.6 L55.1 51.3 L59.3 55.7 L63.4 58.7 L67.6 60.9 L71.8 62.4 L75.9 63.7 L80.1 64.6 L84.2 65.3 L88.4 65.9 L92.6 66.4 L96.7 66.8 L100.9 67.2 L105.0 67.5 L109.2 67.7 L113.4 67.9 L117.5 68.1 L121.7 68.3 L125.8 68.4 L130.0 68.5 L134.2 68.6 L138.3 68.7 L142.5 68.8 L146.6 68.9 L150.8 69.0 L155.0 69.0 L159.1 69.1 L163.3 69.2 L167.4 69.2 L171.6 69.3 L175.8 69.3 L179.9 69.3 L184.1 69.4 L188.2 69.4 L192.4 69.4 L196.6 69.5 L200.7 69.5 L204.9 69.5 L209.0 69.5 L213.2 69.5 L217.4 69.6 L221.5 69.6 L225.7 69.6 L229.8 69.6 L234.0 69.6 L238.2 69.6 L242.3 69.7 L246.5 69.7 L250.6 69.7 L254.8 69.7 L259.0 69.7 L263.1 69.7 L267.3 69.7 L271.4 69.7 L275.6 69.7\" class=\"p\"/></svg>"
+  ],
+  "giusta": 0,
+  "risposta": "$$E = \\dfrac{\\sigma}{2\\varepsilon_0}\\quad\\text{non dipende da } d$$",
+  "perche": "Le linee di campo restano parallele: non si allargano, quindi non si diradano.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-09",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "Gaussiana per il **piano infinito**: che forma usi, e da quali facce esce il flusso?",
+  "risposta": "Un **cilindretto a cavallo** del piano: il flusso esce solo dalle **due basi**.",
+  "perche": "Sulla superficie laterale $E$ è parallelo: flusso zero. Quindi $2EA = \\sigma A/\\varepsilon_0$, cioè $E = \\sigma/2\\varepsilon_0$.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-10",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Due piani paralleli, $+\\sigma$ e $-\\sigma$ (**doppio strato**). Quanto vale il campo **fuori**?",
+  "opzioni": [
+   "$0$",
+   "$\\dfrac{\\sigma}{\\varepsilon_0}$",
+   "$\\dfrac{\\sigma}{2\\varepsilon_0}$"
+  ],
+  "giusta": 0,
+  "risposta": "Fuori $E = 0$; dentro $E = \\dfrac{\\sigma}{\\varepsilon_0}$, dal $+$ al $-$.",
+  "perche": "Ogni piano dà $\\sigma/2\\varepsilon_0$. Fuori i due campi sono opposti e si annullano; dentro sono concordi e si sommano.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-11",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Piani paralleli con $+3\\sigma$ (a sinistra) e $-\\sigma$ (a destra). In quale zona il campo è **più intenso**?",
+  "opzioni": [
+   "A sinistra",
+   "In mezzo",
+   "A destra"
+  ],
+  "giusta": 1,
+  "risposta": "**In mezzo**: $E = \\dfrac{2\\sigma}{\\varepsilon_0}$; fuori $\\dfrac{\\sigma}{\\varepsilon_0}$.",
+  "perche": "In mezzo i due contributi hanno lo stesso verso e si sommano; fuori sono opposti.",
+  "dr": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 130\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M115 22V112\" class=\"p\" style=\"stroke-width:3.5\"/><path d=\"M195 22V112\" class=\"a\" style=\"stroke-width:3.5\"/><text x=\"115\" y=\"15\" text-anchor=\"middle\" class=\"tp\">+3σ</text><text x=\"195\" y=\"15\" text-anchor=\"middle\" class=\"ta\">−σ</text><path d=\"M85 62H45\" class=\"i\" style=\"stroke-width:2.2\" marker-end=\"url(#fi)\"/><text x=\"65\" y=\"84\" text-anchor=\"middle\" class=\"tm\">σ/ε₀</text><path d=\"M128 62H182\" class=\"i\" style=\"stroke-width:3.4\" marker-end=\"url(#fi)\"/><text x=\"155\" y=\"84\" text-anchor=\"middle\">2σ/ε₀</text><path d=\"M225 62H265\" class=\"i\" style=\"stroke-width:2.2\" marker-end=\"url(#fi)\"/><text x=\"245\" y=\"84\" text-anchor=\"middle\" class=\"tm\">σ/ε₀</text></svg>",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-12",
+  "tipo": "scelta",
+  "cat": "Scegli il grafico",
+  "domanda": "Quale grafico è $E(r)$ per una **sfera piena** con $\\rho$ uniforme e raggio $R$?",
+  "opzioni": [
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 88\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M26 70H290\" class=\"i\" marker-end=\"url(#fi)\"/><path d=\"M26 70V8\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"286\" y=\"84\" text-anchor=\"end\" class=\"tm\">r</text><text x=\"33\" y=\"14\" class=\"tm\">E</text><path d=\"M104 70V10\" class=\"m\"/><text x=\"104\" y=\"84\" text-anchor=\"middle\" class=\"tm\">R</text><path d=\"M26.0 70.0 L27.3 70.0 L28.6 70.0 L29.9 70.0 L31.2 70.0 L32.5 70.0 L33.8 70.0 L35.1 70.0 L36.4 70.0 L37.7 70.0 L39.0 70.0 L40.3 70.0 L41.6 70.0 L42.9 70.0 L44.2 70.0 L45.5 70.0 L46.8 70.0 L48.1 70.0 L49.4 70.0 L50.7 70.0 L52.0 70.0 L53.3 70.0 L54.6 70.0 L55.9 70.0 L57.2 70.0 L58.5 70.0 L59.8 70.0 L61.1 70.0 L62.4 70.0 L63.7 70.0 L65.0 70.0 L66.3 70.0 L67.6 70.0 L68.9 70.0 L70.2 70.0 L71.5 70.0 L72.8 70.0 L74.1 70.0 L75.4 70.0 L76.6 70.0 L77.9 70.0 L79.2 70.0 L80.5 70.0 L81.8 70.0 L83.1 70.0 L84.4 70.0 L85.7 70.0 L87.0 70.0 L88.3 70.0 L89.6 70.0 L90.9 70.0 L92.2 70.0 L93.5 70.0 L94.8 70.0 L96.1 70.0 L97.4 70.0 L98.7 70.0 L100.0 70.0 L101.3 70.0 L102.6 70.0 L103.9 70.0\" class=\"p\"/><path d=\"M104.0 18.0 L106.9 21.6 L109.7 24.9 L112.6 27.8 L115.4 30.5 L118.3 32.9 L121.2 35.1 L124.0 37.1 L126.9 38.9 L129.7 40.6 L132.6 42.2 L135.5 43.6 L138.3 44.9 L141.2 46.2 L144.0 47.3 L146.9 48.4 L149.8 49.3 L152.6 50.3 L155.5 51.1 L158.3 51.9 L161.2 52.7 L164.1 53.4 L166.9 54.1 L169.8 54.7 L172.6 55.3 L175.5 55.8 L178.4 56.4 L181.2 56.9 L184.1 57.3 L186.9 57.8 L189.8 58.2 L192.7 58.6 L195.5 59.0 L198.4 59.4 L201.2 59.7 L204.1 60.0 L207.0 60.3 L209.8 60.6 L212.7 60.9 L215.5 61.2 L218.4 61.5 L221.3 61.7 L224.1 61.9 L227.0 62.2 L229.8 62.4 L232.7 62.6 L235.6 62.8 L238.4 63.0 L241.3 63.2 L244.1 63.4 L247.0 63.5 L249.9 63.7 L252.7 63.8 L255.6 64.0 L258.4 64.1 L261.3 64.3 L264.2 64.4 L267.0 64.6 L269.9 64.7 L272.7 64.8 L275.6 64.9\" class=\"p\"/></svg>",
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 88\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M26 70H290\" class=\"i\" marker-end=\"url(#fi)\"/><path d=\"M26 70V8\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"286\" y=\"84\" text-anchor=\"end\" class=\"tm\">r</text><text x=\"33\" y=\"14\" class=\"tm\">E</text><path d=\"M104 70V10\" class=\"m\"/><text x=\"104\" y=\"84\" text-anchor=\"middle\" class=\"tm\">R</text><path d=\"M26.0 70.0 L30.2 67.2 L34.3 64.5 L38.5 61.7 L42.6 58.9 L46.8 56.1 L51.0 53.4 L55.1 50.6 L59.3 47.8 L63.4 45.0 L67.6 42.3 L71.8 39.5 L75.9 36.7 L80.1 33.9 L84.2 31.2 L88.4 28.4 L92.6 25.6 L96.7 22.9 L100.9 20.1 L105.0 19.4 L109.2 24.3 L113.4 28.5 L117.5 32.2 L121.7 35.4 L125.8 38.3 L130.0 40.8 L134.2 43.0 L138.3 44.9 L142.5 46.7 L146.6 48.3 L150.8 49.7 L155.0 51.0 L159.1 52.1 L163.3 53.2 L167.4 54.2 L171.6 55.1 L175.8 55.9 L179.9 56.6 L184.1 57.3 L188.2 58.0 L192.4 58.6 L196.6 59.1 L200.7 59.6 L204.9 60.1 L209.0 60.6 L213.2 61.0 L217.4 61.4 L221.5 61.7 L225.7 62.1 L229.8 62.4 L234.0 62.7 L238.2 63.0 L242.3 63.2 L246.5 63.5 L250.6 63.7 L254.8 64.0 L259.0 64.2 L263.1 64.4 L267.3 64.6 L271.4 64.7 L275.6 64.9\" class=\"p\"/></svg>",
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 88\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M26 70H290\" class=\"i\" marker-end=\"url(#fi)\"/><path d=\"M26 70V8\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"286\" y=\"84\" text-anchor=\"end\" class=\"tm\">r</text><text x=\"33\" y=\"14\" class=\"tm\">E</text><path d=\"M104 70V10\" class=\"m\"/><text x=\"104\" y=\"84\" text-anchor=\"middle\" class=\"tm\">R</text><path d=\"M26.0 33.6 L30.2 33.6 L34.3 33.6 L38.5 33.6 L42.6 33.6 L46.8 33.6 L51.0 33.6 L55.1 33.6 L59.3 33.6 L63.4 33.6 L67.6 33.6 L71.8 33.6 L75.9 33.6 L80.1 33.6 L84.2 33.6 L88.4 33.6 L92.6 33.6 L96.7 33.6 L100.9 33.6 L105.0 34.6 L109.2 38.0 L113.4 41.0 L117.5 43.6 L121.7 45.8 L125.8 47.8 L130.0 49.5 L134.2 51.1 L138.3 52.4 L142.5 53.7 L146.6 54.8 L150.8 55.8 L155.0 56.7 L159.1 57.5 L163.3 58.2 L167.4 58.9 L171.6 59.6 L175.8 60.1 L179.9 60.7 L184.1 61.1 L188.2 61.6 L192.4 62.0 L196.6 62.4 L200.7 62.7 L204.9 63.1 L209.0 63.4 L213.2 63.7 L217.4 64.0 L221.5 64.2 L225.7 64.4 L229.8 64.7 L234.0 64.9 L238.2 65.1 L242.3 65.3 L246.5 65.4 L250.6 65.6 L254.8 65.8 L259.0 65.9 L263.1 66.1 L267.3 66.2 L271.4 66.3 L275.6 66.4\" class=\"p\"/></svg>"
+  ],
+  "giusta": 1,
+  "risposta": "$$E_{\\text{dentro}} = \\dfrac{\\rho\\, r}{3\\varepsilon_0}$$$$E_{\\text{fuori}} = \\dfrac{Q}{4\\pi\\varepsilon_0 r^2}$$",
+  "perche": "Dentro $E \\propto r$: la carica racchiusa cresce come $r^3$, la superficie come $r^2$. Fuori è una carica puntiforme.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-13",
+  "tipo": "vf",
+  "cat": "Vero o falso",
+  "domanda": "Dentro un **guscio sferico** carico uniformemente il campo è nullo.",
+  "vero": true,
+  "risposta": "**Vero.** $E = 0$ in tutto l'interno.",
+  "perche": "Una gaussiana sferica interna non racchiude carica: flusso zero. Per simmetria $E$ è uguale in ogni punto della gaussiana, quindi è zero.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-14",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "Attraversi un **guscio** sferico con densità $\\sigma$: di quanto **salta** il campo?",
+  "risposta": "$$\\Delta E = \\dfrac{\\sigma}{\\varepsilon_0}$$",
+  "perche": "Appena dentro $E = 0$; appena fuori $E = \\dfrac{Q}{4\\pi\\varepsilon_0 R^2} = \\dfrac{\\sigma}{\\varepsilon_0}$. Vale per ogni superficie carica, per la componente **perpendicolare**.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-15",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "Sfera con $\\rho = kr$ (non uniforme): perché per la carica racchiusa devi **integrare a gusci**?",
+  "risposta": "Perché $\\rho$ cambia con $r$: la carica non è «$\\rho$ × volume».",
+  "perche": "Sommi gusci sottili, ognuno con la sua densità: $q(r) = \\displaystyle\\int_0^r \\rho\\,4\\pi r'^2\\,dr'$. Poi Gauss come sempre.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-16",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "**Cilindro** infinito con $\\rho$ uniforme: fuori, come cala il campo?",
+  "opzioni": [
+   "Come $1/r$",
+   "Come $1/r^2$",
+   "Non cala"
+  ],
+  "giusta": 0,
+  "risposta": "Come $1/r$: fuori è un **filo infinito** con $\\lambda = \\rho\\pi R^2$.",
+  "perche": "La gaussiana cilindrica fuori racchiude tutta la carica per unità di lunghezza: $E\\cdot 2\\pi r l = \\lambda l/\\varepsilon_0$.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-17",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "Come si scrive Gauss in **forma locale**?",
+  "risposta": "$$\\nabla\\cdot\\vec E = \\dfrac{\\rho}{\\varepsilon_0}$$",
+  "perche": "Teorema della divergenza: il flusso uscente da un cubetto piccolissimo è «divergenza × volume». È la prima equazione di Maxwell.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-18",
+  "tipo": "gira",
+  "cat": "Teoria",
+  "domanda": "Che cosa misura la **divergenza** del campo in un punto?",
+  "risposta": "Quanto campo **nasce** (o muore) in quel punto: le sue sorgenti.",
+  "perche": "È positiva dove c'è carica $+$, negativa dove c'è carica $-$, zero nel vuoto.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-19",
+  "tipo": "vf",
+  "cat": "Vero o falso",
+  "domanda": "Fuori da una sfera carica la divergenza di $\\vec E$ è zero, anche se $\\vec E$ non è zero.",
+  "vero": true,
+  "risposta": "**Vero.**",
+  "perche": "Nel vuoto $\\rho = 0$. Le tre derivate $\\partial E_x/\\partial x$, … non sono nulle, ma la loro somma sì.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-20",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "Sfera con $\\rho$ uniforme e una **cavità** sferica non concentrica: come trovi il campo dentro la cavità?",
+  "risposta": "**Sovrapposizione**: sfera piena $+\\rho$ più sfera piccola $-\\rho$ al posto della cavità.",
+  "perche": "Il risultato sorprende: nella cavità il campo è **uniforme**, $\\vec E = \\dfrac{\\rho\\,\\vec d}{3\\varepsilon_0}$, con $\\vec d$ che va dal centro della sfera a quello della cavità.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-21",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Una carica $q$ sta al centro della base di una **semisfera**. Flusso attraverso la parte curva?",
+  "opzioni": [
+   "$\\dfrac{q}{\\varepsilon_0}$",
+   "$\\dfrac{q}{2\\varepsilon_0}$",
+   "$\\dfrac{q}{4\\varepsilon_0}$"
+  ],
+  "giusta": 1,
+  "risposta": "$$\\Phi = \\dfrac{q}{2\\varepsilon_0}$$",
+  "perche": "Aggiungi sotto una seconda semisfera uguale: insieme circondano la carica, e ognuna prende metà delle linee.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-22",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Carica in un **vertice** di un cubo. Flusso attraverso una delle tre facce che **toccano** quel vertice?",
+  "opzioni": [
+   "$\\dfrac{q}{24\\varepsilon_0}$",
+   "$\\dfrac{q}{8\\varepsilon_0}$",
+   "Zero"
+  ],
+  "giusta": 2,
+  "risposta": "**Zero.**",
+  "perche": "Le linee partono dalla carica e corrono **lungo** quelle facce, senza attraversarle. Passa tutto dalle altre tre.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-23",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Sposti una carica **dentro** una superficie chiusa, senza farla uscire. Che cosa cambia?",
+  "opzioni": [
+   "Il flusso totale",
+   "Il campo sulla superficie",
+   "Niente"
+  ],
+  "giusta": 1,
+  "risposta": "Il **campo** sulla superficie. Il flusso no.",
+  "perche": "Cambiano le distanze, quindi il campo punto per punto. Ma le linee che escono sono sempre le stesse.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-24",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "Nella dimostrazione di Gauss la **distanza** dalla carica sparisce. Perché?",
+  "risposta": "Il campo cala come $1/r^2$, l'area dello stesso cono **cresce** come $r^2$.",
+  "perche": "I due effetti si compensano esattamente: il flusso dipende solo dall'angolo solido del cono.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-25",
+  "tipo": "vf",
+  "cat": "Vero o falso",
+  "domanda": "Se il campo di una carica andasse come $1/r^3$, il teorema di Gauss varrebbe lo stesso.",
+  "vero": false,
+  "risposta": "**Falso.** Funziona solo con $1/r^2$.",
+  "perche": "Resterebbe un $1/r$ di troppo, e il flusso dipenderebbe dalla forma della superficie e da dove sta la carica.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-26",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Avvicini una carica $q$ a un disco enorme, fin quasi a toccarlo. Il flusso attraverso il disco tende a…",
+  "opzioni": [
+   "$\\dfrac{q}{\\varepsilon_0}$",
+   "$\\dfrac{q}{2\\varepsilon_0}$",
+   "Infinito"
+  ],
+  "giusta": 1,
+  "risposta": "$$\\Phi \\to \\dfrac{q}{2\\varepsilon_0}$$",
+  "perche": "Il disco arriva a coprire metà delle direzioni, mai di più: l'altra metà delle linee va dalla parte opposta.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-27",
+  "tipo": "gira",
+  "cat": "Teoria",
+  "domanda": "Perché il campo di un **filo infinito** non può pendere lungo il filo?",
+  "risposta": "Perché da ogni punto il filo è **uguale a destra e a sinistra**.",
+  "perche": "Una componente lungo il filo dovrebbe scegliere una delle due parti, e niente le distingue. Resta solo la direzione radiale.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-28",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Trovi il campo di un filo infinito con Gauss, e nel risultato è rimasta la lunghezza $l$ del cilindro. Che cosa vuol dire?",
+  "opzioni": [
+   "Il filo è corto",
+   "C'è un errore",
+   "È normale"
+  ],
+  "giusta": 1,
+  "risposta": "**C'è un errore**: $l$ deve sparire.",
+  "perche": "Il cilindro te lo sei inventato tu, quindi il campo non può dipendere da quanto è lungo. $l$ sta nel flusso e nella carica interna, e si semplifica.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-29",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "Simmetria sferica, cilindrica, piana: come cala il campo **fuori** nei tre casi?",
+  "risposta": "Sferica $1/r^2$, cilindrica $1/r$, piana **non cala**.",
+  "perche": "Conta su che cosa si allargano le linee: una sfera cresce come $r^2$, un cilindro come $r$, un piano non si allarga.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-30",
+  "tipo": "gira",
+  "cat": "Teoria",
+  "domanda": "Se ti allontani da un piano infinito, ogni sua carica agisce **meno**. Perché il campo totale non cala?",
+  "risposta": "Perché nello stesso cono ne vedi **di più**, in proporzione esatta.",
+  "perche": "Pensa al fascio di una torcia: a distanza doppia ogni carica conta 4 volte meno, ma il cerchio illuminato ne contiene 4 volte di più.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-31",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Due piani infiniti paralleli, **tutti e due** con densità $+\\sigma$. Dove è nullo il campo?",
+  "opzioni": [
+   "In mezzo",
+   "Fuori",
+   "In nessun punto"
+  ],
+  "giusta": 0,
+  "risposta": "**In mezzo.** Fuori vale $\\dfrac{\\sigma}{\\varepsilon_0}$.",
+  "perche": "In mezzo le due frecce sono opposte. È il contrario del doppio strato, dove il campo è nullo fuori.",
+  "dr": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 130\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M115 22V112\" class=\"p\" style=\"stroke-width:3.5\"/><path d=\"M195 22V112\" class=\"p\" style=\"stroke-width:3.5\"/><text x=\"115\" y=\"15\" text-anchor=\"middle\" class=\"tp\">+σ</text><text x=\"195\" y=\"15\" text-anchor=\"middle\" class=\"tp\">+σ</text><path d=\"M95 62H45\" class=\"i\" style=\"stroke-width:2.6\" marker-end=\"url(#fi)\"/><text x=\"70\" y=\"84\" text-anchor=\"middle\" class=\"tm\">σ/ε₀</text><text x=\"155\" y=\"67\" text-anchor=\"middle\">E = 0</text><path d=\"M215 62H265\" class=\"i\" style=\"stroke-width:2.6\" marker-end=\"url(#fi)\"/><text x=\"240\" y=\"84\" text-anchor=\"middle\" class=\"tm\">σ/ε₀</text></svg>",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-32",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Tre piani infiniti paralleli: il primo ha $+3\\sigma$, il secondo $-\\sigma$. Quale densità del terzo **annulla il campo fuori** da tutti?",
+  "opzioni": [
+   "$-3\\sigma$",
+   "$-\\sigma$",
+   "$-2\\sigma$"
+  ],
+  "giusta": 2,
+  "risposta": "$-2\\sigma$: la **somma** deve fare zero.",
+  "perche": "Da fuori, tanti piani valgono come uno solo con la densità totale: $E = \\dfrac{\\sigma_{\\text{tot}}}{2\\varepsilon_0}$.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-33",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Una pallina carica, appesa a un filo, sta inclinata davanti a un grande piano carico. La sposti un po' **più lontano**: l'inclinazione…",
+  "opzioni": [
+   "Diminuisce",
+   "Resta uguale",
+   "Aumenta"
+  ],
+  "giusta": 1,
+  "risposta": "**Resta uguale.**",
+  "perche": "Il campo del piano è uniforme, quindi la forza è la stessa. Vale finché il piano sembra infinito.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-34",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "Cavo coassiale: filo con $+\\lambda$, guscio attorno con $-\\lambda$. Perché **non disturba** ciò che ha vicino?",
+  "risposta": "Perché **fuori** il campo è zero.",
+  "perche": "Una gaussiana esterna racchiude $+\\lambda l - \\lambda l = 0$. Tutte le linee partono dal filo e finiscono sul guscio.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-35",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Dentro un **cilindro** infinito con $\\rho$ uniforme vai a distanza **doppia** dall'asse. Il campo…",
+  "opzioni": [
+   "Raddoppia",
+   "Si dimezza",
+   "Diventa 4 volte"
+  ],
+  "giusta": 0,
+  "risposta": "**Raddoppia**: $E = \\dfrac{\\rho\\,r}{2\\varepsilon_0}$.",
+  "perche": "La carica interna cresce come $r^2$, il fianco che la circonda solo come $r$: vince la carica.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-36",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Due fili paralleli, tutti e due positivi, uno **più carico** dell'altro. Il punto fra loro dove il campo è nullo sta…",
+  "opzioni": [
+   "Vicino al più carico",
+   "A metà",
+   "Vicino al meno carico"
+  ],
+  "giusta": 2,
+  "risposta": "**Vicino al meno carico.**",
+  "perche": "Lì i due campi sono opposti. Per pareggiare, il filo debole deve essere più vicino: conta $\\lambda/d$.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-37",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Una goccia **negativa** è ferma fra due lastre orizzontali di carica opposta. Quale lastra è positiva?",
+  "opzioni": [
+   "Quella sopra",
+   "Quella sotto",
+   "Non si può dire"
+  ],
+  "giusta": 0,
+  "risposta": "**Quella sopra.**",
+  "perche": "La forza elettrica deve reggere il peso, quindi va in su. La carica è negativa: il campo va in giù, dal $+$ al $-$.",
+  "dr": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 130\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M60 22H240\" class=\"p\" style=\"stroke-width:3.5\"/><path d=\"M60 112H240\" class=\"a\" style=\"stroke-width:3.5\"/><text x=\"250\" y=\"27\" class=\"tp\">+</text><text x=\"250\" y=\"117\" class=\"ta\">−</text><circle cx=\"150\" cy=\"68\" r=\"9\" class=\"af\"/><text x=\"150\" y=\"72\" text-anchor=\"middle\" class=\"tb\">−</text><path d=\"M150 56V32\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"160\" y=\"46\" class=\"tm\">qE</text><path d=\"M150 80V104\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"160\" y=\"100\" class=\"tm\">mg</text><path d=\"M85 34V98\" class=\"a\" marker-end=\"url(#fa)\"/><text x=\"75\" y=\"70\" text-anchor=\"end\" class=\"ta\">E</text></svg>",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-38",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Sfera piena uniforme di raggio $R$. Dove è **più intenso** il campo: a $R/2$ o a $2R$ dal centro?",
+  "opzioni": [
+   "A $R/2$",
+   "A $2R$",
+   "È uguale"
+  ],
+  "giusta": 0,
+  "risposta": "**A $R/2$**: metà del massimo. A $2R$ è un quarto.",
+  "perche": "Il massimo è sulla superficie. Dentro il campo va come $r$, fuori come $1/r^2$.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-39",
+  "tipo": "gira",
+  "cat": "Teoria",
+  "domanda": "Perché dentro un guscio sferico carico $E = 0$? Spiegalo **senza Gauss**.",
+  "risposta": "Ogni pezzetto vicino è annullato da quello **opposto**, più lontano ma più grande.",
+  "perche": "In un doppio cono le aree crescono come $r^2$ e il campo cala come $1/r^2$: i due contributi sono uguali e opposti.",
+  "dr": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 130\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><circle cx=\"150\" cy=\"65\" r=\"56\" class=\"i\"/><path d=\"M98.6 42.7L205.1 74.9\" class=\"m\"/><path d=\"M101.4 37.2L191.0 103.1\" class=\"m\"/><path d=\"M98.6 42.7A56 56 0 0 1 101.4 37.2\" class=\"p\" style=\"stroke-width:5\"/><path d=\"M205.1 74.9A56 56 0 0 1 191.0 103.1\" class=\"p\" style=\"stroke-width:5\"/><circle cx=\"116\" cy=\"48\" r=\"3.5\" class=\"if\"/><text x=\"116\" y=\"70\" text-anchor=\"middle\">P</text><text x=\"88\" y=\"32\" text-anchor=\"end\" class=\"tp\">vicino</text><text x=\"88\" y=\"48\" text-anchor=\"end\" class=\"tm\">piccolo</text><text x=\"214\" y=\"92\" class=\"tp\">lontano</text><text x=\"214\" y=\"108\" class=\"tm\">grande</text></svg>",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-40",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Sfera carica in **tutto il volume**. Attraversi la sua superficie: il campo…",
+  "opzioni": [
+   "Salta",
+   "Si annulla",
+   "È continuo"
+  ],
+  "giusta": 2,
+  "risposta": "**È continuo.**",
+  "perche": "Salta di $\\sigma/\\varepsilon_0$ solo dove la carica sta su una superficie, come in un guscio. Qui è sparsa nel volume.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-41",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "Fuori da una sfera carica il campo sembra quello di una carica nel centro. Come scopri che la carica **non è lì**?",
+  "risposta": "**Entrando** nella sfera: il campo cala invece di crescere.",
+  "perche": "Con una carica puntiforme aumenterebbe sempre di più. L'equivalenza vale solo fuori.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-42",
+  "tipo": "scelta",
+  "cat": "Scegli il grafico",
+  "domanda": "Sfera con densità $\\rho = kr$, più fitta verso il bordo. Quale grafico è $E(r)$?",
+  "opzioni": [
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 88\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M26 70H290\" class=\"i\" marker-end=\"url(#fi)\"/><path d=\"M26 70V8\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"286\" y=\"84\" text-anchor=\"end\" class=\"tm\">r</text><text x=\"33\" y=\"14\" class=\"tm\">E</text><path d=\"M104 70V10\" class=\"m\"/><text x=\"104\" y=\"84\" text-anchor=\"middle\" class=\"tm\">R</text><path d=\"M26.0 70.0 L30.2 67.2 L34.3 64.5 L38.5 61.7 L42.6 58.9 L46.8 56.1 L51.0 53.4 L55.1 50.6 L59.3 47.8 L63.4 45.0 L67.6 42.3 L71.8 39.5 L75.9 36.7 L80.1 33.9 L84.2 31.2 L88.4 28.4 L92.6 25.6 L96.7 22.9 L100.9 20.1 L105.0 19.4 L109.2 24.3 L113.4 28.5 L117.5 32.2 L121.7 35.4 L125.8 38.3 L130.0 40.8 L134.2 43.0 L138.3 44.9 L142.5 46.7 L146.6 48.3 L150.8 49.7 L155.0 51.0 L159.1 52.1 L163.3 53.2 L167.4 54.2 L171.6 55.1 L175.8 55.9 L179.9 56.6 L184.1 57.3 L188.2 58.0 L192.4 58.6 L196.6 59.1 L200.7 59.6 L204.9 60.1 L209.0 60.6 L213.2 61.0 L217.4 61.4 L221.5 61.7 L225.7 62.1 L229.8 62.4 L234.0 62.7 L238.2 63.0 L242.3 63.2 L246.5 63.5 L250.6 63.7 L254.8 64.0 L259.0 64.2 L263.1 64.4 L267.3 64.6 L271.4 64.7 L275.6 64.9\" class=\"p\"/></svg>",
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 88\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M26 70H290\" class=\"i\" marker-end=\"url(#fi)\"/><path d=\"M26 70V8\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"286\" y=\"84\" text-anchor=\"end\" class=\"tm\">r</text><text x=\"33\" y=\"14\" class=\"tm\">E</text><path d=\"M104 70V10\" class=\"m\"/><text x=\"104\" y=\"84\" text-anchor=\"middle\" class=\"tm\">R</text><path d=\"M26.0 25.8 L30.2 25.8 L34.3 25.8 L38.5 25.8 L42.6 25.8 L46.8 25.8 L51.0 25.8 L55.1 25.8 L59.3 25.8 L63.4 25.8 L67.6 25.8 L71.8 25.8 L75.9 25.8 L80.1 25.8 L84.2 25.8 L88.4 25.8 L92.6 25.8 L96.7 25.8 L100.9 25.8 L105.0 27.0 L109.2 31.2 L113.4 34.8 L117.5 37.9 L121.7 40.6 L125.8 43.0 L130.0 45.1 L134.2 47.0 L138.3 48.7 L142.5 50.2 L146.6 51.5 L150.8 52.7 L155.0 53.8 L159.1 54.8 L163.3 55.7 L167.4 56.6 L171.6 57.3 L175.8 58.0 L179.9 58.6 L184.1 59.2 L188.2 59.8 L192.4 60.3 L196.6 60.8 L200.7 61.2 L204.9 61.6 L209.0 62.0 L213.2 62.3 L217.4 62.7 L221.5 63.0 L225.7 63.3 L229.8 63.5 L234.0 63.8 L238.2 64.0 L242.3 64.3 L246.5 64.5 L250.6 64.7 L254.8 64.9 L259.0 65.0 L263.1 65.2 L267.3 65.4 L271.4 65.5 L275.6 65.7\" class=\"p\"/></svg>",
+   "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 88\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M26 70H290\" class=\"i\" marker-end=\"url(#fi)\"/><path d=\"M26 70V8\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"286\" y=\"84\" text-anchor=\"end\" class=\"tm\">r</text><text x=\"33\" y=\"14\" class=\"tm\">E</text><path d=\"M104 70V10\" class=\"m\"/><text x=\"104\" y=\"84\" text-anchor=\"middle\" class=\"tm\">R</text><path d=\"M26.0 70.0 L30.2 69.9 L34.3 69.4 L38.5 68.7 L42.6 67.6 L46.8 66.3 L51.0 64.7 L55.1 62.8 L59.3 60.5 L63.4 58.0 L67.6 55.2 L71.8 52.1 L75.9 48.7 L80.1 45.0 L84.2 41.0 L88.4 36.7 L92.6 32.1 L96.7 27.3 L100.9 22.1 L105.0 19.4 L109.2 24.3 L113.4 28.5 L117.5 32.2 L121.7 35.4 L125.8 38.3 L130.0 40.8 L134.2 43.0 L138.3 44.9 L142.5 46.7 L146.6 48.3 L150.8 49.7 L155.0 51.0 L159.1 52.1 L163.3 53.2 L167.4 54.2 L171.6 55.1 L175.8 55.9 L179.9 56.6 L184.1 57.3 L188.2 58.0 L192.4 58.6 L196.6 59.1 L200.7 59.6 L204.9 60.1 L209.0 60.6 L213.2 61.0 L217.4 61.4 L221.5 61.7 L225.7 62.1 L229.8 62.4 L234.0 62.7 L238.2 63.0 L242.3 63.2 L246.5 63.5 L250.6 63.7 L254.8 64.0 L259.0 64.2 L263.1 64.4 L267.3 64.6 L271.4 64.7 L275.6 64.9\" class=\"p\"/></svg>"
+  ],
+  "giusta": 2,
+  "risposta": "Dentro $E \\propto r^2$, fuori $E \\propto 1/r^2$.",
+  "perche": "Allontanandoti dal centro c'è più volume, ed è anche più denso: la carica interna va come $r^4$, la superficie come $r^2$.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-43",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Sfera con densità $\\rho = A/r$, più fitta al centro. **Dentro**, il campo…",
+  "opzioni": [
+   "Cresce come $r$",
+   "Cala come $1/r$",
+   "È costante"
+  ],
+  "giusta": 2,
+  "risposta": "**È costante**: $E = \\dfrac{A}{2\\varepsilon_0}$.",
+  "perche": "La carica interna cresce come $r^2$, proprio come la superficie della gaussiana: il rapporto non cambia.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-44",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Sfera con densità massima al centro e **nulla sul bordo**: $\\rho = \\rho_0(1 - r/R)$. Dove è massimo il campo?",
+  "opzioni": [
+   "Nel centro",
+   "Prima del bordo",
+   "Sul bordo"
+  ],
+  "giusta": 1,
+  "risposta": "**Prima del bordo**, a $r = \\dfrac{2}{3}R$.",
+  "perche": "Vicino al bordo la carica è così rada che la superficie cresce più in fretta della carica interna. Nel centro il campo è zero.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-45",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Sfera con $\\rho$ uniforme e una cavità spostata. Il campo nella cavità dipende da…",
+  "opzioni": [
+   "Quanto è spostata",
+   "Quanto è grande",
+   "Dove sei al suo interno"
+  ],
+  "giusta": 0,
+  "risposta": "Da **quanto è spostata**: $\\vec E = \\dfrac{\\rho\\,\\vec b}{3\\varepsilon_0}$.",
+  "perche": "$\\vec b$ va dal centro della sfera a quello della cavità. Se la cavità è al centro, $b = 0$ e il campo è nullo.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-46",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Un piano infinito carico ha un **foro circolare**. Quanto vale il campo nel centro del foro?",
+  "opzioni": [
+   "$\\dfrac{\\sigma}{2\\varepsilon_0}$",
+   "Zero",
+   "$\\dfrac{\\sigma}{\\varepsilon_0}$"
+  ],
+  "giusta": 1,
+  "risposta": "**Zero.**",
+  "perche": "Per simmetria: davanti e dietro sono uguali, e le cariche attorno si bilanciano. Il foro è come un piano intero più un disco con $-\\sigma$.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-47",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "Che cosa dice il **teorema della divergenza**?",
+  "risposta": "$$\\oint_S \\vec V\\cdot d\\vec A = \\int_\\tau \\nabla\\cdot\\vec V\\,d\\tau$$",
+  "perche": "Il flusso che esce da una superficie chiusa è la somma di tutto ciò che nasce nel volume **dentro** quella superficie.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-48",
+  "tipo": "gira",
+  "cat": "Teoria",
+  "domanda": "Dividi un volume in cubetti e sommi i flussi uscenti di tutti. Perché resta solo il flusso della **superficie esterna**?",
+  "risposta": "Le facce **interne** si cancellano a coppie.",
+  "perche": "Ciò che esce da un cubetto entra in quello accanto. È l'idea che sta dietro al teorema della divergenza.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-49",
+  "tipo": "gira",
+  "cat": "Teoria",
+  "domanda": "Che cosa ti dice la **divergenza** del campo che il flusso non ti dice?",
+  "risposta": "**In quali punti** sta la carica.",
+  "perche": "Il flusso è un'informazione globale: quanta carica netta c'è dentro la superficie, non dove. La divergenza è locale.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-50",
+  "tipo": "gira",
+  "cat": "Teoria",
+  "domanda": "$\\displaystyle\\int_\\tau\\Big(\\nabla\\cdot\\vec E - \\dfrac{\\rho}{\\varepsilon_0}\\Big)d\\tau = 0$. Perché puoi dire che la parentesi è nulla **in ogni punto**?",
+  "risposta": "Perché il volume $\\tau$ è **qualsiasi**.",
+  "perche": "Se in un punto non fosse zero, prenderesti un volumetto lì attorno, dove ha un solo segno, e l'integrale non sarebbe più nullo.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-51",
+  "tipo": "vf",
+  "cat": "Vero o falso",
+  "domanda": "Se un campo cambia da punto a punto, la sua divergenza **non può** essere zero.",
+  "vero": false,
+  "risposta": "**Falso.**",
+  "perche": "Esempio: $\\vec V = k\\,y\\,\\hat x$. È più intenso dove $y$ è grande, ma lungo ogni linea non cambia: nessuna linea nasce e nessuna finisce.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-52",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "In una regione $E_x = kx^2$, con $k > 0$, e le altre componenti sono nulle. Per $x > 0$ la densità di carica…",
+  "opzioni": [
+   "È uniforme",
+   "Cresce con $x$",
+   "È zero"
+  ],
+  "giusta": 1,
+  "risposta": "**Cresce con $x$**: $\\rho = 2\\varepsilon_0 k\\,x$.",
+  "perche": "Basta una derivata: $\\nabla\\cdot\\vec E = 2kx$, poi moltiplichi per $\\varepsilon_0$.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-53",
+  "tipo": "gira",
+  "cat": "Teoria",
+  "domanda": "Che cosa vuol dire $\\nabla\\cdot\\vec B = 0$ per le linee del **campo magnetico**?",
+  "risposta": "Che sono **chiuse**: non nascono e non finiscono.",
+  "perche": "Nessun punto è sorgente o pozzo, e il flusso di $\\vec B$ attraverso qualunque superficie chiusa è zero.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-54",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Per quale di questi oggetti carichi Gauss **non basta** a trovare il campo?",
+  "opzioni": [
+   "Filo infinito",
+   "Guscio sferico",
+   "Anello"
+  ],
+  "giusta": 2,
+  "risposta": "**L'anello**: serve l'integrale diretto.",
+  "perche": "Gauss vale sempre, ma attorno a un anello non c'è una superficie su cui $E$ sia costante e perpendicolare.",
+  "mappa": "MT02"
+ },
+ {
+  "id": "MT02-55",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Un campo uniforme $E_0$ è parallelo all'asse di una **semisfera** di raggio $R$. Quanto vale, in modulo, il flusso attraverso la parte curva?",
+  "opzioni": [
+   "$E_0\\,2\\pi R^2$",
+   "$E_0\\,\\pi R^2$",
+   "Zero"
+  ],
+  "giusta": 1,
+  "risposta": "$$|\\Phi| = E_0\\,\\pi R^2$$",
+  "perche": "Dentro non c'è carica: ciò che entra dal disco di base esce dalla parte curva. Conta l'area vista di fronte, non quella curva.",
+  "mappa": "MT02"
+ }
+]

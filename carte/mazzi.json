@@ -1,0 +1,71 @@
+{
+ "mazzi": [
+  {
+   "id": "fisica2-mt01",
+   "sigla": "MT01",
+   "nome": "Principi",
+   "raccolta": "Fisica 2",
+   "file": "fisica2-mt01.json",
+   "carte": 19,
+   "versione": "798d17c351",
+   "sostituisce": "fisica2-mt01-04"
+  },
+  {
+   "id": "fisica2-mt02",
+   "sigla": "MT02",
+   "nome": "Flusso e Gauss",
+   "raccolta": "Fisica 2",
+   "file": "fisica2-mt02.json",
+   "carte": 55,
+   "versione": "2f99ae2928",
+   "sostituisce": "fisica2-mt01-04"
+  },
+  {
+   "id": "fisica2-mt03",
+   "sigla": "MT03",
+   "nome": "Potenziale",
+   "raccolta": "Fisica 2",
+   "file": "fisica2-mt03.json",
+   "carte": 29,
+   "versione": "9e92d81f5d",
+   "sostituisce": "fisica2-mt01-04"
+  },
+  {
+   "id": "fisica2-mt04",
+   "sigla": "MT04",
+   "nome": "Dipolo",
+   "raccolta": "Fisica 2",
+   "file": "fisica2-mt04.json",
+   "carte": 21,
+   "versione": "89a8de483d",
+   "sostituisce": "fisica2-mt01-04"
+  },
+  {
+   "id": "fisica2-mt05",
+   "sigla": "MT05",
+   "nome": "Conduttori e condensatori",
+   "raccolta": "Fisica 2",
+   "file": "fisica2-mt05.json",
+   "carte": 28,
+   "versione": "f9f68dba70"
+  },
+  {
+   "id": "fisica2-mt06",
+   "sigla": "MT06",
+   "nome": "Dielettrici",
+   "raccolta": "Fisica 2",
+   "file": "fisica2-mt06.json",
+   "carte": 26,
+   "versione": "f22352b1cd"
+  },
+  {
+   "id": "fisica2-mt07",
+   "sigla": "MT07",
+   "nome": "Correnti e circuiti RC",
+   "raccolta": "Fisica 2",
+   "file": "fisica2-mt07.json",
+   "carte": 31,
+   "versione": "13c5a539e3"
+  }
+ ]
+}

@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MT04 Dipolo elettrico</title>
+<link rel="icon" href="icona.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icona-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#7a1d30">
+<style>
+.bar a.nv { font: inherit; font-weight: 600; height: 38px; min-width: 38px; display: inline-flex; align-items: center; justify-content: center;
+  padding: 0 12px; border-radius: 10px; border: 1px solid var(--line, #e8e9ee); background: #fff; color: var(--ink, #15171c); text-decoration: none; white-space: nowrap; }
+.bar a.nv.nx { background: var(--acc, #2f5bea); border-color: var(--acc, #2f5bea); color: #fff; }
+@media (max-width: 700px) { .bar a.nv.nx .lb { display: none; } }
+.navbib { position: fixed; top: 10px; right: 10px; z-index: 9999; display: flex; gap: 6px; font: 600 13px -apple-system, BlinkMacSystemFont, sans-serif; }
+.navbib a { background: rgba(255,255,255,.94); border: 1px solid #dcdfe6; border-radius: 10px; padding: 6px 11px; color: #15171c; text-decoration: none; box-shadow: 0 1px 4px rgba(0,0,0,.08); }
+.navbib a.nx { background: #2f5bea; border-color: #2f5bea; color: #fff; }
+@media print { .navbib { display: none; } }
+</style>
+
+<script>window.LIBRO = {"file": "MT04 Dipolo elettrico", "scheda": "MT04 Dipolo elettrico", "titolo": "MT04 · Dipolo elettrico", "da": 1, "corpi": ["MT04 apertura", "MT04 blocco 1", "MT04 blocco 2", "MT04 blocco 3"]};
+window.MathJax = { tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] }, svg: { fontCache: 'global' }, options: { enableMenu: false }, startup: { typeset: false } };</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg-full.js" defer></script>
+<style>@page { size: 297mm 210mm; margin: 0; }
+:root { --ink: #1b1d22; --mu: #5b6270; --line: #c9ced8; --acc: #2347c5; --acc-s: #f1f4fd; --red: #b3261e;
+  --serif: Charter, "Iowan Old Style", Georgia, serif; --sans: -apple-system, "Helvetica Neue", Arial, sans-serif; }
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: #dfe3e9; color: var(--ink); font: 10.3pt/1.46 var(--serif); }
+#src { position: absolute; left: -9999px; width: 112.5mm; }
+.fac { width: 297mm; height: 210mm; background: #fff; display: flex; position: relative; }
+.fac::after { content: ""; position: absolute; left: 148.5mm; top: 12mm; bottom: 12mm; border-left: .15mm solid #e3e6ec; }
+.pg { width: 148.5mm; height: 210mm; padding: 11mm 10mm 9mm 26mm; display: flex; flex-direction: column; }
+.pg:nth-child(2) { padding: 11mm 26mm 9mm 10mm; }
+.hd { font: 600 7.4pt/1 var(--sans); color: var(--mu); display: flex; justify-content: space-between; padding-bottom: 1.8mm; border-bottom: .15mm solid var(--line); margin-bottom: 4mm; }
+.bd { flex: 1; min-height: 0; overflow: hidden; }
+.ft { font: 600 8pt/1 var(--sans); color: var(--mu); padding-top: 2.5mm; }
+.pg:nth-child(2) .ft { text-align: right; }
+@media screen { body { overflow: hidden; } .fac { display: none; position: absolute; left: 50%; top: 50%; transform-origin: 0 0; box-shadow: 0 2mm 8mm rgb(20 24 36 / .14); } .fac.on { display: flex; }
+  .nav { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%); font: 600 13px var(--sans); display: flex; gap: 10px; align-items: center; background: #fff; border-radius: 9px; padding: 5px 10px; }
+  .nav a { color: #1b2a6b; text-decoration: none; padding: 7px 10px; }
+  .nav button { font: inherit; border: 0; background: #eef0f4; border-radius: 6px; padding: 7px 14px; cursor: pointer; } }
+@media print { body { background: #fff; } .fac { break-after: page; } .fac:last-of-type { break-after: auto; } .nav { display: none; } #src { display: none; } }
+
+p { margin: 0; text-align: justify; hyphens: auto; }
+.bd > * + * { margin-top: 2.5mm; }
+b { font-weight: 700; }
+h1 { font: 750 20pt/1.12 var(--sans); letter-spacing: -.02em; margin: 0; }
+.cap { font: 700 8.4pt/1 var(--sans); color: var(--acc); letter-spacing: .05em; margin-bottom: 2.5mm; }
+.dom { font-size: 11.4pt; line-height: 1.42; font-style: italic; color: #2d323c; margin-top: 3mm; }
+.dom p { text-align: left; }
+h2 { font: 720 12.6pt/1.2 var(--sans); margin: 0; letter-spacing: -.01em; }
+.bd > * + h2 { margin-top: 5mm; }
+h3 { font: 700 9.6pt/1.3 var(--sans); margin: 0 0 .8mm; }
+.box { border-left: 1mm solid var(--acc); background: var(--acc-s); padding: 2.6mm 4mm; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.lab { font: 750 8.6pt/1.3 var(--sans); color: var(--acc); display: block; margin-bottom: .8mm; }
+.box ul, .box ol, .lst { margin: 1mm 0 0; padding-left: 5mm; } li + li { margin-top: .8mm; } .num li { list-style: disc; } .num li > span { display: flex; justify-content: space-between; gap: 3mm; } .num i { font: 9pt var(--sans); color: var(--mu); }
+.box ul li, .box ol li { hyphens: auto; }
+.eq { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 4mm; }
+.eq .nu { font: 9pt var(--sans); color: var(--mu); }
+.calc { display: grid; grid-template-columns: 50mm 1fr auto; column-gap: 4mm; row-gap: 1.3mm; align-items: center; padding-left: 4mm; margin-top: 1.4mm; }
+.calc > span { font: 8.5pt/1.34 var(--sans); color: var(--mu); }
+.calc > i { font: 9pt var(--sans); color: var(--mu); }
+mjx-container[display="true"] { margin: .8mm 0 !important; }
+.calc mjx-container[display="true"] { text-align: left !important; margin: 0 !important; }
+.ris { border: .35mm solid var(--ink); border-radius: 1mm; padding: .8mm 4mm; display: inline-block; }
+figure { margin: 0; }
+figure > svg { display: block; width: 100%; height: auto; }
+figcaption { font: 8.4pt/1.36 var(--sans); color: var(--mu); margin-top: 1mm; }
+figure + .calc { margin-top: 3.4mm; }
+figcaption b { color: var(--ink); }
+svg text { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; }
+.oss b:first-child { font: 700 9.6pt var(--sans); }
+.err { border-left: 1mm solid var(--red); padding-left: 4mm; }
+.err b:first-child { font: 700 9.6pt var(--sans); color: var(--red); }
+.qed { float: right; }
+.tick { font: 9pt/1.4 var(--sans); }
+.sol { border-top: .35mm solid var(--ink); padding-top: 2mm; }
+.rin { font: 8.8pt/1.45 var(--sans); color: var(--mu); }
+
+/* indice */
+.iv { display: flex; align-items: baseline; gap: 1.6mm; cursor: pointer; }
+.bd > .ip { font: 700 8.4pt/1.2 var(--sans); color: var(--acc); letter-spacing: .05em; text-transform: uppercase; margin-top: 5mm; cursor: default; }
+.bd > .i1 { font: 700 9.6pt/1.3 var(--sans); margin-top: 1.7mm; }
+.bd > .i2 { font-size: 9.6pt; line-height: 1.32; padding-left: 5mm; margin-top: 0; }
+.iv i { flex: 1; border-bottom: .3mm dotted #a9b0bd; transform: translateY(-.8mm); }
+.iv b { font: 600 9pt var(--sans); min-width: 5mm; text-align: right; }
+.arg:not(:first-child) { margin-top: 9mm !important; }
+.tab { width: 100%; border-collapse: collapse; font: 9pt/1.38 var(--sans); }
+.tab th { text-align: left; font-weight: 700; border-bottom: .35mm solid var(--ink); padding: 1mm 2mm 1mm 0; }
+.tab td { border-bottom: .15mm solid var(--line); padding: 1.5mm 2mm 1.5mm 0; vertical-align: top; }
+.due { display: grid; grid-template-columns: 1fr 1fr; gap: 1mm 6mm; }
+.calc + p { margin-top: 1.1mm; }
+</style></head><body><div id="src">
+<div class="sin copertina" data-hd="Teoria, guida ed esercizi|Indice">
+  <div class="cap">FISICA GENERALE II · MT04</div>
+  <h1>Il dipolo elettrico</h1>
+  <div class="dom"><p>Una molecola d'acqua ha carica totale zero. Allora perché si attacca a tutto?</p></div>
+</div>
+<div id="indice"></div>
+
+<!-- ======================= ARGOMENTO 1 ======================= -->
+<div class="arg" data-arg="1" data-hd="Blocco 1 · Il campo del dipolo|Teoria">
+  <div class="cap">BLOCCO 1 · TEORIA · ARGOMENTO 1</div>
+  <h1 data-ind="1">Che cos'è un dipolo</h1>
+  <div class="dom"><p>Due cariche opposte nello stesso punto si cancellano. E se le sposti appena?</p></div>
+</div>
+<h2>1.1 &nbsp;Due cariche quasi sovrapposte</h2>
+<p>Metti \(+q\) e \(-q\) esattamente nello stesso punto. Qualunque punto dello spazio ha la stessa distanza da tutte e due. I due potenziali sono uguali e opposti, e così i due campi: il risultato è zero ovunque. È come se non ci fosse niente.</p>
+<p>Ora sposta di poco una delle due. Le distanze non sono più identiche, quindi la cancellazione non è più perfetta. Resta un potenziale piccolo, ma diverso da zero, e con lui un campo.</p>
+<div class="box"><span class="lab">Definizione · dipolo elettrico</span>
+  <p>È un sistema di due cariche uguali in modulo e di segno opposto, \(+q\) e \(-q\), che non occupano la stessa posizione. Il vettore \(\vec\delta\) è la posizione di \(+q\) rispetto a \(-q\): va <b>dalla carica negativa alla positiva</b>, e il suo modulo è la distanza fra le due (figura 1.1).</p></div>
+<figure><svg viewBox="0 0 520 150" role="img" aria-label="Due cariche coincidenti e due cariche separate dal vettore delta"><text x="120.0" y="26.0" font-size="12.5" fill="#5b6270" text-anchor="middle">coincidenti</text><circle cx="120.0" cy="82.0" r="17.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><circle cx="120.0" cy="82.0" r="12.0" fill="#fff" stroke="#2347c5" stroke-width="1.8"/><text x="120.0" y="87.0" font-size="15" fill="#1b1d22" text-anchor="middle" font-weight="700">±</text><text x="120.0" y="132.0" font-size="12.5" fill="#1b1d22" text-anchor="middle" font-weight="700">V = 0 ed E = 0 ovunque</text><path d="M240.0 16.0L240.0 138.0" stroke="#b9bfca" stroke-width="1.1" fill="none" stroke-dasharray="4 4"/><text x="386.0" y="26.0" font-size="12.5" fill="#5b6270" text-anchor="middle">separate: dipolo</text><path d="M312.0 96.0L437.3 67.2" stroke="#1b1d22" stroke-width="2.4" fill="none"/><path d="M447.0 65.0L438.3 71.6L436.2 62.9Z" fill="#1b1d22"/><circle cx="302.0" cy="98.0" r="12.0" fill="#fff" stroke="#2347c5" stroke-width="1.8"/><text x="302.0" y="104.6" font-size="19.799999999999997" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><circle cx="460.0" cy="62.0" r="12.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="460.0" y="68.6" font-size="19.799999999999997" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><text x="372.0" y="68.0" font-size="16" fill="#1b1d22" text-anchor="middle" font-weight="700">δ</text><text x="302.0" y="128.0" font-size="13" fill="#2347c5" text-anchor="middle" font-weight="700">−q</text><text x="460.0" y="92.0" font-size="13" fill="#b3261e" text-anchor="middle" font-weight="700">+q</text><text x="386.0" y="142.0" font-size="12.5" fill="#5b6270" text-anchor="middle">da − a +</text></svg><figcaption><b>Figura 1.1</b> &nbsp;A sinistra le cariche coincidono e si cancellano. A destra sono separate: è un dipolo.</figcaption></figure>
+<p>Il verso di \(\vec\delta\) va imparato subito, perché tutti i segni del capitolo dipendono da lui. Attenzione se hai studiato chimica: lì la freccia dei legami polari si disegna spesso al contrario, dal positivo al negativo.</p>
+
+<h2>1.2 &nbsp;L'approssimazione di dipolo</h2>
+<p>I dipoli che interessano sono piccolissimi. Quasi sempre li guardi da un punto P molto più lontano della loro dimensione.</p>
+<div class="box"><span class="lab">Approssimazione di dipolo</span>
+  <div class="eq">\[\delta \ll r\]<span class="nu">(1.1)</span></div>
+  <p>\(r\) è la distanza di P dal dipolo. Da lì il dipolo sembra un punto, e si parla di dipolo <b>puntiforme</b>.</p></div>
+<p>Per una molecola \(\delta\) è dell'ordine di \(1\) ångström, cioè \(10^{-10}\) m. A un millesimo di millimetro di distanza, \(10^{-6}\) m, il rapporto \(\delta/r\) è già un decimillesimo. (In aula il prof, a voce, ha detto \(10^{-8}\) m con qualche dubbio: il valore giusto è \(10^{-10}\).)</p>
+
+<h2>1.3 &nbsp;Il dipolo in natura: l'acqua</h2>
+<p>In un atomo isolato la nuvola degli elettroni è simmetrica attorno al nucleo. Il centro della carica negativa coincide con quello della carica positiva: niente dipolo.</p>
+<p>Nella molecola d'acqua l'ossigeno è più <b>elettronegativo</b> dell'idrogeno, cioè attira di più gli elettroni dei legami. La carica negativa si sposta verso l'ossigeno, e dalla parte degli idrogeni resta un eccesso di carica positiva (figura 1.2). I due eccessi sono uguali, perché la molecola è neutra. Però non stanno nello stesso posto: ecco il dipolo.</p>
+<figure><svg viewBox="0 0 520 172" role="img" aria-label="Molecola di acqua piegata con i dipoli dei due legami e il dipolo totale"><path d="M150.0 58.0L219.6 111.9" stroke="#b9bfca" stroke-width="9" fill="none"/><path d="M150.0 58.0L80.4 111.9" stroke="#b9bfca" stroke-width="9" fill="none"/><circle cx="150.0" cy="58.0" r="24.0" fill="#fff" stroke="#2347c5" stroke-width="2"/><text x="150.0" y="64.0" font-size="17" fill="#2347c5" text-anchor="middle" font-weight="700">O</text><circle cx="219.6" cy="111.9" r="16.0" fill="#fff" stroke="#b3261e" stroke-width="2"/><circle cx="80.4" cy="111.9" r="16.0" fill="#fff" stroke="#b3261e" stroke-width="2"/><text x="219.6" y="116.9" font-size="15" fill="#b3261e" text-anchor="middle" font-weight="700">H</text><text x="80.4" y="116.9" font-size="15" fill="#b3261e" text-anchor="middle" font-weight="700">H</text><path d="M120.0 81.3A38 38 0 0 0 180.0 81.3" fill="none" stroke="#5b6270" stroke-width="1.2" fill-opacity="1"/><text x="150.0" y="114.0" font-size="12" fill="#5b6270" text-anchor="middle">104,5°</text><text x="150.0" y="24.0" font-size="12.5" fill="#2347c5" text-anchor="middle" font-weight="700">eccesso −</text><text x="150.0" y="150.0" font-size="12.5" fill="#b3261e" text-anchor="middle" font-weight="700">eccesso +</text><path d="M380.0 38.0L431.4 77.8" stroke="#5b6270" stroke-width="2" fill="none"/><path d="M438.5 83.3L428.9 81.0L433.9 74.6Z" fill="#5b6270"/><path d="M380.0 38.0L328.6 77.8" stroke="#5b6270" stroke-width="2" fill="none"/><path d="M321.5 83.3L326.1 74.6L331.1 81.0Z" fill="#5b6270"/><path d="M438.5 83.3L380.0 128.6" stroke="#b9bfca" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/><path d="M321.5 83.3L380.0 128.6" stroke="#b9bfca" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/><path d="M380.0 38.0L380.0 117.6" stroke="#1b1d22" stroke-width="2.8" fill="none"/><path d="M380.0 128.6L375.1 117.6L384.9 117.6Z" fill="#1b1d22"/><text x="392.0" y="100.0" font-size="16" fill="#1b1d22" text-anchor="start" font-weight="700">p</text><text x="452.0" y="72.0" font-size="12" fill="#5b6270" text-anchor="start">legame</text><text x="308.0" y="72.0" font-size="12" fill="#5b6270" text-anchor="end">legame</text><text x="380.0" y="160.0" font-size="12.5" fill="#1b1d22" text-anchor="middle" font-weight="700">p va dall’ossigeno verso gli idrogeni</text></svg><figcaption><b>Figura 1.2</b> &nbsp;La molecola d'acqua. I dipoli dei due legami si sommano, perché la molecola è piegata.</figcaption></figure>
+<p>Se la molecola fosse dritta, con l'ossigeno in mezzo, i due legami darebbero contributi opposti e il totale sarebbe zero. È quello che succede nell'anidride carbonica.</p>
+<p>Le molecole polari si attirano fra loro, il lato positivo di una verso il lato negativo dell'altra. Per l'acqua questo è il <b>legame a idrogeno</b>. Per questo, dice il prof, l'acqua si attacca dappertutto: bagna quasi tutto, e danneggia carta e pergamena perché disturba i legami fra le loro molecole.</p>
+
+<!-- ======================= ARGOMENTO 2 ======================= -->
+<div class="arg" data-arg="2">
+  <div class="cap">BLOCCO 1 · TEORIA · ARGOMENTO 2</div>
+  <h1 data-ind="2">Il potenziale del dipolo</h1>
+  <div class="dom"><p>Da lontano le due cariche si cancellano quasi del tutto. Quanto vale quel «quasi»?</p></div>
+</div>
+<h2>2.1 &nbsp;La strategia</h2>
+<p>Voglio il campo in ogni punto. Potrei sommare due vettori, componente per componente. Conviene la strada di MT03: prima il potenziale, che è un numero solo, poi tre derivate.</p>
+<p>Scelgo gli assi in modo che la simmetria aiuti (figura 2.1). L'origine sta nel punto medio fra le due cariche. L'asse \(z\) è diretto come \(\vec\delta\). Quindi \(+q\) è in \(z = +\delta/2\) e \(-q\) in \(z = -\delta/2\).</p>
+<figure><svg viewBox="0 0 520 212" role="img" aria-label="Dipolo lungo z con i vettori r più, r e r meno verso il punto P"><path d="M150.0 206.0L150.0 20.0" stroke="#1b1d22" stroke-width="1.3" fill="none"/><path d="M150.0 12.0L153.6 20.0L146.4 20.0Z" fill="#1b1d22"/><text x="159.0" y="20.0" font-size="13.5" fill="#1b1d22" text-anchor="start" font-weight="700">z</text><path d="M150.0 136.0L430.0 136.0" stroke="#b9bfca" stroke-width="1.2" fill="none"/><text x="436.0" y="141.0" font-size="12" fill="#5b6270" text-anchor="start">piano xy</text><path d="M150.0 102.0L392.0 40.0" stroke="#b3261e" stroke-width="1.8" fill="none"/><path d="M150.0 136.0L392.0 40.0" stroke="#1b1d22" stroke-width="2.2" fill="none"/><path d="M150.0 170.0L392.0 40.0" stroke="#2347c5" stroke-width="1.8" fill="none"/><path d="M198.3 116.8A52 52 0 0 0 150.0 84.0" fill="none" stroke="#5b6270" stroke-width="1.2" fill-opacity="1"/><text x="182.0" y="84.0" font-size="14" fill="#1b1d22" text-anchor="middle" font-weight="700">θ</text><circle cx="150.0" cy="102.0" r="10.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="150.0" y="107.5" font-size="16.5" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><circle cx="150.0" cy="170.0" r="10.0" fill="#fff" stroke="#2347c5" stroke-width="1.8"/><text x="150.0" y="175.5" font-size="16.5" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><circle cx="150.0" cy="136.0" r="3.4" fill="#1b1d22" stroke="#1b1d22" stroke-width="1"/><circle cx="392.0" cy="40.0" r="4.5" fill="#1b1d22" stroke="#1b1d22" stroke-width="1"/><text x="402.0" y="44.0" font-size="13.5" fill="#1b1d22" text-anchor="start" font-weight="700">P = (x, y, z)</text><text x="134.0" y="107.0" font-size="12.5" fill="#b3261e" text-anchor="end" font-weight="700">z = +δ/2</text><text x="140.0" y="141.0" font-size="13" fill="#1b1d22" text-anchor="end" font-weight="700">O</text><text x="134.0" y="175.0" font-size="12.5" fill="#2347c5" text-anchor="end" font-weight="700">z = −δ/2</text><text x="258.0" y="64.0" font-size="14.5" fill="#b3261e" text-anchor="middle" font-weight="700">r<tspan dy="4" font-size="10.5">+</tspan></text><text x="240.0" y="97.0" font-size="14.5" fill="#1b1d22" text-anchor="middle" font-weight="700">r</text><text x="292.0" y="117.0" font-size="14.5" fill="#2347c5" text-anchor="middle" font-weight="700">r<tspan dy="4" font-size="10.5">−</tspan></text></svg><figcaption><b>Figura 2.1</b> &nbsp;Il punto P e i tre vettori posizione. Il dipolo è disegnato enorme per far vedere la differenza.</figcaption></figure>
+<p>Il punto P ha coordinate \((x, y, z)\). La sua distanza dall'origine è \(r = \sqrt{x^2+y^2+z^2}\). Rispetto a ciascuna carica cambia solo la coordinata lungo \(z\):</p>
+<div class="eq">\[\vec r_+ = \left(x,\ y,\ z-\frac{\delta}{2}\right)\qquad \vec r_- = \left(x,\ y,\ z+\frac{\delta}{2}\right)\]<span class="nu">(2.1)</span></div>
+<p>Con \(\delta \ll r\) i tre vettori sono quasi uguali, in modulo e in direzione. Attenzione però al «quasi». Se scrivessi \(r_+ = r_-\) troverei \(V = 0\) e perderei tutto. Il potenziale del dipolo <b>è</b> la piccola differenza fra i due. Bisogna quindi approssimare con cura, tenendo la prima correzione.</p>
+
+<h2>2.2 &nbsp;Richiamo: lo sviluppo al primo ordine</h2>
+<div class="box"><span class="lab">Sviluppo al primo ordine</span>
+  <div class="eq">\[(1+\varepsilon)^n \approx 1+n\,\varepsilon\qquad\text{se}\ |\varepsilon| \ll 1\]<span class="nu">(2.2)</span></div>
+  <p>È la serie di Taylor fermata alla prima potenza di \(\varepsilon\). I termini seguenti contengono \(\varepsilon^2\), \(\varepsilon^3\)… e sono molto più piccoli.</p></div>
+<p>Prova con \(n = -\frac12\) e \(\varepsilon = 0{,}02\). La formula dà \(1-0{,}01 = 0{,}9900\). Il valore vero è \(1/\sqrt{1{,}02} = 0{,}9901\). L'errore è un decimillesimo.</p>
+
+<h2>2.3 &nbsp;La dimostrazione</h2>
+<p>Parto dai potenziali delle due cariche e prima sistemo le distanze.</p>
+<div class="calc">
+  <div>\[V(P) = \frac{q}{4\pi\varepsilon_0}\left(\frac{1}{r_+}-\frac{1}{r_-}\right)\]</div><span>somma di due cariche puntiformi, con i segni</span><i>(2.3)</i>
+  <div>\[r_+^2 = x^2+y^2+\left(z-\frac\delta2\right)^2\]</div><span>dalla (2.1)</span><i></i>
+  <div>\[r_+^2 = x^2+y^2+z^2-\delta z+\frac{\delta^2}{4}\]</div><span>quadrato del binomio</span><i></i>
+  <div>\[r_+^2 \approx r^2-\delta z\]</div><span>butto \(\delta^2/4\): è trascurabile rispetto a \(r^2\)</span><i></i>
+  <div>\[r_-^2 \approx r^2+\delta z\]</div><span>stesso conto, con il segno opposto</span><i></i>
+</div>
+<p>Per avere un'idea: se \(\delta\) è un micron e \(r\) un metro, \(\delta^2\) è un milione di volte più piccolo di \(\delta z\). Ora sostituisco. Uno diviso la radice è la potenza \(-\frac12\).</p>
+<div class="calc">
+  <div>\[\frac{1}{r_+} \approx (r^2-\delta z)^{-1/2}\]</div><span>\(1/\sqrt a = a^{-1/2}\)</span><i></i>
+  <div>\[\frac{1}{r_+} \approx \frac1r\left(1-\frac{\delta z}{r^2}\right)^{-1/2}\]</div><span>raccolgo \(r^2\): fuori diventa \(1/r\)</span><i></i>
+  <div>\[\frac{1}{r_+} \approx \frac1r\left(1+\frac{\delta z}{2r^2}\right)\]</div><span>(2.2) con \(\varepsilon = -\delta z/r^2\): meno per meno, più</span><i></i>
+  <div>\[\frac{1}{r_-} \approx \frac1r\left(1-\frac{\delta z}{2r^2}\right)\]</div><span>(2.2) con \(\varepsilon = +\delta z/r^2\)</span><i></i>
+  <div>\[\frac{1}{r_+}-\frac{1}{r_-} \approx \frac1r\cdot\frac{\delta z}{r^2}\]</div><span>gli 1 si cancellano, le due metà si sommano</span><i></i>
+  <div>\[V(P) = \frac{q\,\delta\,z}{4\pi\varepsilon_0\,r^3}\]</div><span>sostituisco nella (2.3)</span><i>(2.4)</i>
+  <div>\[V(P) = \frac{q\,\delta\,\cos\theta}{4\pi\varepsilon_0\,r^2}\]</div><span>\(z/r = \cos\theta\), con \(\theta\) angolo fra \(\vec r\) e l'asse</span><i>(2.5)</i>
+</div>
+<p>Un controllo immediato: se \(\delta \to 0\) le cariche coincidono e \(V \to 0\), come deve essere.</p>
+
+<h2>2.4 &nbsp;Il momento di dipolo</h2>
+<p>Guarda la (2.5). La carica e la distanza compaiono solo moltiplicate fra loro. Da lontano non puoi distinguere un dipolo con carica grande e distanza piccola da uno con carica piccola e distanza grande: conta solo il prodotto. Vale la pena dargli un nome.</p>
+<div class="box"><span class="lab">Definizione · momento di dipolo elettrico</span>
+  <div class="eq">\[\vec p = q\,\vec\delta\]<span class="nu">(2.6)</span></div>
+  <p>È un vettore diretto <b>dalla carica negativa alla positiva</b>. Si misura in coulomb per metro (C·m).</p></div>
+<p>Il numeratore della (2.5) è \(p\cos\theta\), cioè il prodotto scalare fra \(\vec p\) e il versore \(\hat r\) che punta verso P.</p>
+<div class="box"><span class="lab">Potenziale del dipolo, per \(r \gg \delta\)</span>
+  <div class="eq">\[V(P) = \frac{\vec p\cdot\hat r}{4\pi\varepsilon_0\,r^2} = \frac{p\cos\theta}{4\pi\varepsilon_0\,r^2}\]<span class="nu">(2.7)</span></div></div>
+<p>Due cose da leggere. Il potenziale scende come \(1/r^2\), più in fretta di una carica sola, che scende come \(1/r\). E dipende dalla <b>direzione</b>: è positivo dalla parte di \(+q\), negativo dalla parte di \(-q\), nullo su tutto il piano di mezzo, dove \(\theta = 90°\) (figura 2.2).</p>
+<figure><svg viewBox="0 0 520 216" role="img" aria-label="Superfici equipotenziali del dipolo, positive sopra e negative sotto"><path d="M24.0 108.0L316.0 108.0" stroke="#1b1d22" stroke-width="1.6" fill="none" stroke-dasharray="6 4"/><path d="M170.0 108.0L147.2 106.8L137.8 104.6L130.9 101.8L125.4 98.5L120.9 94.8L117.1 90.8L114.1 86.5L111.7 82.1L110.0 77.4L108.8 72.6L108.1 67.8L108.0 62.9L108.3 58.1L109.2 53.3L110.5 48.5L112.3 43.9L114.5 39.5L117.1 35.2L120.1 31.2L123.5 27.4L127.1 23.9L131.1 20.7L135.4 17.8L139.9 15.3L144.6 13.1L149.4 11.3L154.5 9.8L159.6 8.8L164.8 8.2L170.0 8.0L175.2 8.2L180.4 8.8L185.5 9.8L190.6 11.3L195.4 13.1L200.1 15.3L204.6 17.8L208.9 20.7L212.9 23.9L216.5 27.4L219.9 31.2L222.9 35.2L225.5 39.5L227.7 43.9L229.5 48.5L230.8 53.3L231.7 58.1L232.0 62.9L231.9 67.8L231.2 72.6L230.0 77.4L228.3 82.1L225.9 86.5L222.9 90.8L219.1 94.8L214.6 98.5L209.1 101.8L202.2 104.6L192.8 106.8L170.0 108.0Z" fill="none" stroke="#b3261e" stroke-width="1.7" fill-opacity="1"/><path d="M170.0 108.0L147.2 109.2L137.8 111.4L130.9 114.2L125.4 117.5L120.9 121.2L117.1 125.2L114.1 129.5L111.7 133.9L110.0 138.6L108.8 143.4L108.1 148.2L108.0 153.1L108.3 157.9L109.2 162.7L110.5 167.5L112.3 172.1L114.5 176.5L117.1 180.8L120.1 184.8L123.5 188.6L127.1 192.1L131.1 195.3L135.4 198.2L139.9 200.7L144.6 202.9L149.4 204.7L154.5 206.2L159.6 207.2L164.8 207.8L170.0 208.0L175.2 207.8L180.4 207.2L185.5 206.2L190.6 204.7L195.4 202.9L200.1 200.7L204.6 198.2L208.9 195.3L212.9 192.1L216.5 188.6L219.9 184.8L222.9 180.8L225.5 176.5L227.7 172.1L229.5 167.5L230.8 162.7L231.7 157.9L232.0 153.1L231.9 148.2L231.2 143.4L230.0 138.6L228.3 133.9L225.9 129.5L222.9 125.2L219.1 121.2L214.6 117.5L209.1 114.2L202.2 111.4L192.8 109.2L170.0 108.0Z" fill="none" stroke="#2347c5" stroke-width="1.7" fill-opacity="1"/><path d="M170.0 108.0L153.8 107.2L147.3 105.6L142.4 103.6L138.5 101.3L135.3 98.7L132.6 95.9L130.5 92.8L128.8 89.7L127.5 86.4L126.7 83.0L126.2 79.6L126.1 76.1L126.4 72.7L127.0 69.3L128.0 66.0L129.2 62.7L130.8 59.6L132.6 56.5L134.7 53.7L137.1 51.0L139.7 48.5L142.5 46.3L145.5 44.2L148.7 42.4L152.0 40.9L155.5 39.6L159.0 38.6L162.6 37.9L166.3 37.4L170.0 37.3L173.7 37.4L177.4 37.9L181.0 38.6L184.5 39.6L188.0 40.9L191.3 42.4L194.5 44.2L197.5 46.3L200.3 48.5L202.9 51.0L205.3 53.7L207.4 56.5L209.2 59.6L210.8 62.7L212.0 66.0L213.0 69.3L213.6 72.7L213.9 76.1L213.8 79.6L213.3 83.0L212.5 86.4L211.2 89.7L209.5 92.8L207.4 95.9L204.7 98.7L201.5 101.3L197.6 103.6L192.7 105.6L186.2 107.2L170.0 108.0Z" fill="none" stroke="#b3261e" stroke-width="1.7" fill-opacity="1"/><path d="M170.0 108.0L153.8 108.8L147.3 110.4L142.4 112.4L138.5 114.7L135.3 117.3L132.6 120.1L130.5 123.2L128.8 126.3L127.5 129.6L126.7 133.0L126.2 136.4L126.1 139.9L126.4 143.3L127.0 146.7L128.0 150.0L129.2 153.3L130.8 156.4L132.6 159.5L134.7 162.3L137.1 165.0L139.7 167.5L142.5 169.7L145.5 171.8L148.7 173.6L152.0 175.1L155.5 176.4L159.0 177.4L162.6 178.1L166.3 178.6L170.0 178.7L173.7 178.6L177.4 178.1L181.0 177.4L184.5 176.4L188.0 175.1L191.3 173.6L194.5 171.8L197.5 169.7L200.3 167.5L202.9 165.0L205.3 162.3L207.4 159.5L209.2 156.4L210.8 153.3L212.0 150.0L213.0 146.7L213.6 143.3L213.9 139.9L213.8 136.4L213.3 133.0L212.5 129.6L211.2 126.3L209.5 123.2L207.4 120.1L204.7 117.3L201.5 114.7L197.6 112.4L192.7 110.4L186.2 108.8L170.0 108.0Z" fill="none" stroke="#2347c5" stroke-width="1.7" fill-opacity="1"/><path d="M170.0 108.0L156.8 107.3L151.4 106.0L147.4 104.4L144.2 102.5L141.6 100.4L139.5 98.1L137.7 95.6L136.4 93.0L135.3 90.3L134.6 87.6L134.3 84.8L134.2 82.0L134.4 79.2L134.9 76.4L135.7 73.7L136.7 71.0L138.0 68.4L139.5 66.0L141.2 63.7L143.1 61.5L145.3 59.4L147.6 57.6L150.0 55.9L152.6 54.5L155.3 53.2L158.1 52.1L161.0 51.3L164.0 50.7L167.0 50.4L170.0 50.3L173.0 50.4L176.0 50.7L179.0 51.3L181.9 52.1L184.7 53.2L187.4 54.5L190.0 55.9L192.4 57.6L194.7 59.4L196.9 61.5L198.8 63.7L200.5 66.0L202.0 68.4L203.3 71.0L204.3 73.7L205.1 76.4L205.6 79.2L205.8 82.0L205.7 84.8L205.4 87.6L204.7 90.3L203.6 93.0L202.3 95.6L200.5 98.1L198.4 100.4L195.8 102.5L192.6 104.4L188.6 106.0L183.2 107.3L170.0 108.0Z" fill="none" stroke="#b3261e" stroke-width="1.7" fill-opacity="1"/><path d="M170.0 108.0L156.8 108.7L151.4 110.0L147.4 111.6L144.2 113.5L141.6 115.6L139.5 117.9L137.7 120.4L136.4 123.0L135.3 125.7L134.6 128.4L134.3 131.2L134.2 134.0L134.4 136.8L134.9 139.6L135.7 142.3L136.7 145.0L138.0 147.6L139.5 150.0L141.2 152.3L143.1 154.5L145.3 156.6L147.6 158.4L150.0 160.1L152.6 161.5L155.3 162.8L158.1 163.9L161.0 164.7L164.0 165.3L167.0 165.6L170.0 165.7L173.0 165.6L176.0 165.3L179.0 164.7L181.9 163.9L184.7 162.8L187.4 161.5L190.0 160.1L192.4 158.4L194.7 156.6L196.9 154.5L198.8 152.3L200.5 150.0L202.0 147.6L203.3 145.0L204.3 142.3L205.1 139.6L205.6 136.8L205.8 134.0L205.7 131.2L205.4 128.4L204.7 125.7L203.6 123.0L202.3 120.4L200.5 117.9L198.4 115.6L195.8 113.5L192.6 111.6L188.6 110.0L183.2 108.7L170.0 108.0Z" fill="none" stroke="#2347c5" stroke-width="1.7" fill-opacity="1"/><path d="M170.0 108.0L158.6 107.4L153.9 106.3L150.5 104.9L147.7 103.3L145.4 101.4L143.6 99.4L142.1 97.3L140.9 95.0L140.0 92.7L139.4 90.3L139.1 87.9L139.0 85.5L139.2 83.0L139.6 80.6L140.3 78.3L141.2 76.0L142.3 73.7L143.6 71.6L145.1 69.6L146.7 67.7L148.6 65.9L150.6 64.3L152.7 62.9L154.9 61.6L157.3 60.5L159.7 59.6L162.2 58.9L164.8 58.4L167.4 58.1L170.0 58.0L172.6 58.1L175.2 58.4L177.8 58.9L180.3 59.6L182.7 60.5L185.1 61.6L187.3 62.9L189.4 64.3L191.4 65.9L193.3 67.7L194.9 69.6L196.4 71.6L197.7 73.7L198.8 76.0L199.7 78.3L200.4 80.6L200.8 83.0L201.0 85.5L200.9 87.9L200.6 90.3L200.0 92.7L199.1 95.0L197.9 97.3L196.4 99.4L194.6 101.4L192.3 103.3L189.5 104.9L186.1 106.3L181.4 107.4L170.0 108.0Z" fill="none" stroke="#b3261e" stroke-width="1.7" fill-opacity="1"/><path d="M170.0 108.0L158.6 108.6L153.9 109.7L150.5 111.1L147.7 112.7L145.4 114.6L143.6 116.6L142.1 118.7L140.9 121.0L140.0 123.3L139.4 125.7L139.1 128.1L139.0 130.5L139.2 133.0L139.6 135.4L140.3 137.7L141.2 140.0L142.3 142.3L143.6 144.4L145.1 146.4L146.7 148.3L148.6 150.1L150.6 151.7L152.7 153.1L154.9 154.4L157.3 155.5L159.7 156.4L162.2 157.1L164.8 157.6L167.4 157.9L170.0 158.0L172.6 157.9L175.2 157.6L177.8 157.1L180.3 156.4L182.7 155.5L185.1 154.4L187.3 153.1L189.4 151.7L191.4 150.1L193.3 148.3L194.9 146.4L196.4 144.4L197.7 142.3L198.8 140.0L199.7 137.7L200.4 135.4L200.8 133.0L201.0 130.5L200.9 128.1L200.6 125.7L200.0 123.3L199.1 121.0L197.9 118.7L196.4 116.6L194.6 114.6L192.3 112.7L189.5 111.1L186.1 109.7L181.4 108.6L170.0 108.0Z" fill="none" stroke="#2347c5" stroke-width="1.7" fill-opacity="1"/><circle cx="170.0" cy="108.0" r="5.0" fill="#fff" stroke="#fff" stroke-width="1"/><path d="M170.0 121.0L170.0 102.0" stroke="#1b1d22" stroke-width="2.6" fill="none"/><path d="M170.0 93.0L174.1 102.0L165.9 102.0Z" fill="#1b1d22"/><text x="322.0" y="113.0" font-size="13" fill="#1b1d22" text-anchor="start" font-weight="700">V = 0</text><text x="276.0" y="30.0" font-size="13" fill="#b3261e" text-anchor="start" font-weight="700">V &gt; 0</text><text x="276.0" y="196.0" font-size="13" fill="#2347c5" text-anchor="start" font-weight="700">V &lt; 0</text><text x="388.0" y="66.0" font-size="12" fill="#5b6270" text-anchor="start">dalla parte di +q</text><text x="388.0" y="113.0" font-size="12" fill="#5b6270" text-anchor="start">piano di mezzo</text><text x="388.0" y="156.0" font-size="12" fill="#5b6270" text-anchor="start">dalla parte di −q</text></svg><figcaption><b>Figura 2.2</b> &nbsp;Le superfici equipotenziali del dipolo, per valori equidistanti. Il piano di mezzo ha V = 0.</figcaption></figure>
+<div class="oss"><p><b>Lo stesso risultato con un disegno.</b> Da molto lontano le due congiungenti sono quasi parallele (figura 2.3). Il cammino da \(-q\) è più lungo di un tratto \(\delta\cos\theta\), l'ombra di \(\delta\) sulla direzione di P. Faccio il denominatore comune:</p><div class="eq">\[\frac1{r_+}-\frac1{r_-} = \frac{r_--r_+}{r_+\,r_-} \approx \frac{\delta\cos\theta}{r^2}\]</div><p>È di nuovo la (2.5). In aula c'è solo la dimostrazione con le coordinate. Questa serve per ricordarla.</p></div>
+<figure><svg viewBox="0 0 520 178" role="img" aria-label="Le due congiungenti parallele e la differenza di cammino delta coseno theta"><path d="M150.0 62.0L213.0 12.7" stroke="#b3261e" stroke-width="1.8" fill="none"/><path d="M150.0 150.0L319.4 17.6" stroke="#2347c5" stroke-width="1.8" fill="none"/><path d="M150.0 150.0L192.7 116.6" stroke="#1b1d22" stroke-width="4" fill="none"/><path d="M150.0 62.0L192.7 116.6" stroke="#5b6270" stroke-width="1.3" fill="none" stroke-dasharray="4 3"/><path d="M150.0 150.0L150.0 62.0" stroke="#1b1d22" stroke-width="2" fill="none"/><path d="M176.8 129.1A34 34 0 0 0 150.0 116.0" fill="none" stroke="#5b6270" stroke-width="1.2" fill-opacity="1"/><text x="171.0" y="110.9" font-size="14" fill="#1b1d22" text-anchor="middle" font-weight="700">θ</text><path d="M185.6 122.2L180.1 115.1L187.2 109.6" fill="none" stroke="#5b6270" stroke-width="1.2" fill-opacity="1"/><circle cx="150.0" cy="62.0" r="10.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="150.0" y="67.5" font-size="16.5" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><circle cx="150.0" cy="150.0" r="10.0" fill="#fff" stroke="#2347c5" stroke-width="1.8"/><text x="150.0" y="155.5" font-size="16.5" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><text x="134.0" y="110.0" font-size="15" fill="#1b1d22" text-anchor="end" font-weight="700">δ</text><text x="206.0" y="146.0" font-size="14" fill="#1b1d22" text-anchor="start" font-weight="700">δ cosθ</text><text x="196.0" y="20.0" font-size="14" fill="#b3261e" text-anchor="end" font-weight="700">r<tspan dy="4" font-size="10.5">+</tspan></text><text x="300.0" y="62.0" font-size="14" fill="#2347c5" text-anchor="start" font-weight="700">r<tspan dy="4" font-size="10.5">−</tspan></text><text x="350.0" y="92.0" font-size="12.5" fill="#5b6270" text-anchor="start">P è lontanissimo</text><text x="350.0" y="109.0" font-size="12.5" fill="#5b6270" text-anchor="start">lungo questa direzione</text><text x="350.0" y="140.0" font-size="14" fill="#1b1d22" text-anchor="start" font-weight="700">r<tspan dy="4" font-size="10.5">−</tspan><tspan dy="-4"> </tspan>− r<tspan dy="4" font-size="10.5">+</tspan><tspan dy="-4"> </tspan>≈ δ cosθ</text></svg><figcaption><b>Figura 2.3</b> &nbsp;Da lontano le due strade sono parallele. La loro differenza è il lato δ cosθ del triangolo.</figcaption></figure>
+
+<!-- ======================= ARGOMENTO 3 ======================= -->
+<div class="arg" data-arg="3">
+  <div class="cap">BLOCCO 1 · TEORIA · ARGOMENTO 3</div>
+  <h1 data-ind="3">Il campo del dipolo</h1>
+  <div class="dom"><p>Sopra il dipolo il campo va in su. Di fianco va in giù. In mezzo che cosa fa?</p></div>
+</div>
+<h2>3.1 &nbsp;La componente lungo l'asse</h2>
+<p>Uso \(\vec E = -\nabla V\). Prima si deriva, poi si mettono le coordinate del punto. Per derivare conviene la forma (2.4), con \(p = q\delta\):</p>
+<div class="eq">\[V = \frac{p}{4\pi\varepsilon_0}\;z\,r^{-3}\qquad r = (x^2+y^2+z^2)^{1/2}\]<span class="nu">(3.1)</span></div>
+<p>La \(z\) compare due volte: da sola, e nascosta dentro \(r\). Serve quindi la derivata di un prodotto. Preparo prima il pezzo nascosto.</p>
+<div class="calc">
+  <div>\[\frac{\partial r}{\partial z} = \frac12(x^2+y^2+z^2)^{-1/2}\cdot2z = \frac zr\]</div><span>derivata di una potenza, per la derivata di ciò che c'è dentro</span><i></i>
+  <div>\[\frac{\partial\,r^{-3}}{\partial z} = -3\,r^{-4}\cdot\frac zr = -\frac{3z}{r^5}\]</div><span>di nuovo funzione composta</span><i>(3.2)</i>
+</div>
+<p>Ora il prodotto.</p>
+<div class="calc">
+  <div>\[\frac{\partial}{\partial z}\bigl(z\,r^{-3}\bigr) = 1\cdot r^{-3}+z\cdot\left(-\frac{3z}{r^5}\right)\]</div><span>derivo la prima, poi la seconda</span><i></i>
+  <div>\[E_z = -\frac{p}{4\pi\varepsilon_0}\left(\frac{1}{r^3}-\frac{3z^2}{r^5}\right)\]</div><span>\(E_z = -\partial V/\partial z\)</span><i></i>
+  <div>\[E_z = \frac{p}{4\pi\varepsilon_0\,r^3}\left(\frac{3z^2}{r^2}-1\right)\]</div><span>raccolgo \(1/r^3\) e porto dentro il meno</span><i></i>
+  <div>\[E_z = \frac{p}{4\pi\varepsilon_0\,r^3}\,(3\cos^2\theta-1)\]</div><span>\(z/r = \cos\theta\)</span><i>(3.3)</i>
+</div>
+
+<h2>3.2 &nbsp;La componente perpendicolare all'asse</h2>
+<p>Per \(x\) è più semplice: la \(x\) sta solo dentro \(r\), quindi \(z\) è una costante.</p>
+<div class="calc">
+  <div>\[\frac{\partial\,r^{-3}}{\partial x} = -\frac{3x}{r^5}\]</div><span>come la (3.2), con \(x\) al posto di \(z\)</span><i></i>
+  <div>\[E_x = -\frac{p\,z}{4\pi\varepsilon_0}\left(-\frac{3x}{r^5}\right) = \frac{3p\,x\,z}{4\pi\varepsilon_0\,r^5}\]</div><span>meno per meno</span><i></i>
+  <div>\[E_y = \frac{3p\,y\,z}{4\pi\varepsilon_0\,r^5}\]</div><span>stesso conto con \(y\)</span><i></i>
+  <div>\[E_\perp = \sqrt{E_x^2+E_y^2} = \frac{3p\,z\sqrt{x^2+y^2}}{4\pi\varepsilon_0\,r^5}\]</div><span>Pitagora nel piano orizzontale, per \(z \ge 0\)</span><i></i>
+  <div>\[E_\perp = \frac{3p\,\sin\theta\cos\theta}{4\pi\varepsilon_0\,r^3}\]</div><span>\(\sqrt{x^2+y^2}/r = \sin\theta\)</span><i>(3.4)</i>
+</div>
+<p>\(E_\perp\) sta nel piano che contiene l'asse e P (figura 3.1). Con il segno della (3.4), un valore positivo vuol dire che si allontana dall'asse. Sotto il dipolo \(\cos\theta\) è negativo, e \(E_\perp\) punta verso l'asse.</p>
+<figure><svg viewBox="0 0 520 186" role="img" aria-label="Campo nel punto P scomposto in componente lungo z e componente perpendicolare"><path d="M120.0 182.0L120.0 20.0" stroke="#b9bfca" stroke-width="1.4" fill="none"/><path d="M120.0 12.0L123.6 20.0L116.4 20.0Z" fill="#b9bfca"/><text x="112.0" y="20.0" font-size="13" fill="#5b6270" text-anchor="end" font-weight="700">z</text><path d="M120.0 158.0L176.4 80.3" stroke="#5b6270" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/><path d="M148.2 119.2A48 48 0 0 0 120.0 110.0" fill="none" stroke="#5b6270" stroke-width="1.2" fill-opacity="1"/><text x="139.2" y="103.0" font-size="14" fill="#1b1d22" text-anchor="middle" font-weight="700">θ</text><path d="M120.0 174.0L120.0 144.0" stroke="#1b1d22" stroke-width="3" fill="none"/><path d="M120.0 134.0L124.5 144.0L115.5 144.0Z" fill="#1b1d22"/><text x="110.0" y="158.0" font-size="15" fill="#1b1d22" text-anchor="end" font-weight="700">p</text><text x="162.0" y="136.0" font-size="14" fill="#5b6270" text-anchor="start" font-weight="700">r</text><path d="M222.4 80.3L222.4 49.3" stroke="#b9bfca" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/><path d="M176.4 49.3L222.4 49.3" stroke="#b9bfca" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/><path d="M176.4 80.3L214.4 80.3" stroke="#2347c5" stroke-width="2.2" fill="none"/><path d="M222.4 80.3L214.4 83.9L214.4 76.7Z" fill="#2347c5"/><path d="M176.4 80.3L176.4 57.3" stroke="#2347c5" stroke-width="2.2" fill="none"/><path d="M176.4 49.3L180.0 57.3L172.8 57.3Z" fill="#2347c5"/><path d="M176.4 80.3L214.1 54.9" stroke="#b3261e" stroke-width="2.6" fill="none"/><path d="M222.4 49.3L216.7 58.6L211.6 51.1Z" fill="#b3261e"/><circle cx="176.4" cy="80.3" r="4.2" fill="#1b1d22" stroke="#1b1d22" stroke-width="1"/><text x="180.4" y="99.3" font-size="14" fill="#1b1d22" text-anchor="start" font-weight="700">P</text><text x="168.4" y="65.3" font-size="14" fill="#2347c5" text-anchor="end" font-weight="700">E<tspan dy="4" font-size="10">z</tspan></text><text x="224.4" y="98.3" font-size="14" fill="#2347c5" text-anchor="middle" font-weight="700">E<tspan dy="4" font-size="10">⊥</tspan></text><text x="230.4" y="51.3" font-size="15" fill="#b3261e" text-anchor="start" font-weight="700">E</text><text x="318.0" y="92.0" font-size="12.5" fill="#1b1d22" text-anchor="start" font-weight="700">E non è diretto lungo r:</text><text x="318.0" y="109.0" font-size="12.5" fill="#5b6270" text-anchor="start">è più inclinato verso l’esterno</text></svg><figcaption><b>Figura 3.1</b> &nbsp;Il campo in un punto P e le sue due componenti.</figcaption></figure>
+<div class="box"><span class="lab">Campo del dipolo, per \(r \gg \delta\)</span>
+  <p>Le componenti sono la (3.3) e la (3.4). Il modulo si trova con Pitagora:</p>
+  <div class="eq">\[E = \frac{p}{4\pi\varepsilon_0\,r^3}\,\sqrt{1+3\cos^2\theta}\]<span class="nu">(3.5)</span></div></div>
+<div class="calc">
+  <div>\[(3\cos^2\theta-1)^2 = 9\cos^4\theta-6\cos^2\theta+1\]</div><span>quadrato di \(E_z\), senza il fattore davanti</span><i></i>
+  <div>\[9\sin^2\theta\cos^2\theta = 9\cos^2\theta-9\cos^4\theta\]</div><span>quadrato di \(E_\perp\), con \(\sin^2\theta = 1-\cos^2\theta\)</span><i></i>
+  <div>\[\text{somma} = 1+3\cos^2\theta\]</div><span>i termini \(\cos^4\theta\) si cancellano</span><i></i>
+</div>
+
+<h2>3.3 &nbsp;Le direzioni notevoli</h2>
+<p>Giro attorno al dipolo restando sempre alla stessa distanza \(r\). Uso come unità di misura il valore \(E_0 = p/4\pi\varepsilon_0r^3\).</p>
+<table class="tab"><tr><th>\(\theta\)</th><th>Dove sono</th><th>\(E_z\)</th><th>\(E_\perp\)</th><th>Il campo</th></tr>
+<tr><td>0°</td><td>sull'asse, sopra</td><td>\(+2E_0\)</td><td>0</td><td>verso di \(\vec p\)</td></tr>
+<tr><td>54,7°</td><td>\(\cos\theta = 1/\sqrt3\)</td><td>0</td><td>\(+\sqrt2\,E_0\)</td><td>perpendicolare all'asse</td></tr>
+<tr><td>90°</td><td>piano di mezzo</td><td>\(-E_0\)</td><td>0</td><td>opposto a \(\vec p\)</td></tr>
+<tr><td>180°</td><td>sull'asse, sotto</td><td>\(+2E_0\)</td><td>0</td><td>verso di \(\vec p\)</td></tr></table>
+<div class="err"><p><b>Il tranello dei 90°.</b> Sul piano di mezzo viene da dire che il campo è perpendicolare all'asse. È il contrario: lì si annulla \(E_\perp\), e il campo è parallelo all'asse, opposto a \(\vec p\). Perpendicolare all'asse lo è a 54,7° e a 125,3°, dove \(3\cos^2\theta = 1\).</p></div>
+<p>Sul piano di mezzo ritrovi anche una lezione di MT03: il potenziale è zero, il campo no.</p>
+
+<h2>3.4 &nbsp;Le linee di forza</h2>
+<p>Mettendo insieme le direzioni si ottiene il disegno della figura 3.2. Segui una linea. Parte dal dipolo verso l'alto, si apre, e attraversa orizzontale la retta a 54,7°. Poi scende, passa verticale il piano di mezzo e rientra da sotto.</p>
+<figure><svg viewBox="0 0 520 284" role="img" aria-label="Linee di forza del dipolo con le direzioni a 54,7 gradi dove il campo è orizzontale"><path d="M196.0 142.0L331.5 46.2" stroke="#b3261e" stroke-width="1.2" fill="none" stroke-dasharray="6 4"/><path d="M196.0 142.0L60.5 46.2" stroke="#b3261e" stroke-width="1.2" fill="none" stroke-dasharray="6 4"/><path d="M196.0 142.0L331.5 237.8" stroke="#b3261e" stroke-width="1.2" fill="none" stroke-dasharray="6 4"/><path d="M196.0 142.0L60.5 237.8" stroke="#b3261e" stroke-width="1.2" fill="none" stroke-dasharray="6 4"/><path d="M196.6 139.5L196.9 138.8L197.3 138.0L197.8 137.2L198.3 136.3L199.0 135.4L199.7 134.4L200.6 133.4L201.5 132.5L202.5 131.5L203.7 130.6L204.9 129.7L206.3 128.9L207.7 128.1L209.2 127.4L210.7 126.7L212.4 126.2L214.1 125.7L215.8 125.4L217.5 125.2L219.3 125.1L221.1 125.1L222.8 125.2L224.6 125.5L226.3 125.9L227.9 126.4L229.5 127.1L231.1 127.8L232.5 128.7L233.9 129.7L235.1 130.8L236.2 132.0L237.2 133.2L238.0 134.6L238.7 136.0L239.3 137.5L239.7 138.9L239.9 140.5L240.0 142.0L239.9 143.5L239.7 145.1L239.3 146.5L238.7 148.0L238.0 149.4L237.2 150.8L236.2 152.0L235.1 153.2L233.9 154.3L232.5 155.3L231.1 156.2L229.5 156.9L227.9 157.6L226.3 158.1L224.6 158.5L222.8 158.8L221.1 158.9L219.3 158.9L217.5 158.8L215.8 158.6L214.1 158.3L212.4 157.8L210.7 157.3L209.2 156.6L207.7 155.9L206.3 155.1L204.9 154.3L203.7 153.4L202.5 152.5L201.5 151.5L200.6 150.6L199.7 149.6L199.0 148.6L198.3 147.7L197.8 146.8L197.3 146.0L196.9 145.2L196.6 144.5" fill="none" stroke="#2347c5" stroke-width="1.5" fill-opacity="1"/><path d="M240 148L236 138L244 138Z" fill="#2347c5" stroke="#2347c5" stroke-width="0.5" fill-opacity="1"/><path d="M195.4 139.5L195.1 138.8L194.7 138.0L194.2 137.2L193.7 136.3L193.0 135.4L192.3 134.4L191.4 133.4L190.5 132.5L189.5 131.5L188.3 130.6L187.1 129.7L185.7 128.9L184.3 128.1L182.8 127.4L181.3 126.7L179.6 126.2L177.9 125.7L176.2 125.4L174.5 125.2L172.7 125.1L170.9 125.1L169.2 125.2L167.4 125.5L165.7 125.9L164.1 126.4L162.5 127.1L160.9 127.8L159.5 128.7L158.1 129.7L156.9 130.8L155.8 132.0L154.8 133.2L154.0 134.6L153.3 136.0L152.7 137.5L152.3 138.9L152.1 140.5L152.0 142.0L152.1 143.5L152.3 145.1L152.7 146.5L153.3 148.0L154.0 149.4L154.8 150.8L155.8 152.0L156.9 153.2L158.1 154.3L159.5 155.3L160.9 156.2L162.5 156.9L164.1 157.6L165.7 158.1L167.4 158.5L169.2 158.8L170.9 158.9L172.7 158.9L174.5 158.8L176.2 158.6L177.9 158.3L179.6 157.8L181.3 157.3L182.8 156.6L184.3 155.9L185.7 155.1L187.1 154.3L188.3 153.4L189.5 152.5L190.5 151.5L191.4 150.6L192.3 149.6L193.0 148.6L193.7 147.7L194.2 146.8L194.7 146.0L195.1 145.2L195.4 144.5" fill="none" stroke="#2347c5" stroke-width="1.5" fill-opacity="1"/><path d="M152 148L148 138L156 138Z" fill="#2347c5" stroke="#2347c5" stroke-width="0.5" fill-opacity="1"/><path d="M197.1 137.6L197.6 136.3L198.3 134.9L199.1 133.4L200.1 131.9L201.2 130.2L202.6 128.5L204.1 126.8L205.8 125.1L207.6 123.4L209.6 121.8L211.8 120.2L214.2 118.7L216.7 117.3L219.4 116.0L222.1 114.9L225.0 114.0L228.0 113.2L231.1 112.6L234.2 112.2L237.3 112.0L240.4 112.0L243.6 112.3L246.7 112.8L249.7 113.5L252.6 114.4L255.5 115.5L258.2 116.9L260.7 118.4L263.1 120.2L265.3 122.1L267.3 124.2L269.0 126.5L270.5 128.9L271.7 131.4L272.7 133.9L273.4 136.6L273.9 139.3L274.0 142.0L273.9 144.7L273.4 147.4L272.7 150.1L271.7 152.6L270.5 155.1L269.0 157.5L267.3 159.8L265.3 161.9L263.1 163.8L260.7 165.6L258.2 167.1L255.5 168.5L252.6 169.6L249.7 170.5L246.7 171.2L243.6 171.7L240.4 172.0L237.3 172.0L234.2 171.8L231.1 171.4L228.0 170.8L225.0 170.0L222.1 169.1L219.4 168.0L216.7 166.7L214.2 165.3L211.8 163.8L209.6 162.2L207.6 160.6L205.8 158.9L204.1 157.2L202.6 155.5L201.2 153.8L200.1 152.1L199.1 150.6L198.3 149.1L197.6 147.7L197.1 146.4" fill="none" stroke="#2347c5" stroke-width="1.5" fill-opacity="1"/><path d="M274 148L270 138L278 138Z" fill="#2347c5" stroke="#2347c5" stroke-width="0.5" fill-opacity="1"/><path d="M194.9 137.6L194.4 136.3L193.7 134.9L192.9 133.4L191.9 131.9L190.8 130.2L189.4 128.5L187.9 126.8L186.2 125.1L184.4 123.4L182.4 121.8L180.2 120.2L177.8 118.7L175.3 117.3L172.6 116.0L169.9 114.9L167.0 114.0L164.0 113.2L160.9 112.6L157.8 112.2L154.7 112.0L151.6 112.0L148.4 112.3L145.3 112.8L142.3 113.5L139.4 114.4L136.5 115.5L133.8 116.9L131.3 118.4L128.9 120.2L126.7 122.1L124.7 124.2L123.0 126.5L121.5 128.9L120.3 131.4L119.3 133.9L118.6 136.6L118.1 139.3L118.0 142.0L118.1 144.7L118.6 147.4L119.3 150.1L120.3 152.6L121.5 155.1L123.0 157.5L124.7 159.8L126.7 161.9L128.9 163.8L131.3 165.6L133.8 167.1L136.5 168.5L139.4 169.6L142.3 170.5L145.3 171.2L148.4 171.7L151.6 172.0L154.7 172.0L157.8 171.8L160.9 171.4L164.0 170.8L167.0 170.0L169.9 169.1L172.6 168.0L175.3 166.7L177.8 165.3L180.2 163.8L182.4 162.2L184.4 160.6L186.2 158.9L187.9 157.2L189.4 155.5L190.8 153.8L191.9 152.1L192.9 150.6L193.7 149.1L194.4 147.7L194.9 146.4" fill="none" stroke="#2347c5" stroke-width="1.5" fill-opacity="1"/><path d="M118 148L114 138L122 138Z" fill="#2347c5" stroke="#2347c5" stroke-width="0.5" fill-opacity="1"/><path d="M197.7 135.3L198.5 133.4L199.5 131.3L200.7 129.0L202.2 126.6L203.9 124.2L205.9 121.6L208.2 119.0L210.8 116.5L213.6 113.9L216.6 111.4L220.0 109.0L223.5 106.8L227.3 104.7L231.4 102.7L235.6 101.0L239.9 99.6L244.4 98.4L249.0 97.5L253.7 96.9L258.5 96.6L263.2 96.6L268.0 97.0L272.6 97.8L277.2 98.8L281.7 100.2L286.0 101.9L290.1 104.0L293.9 106.4L297.5 109.0L300.8 111.9L303.8 115.1L306.4 118.5L308.7 122.1L310.6 125.9L312.1 129.8L313.1 133.8L313.8 137.9L314.0 142.0L313.8 146.1L313.1 150.2L312.1 154.2L310.6 158.1L308.7 161.9L306.4 165.5L303.8 168.9L300.8 172.1L297.5 175.0L293.9 177.6L290.1 180.0L286.0 182.1L281.7 183.8L277.2 185.2L272.6 186.2L268.0 187.0L263.2 187.4L258.5 187.4L253.7 187.1L249.0 186.5L244.4 185.6L239.9 184.4L235.6 183.0L231.4 181.3L227.3 179.3L223.5 177.2L220.0 175.0L216.6 172.6L213.6 170.1L210.8 167.5L208.2 165.0L205.9 162.4L203.9 159.8L202.2 157.4L200.7 155.0L199.5 152.7L198.5 150.6L197.7 148.7" fill="none" stroke="#2347c5" stroke-width="1.5" fill-opacity="1"/><path d="M314 148L310 138L318 138Z" fill="#2347c5" stroke="#2347c5" stroke-width="0.5" fill-opacity="1"/><path d="M194.3 135.3L193.5 133.4L192.5 131.3L191.3 129.0L189.8 126.6L188.1 124.2L186.1 121.6L183.8 119.0L181.2 116.5L178.4 113.9L175.4 111.4L172.0 109.0L168.5 106.8L164.7 104.7L160.6 102.7L156.4 101.0L152.1 99.6L147.6 98.4L143.0 97.5L138.3 96.9L133.5 96.6L128.8 96.6L124.0 97.0L119.4 97.8L114.8 98.8L110.3 100.2L106.0 101.9L101.9 104.0L98.1 106.4L94.5 109.0L91.2 111.9L88.2 115.1L85.6 118.5L83.3 122.1L81.4 125.9L79.9 129.8L78.9 133.8L78.2 137.9L78.0 142.0L78.2 146.1L78.9 150.2L79.9 154.2L81.4 158.1L83.3 161.9L85.6 165.5L88.2 168.9L91.2 172.1L94.5 175.0L98.1 177.6L101.9 180.0L106.0 182.1L110.3 183.8L114.8 185.2L119.4 186.2L124.0 187.0L128.8 187.4L133.5 187.4L138.3 187.1L143.0 186.5L147.6 185.6L152.1 184.4L156.4 183.0L160.6 181.3L164.7 179.3L168.5 177.2L172.0 175.0L175.4 172.6L178.4 170.1L181.2 167.5L183.8 165.0L186.1 162.4L188.1 159.8L189.8 157.4L191.3 155.0L192.5 152.7L193.5 150.6L194.3 148.7" fill="none" stroke="#2347c5" stroke-width="1.5" fill-opacity="1"/><path d="M78 148L74 138L82 138Z" fill="#2347c5" stroke="#2347c5" stroke-width="0.5" fill-opacity="1"/><path d="M198.4 132.5L199.5 129.7L201.0 126.7L202.7 123.5L204.8 120.1L207.3 116.6L210.2 113.0L213.4 109.3L217.0 105.6L221.0 102.0L225.4 98.4L230.1 95.0L235.2 91.8L240.6 88.8L246.3 86.1L252.3 83.7L258.5 81.6L264.9 79.9L271.5 78.6L278.2 77.8L285.0 77.4L291.7 77.4L298.5 78.0L305.1 79.0L311.6 80.5L318.0 82.5L324.1 85.0L329.9 87.9L335.4 91.3L340.5 95.0L345.2 99.2L349.5 103.7L353.2 108.6L356.5 113.7L359.1 119.1L361.3 124.6L362.8 130.3L363.7 136.1L364.0 142.0L363.7 147.9L362.8 153.7L361.3 159.4L359.1 164.9L356.5 170.3L353.2 175.4L349.5 180.3L345.2 184.8L340.5 189.0L335.4 192.7L329.9 196.1L324.1 199.0L318.0 201.5L311.6 203.5L305.1 205.0L298.5 206.0L291.7 206.6L285.0 206.6L278.2 206.2L271.5 205.4L264.9 204.1L258.5 202.4L252.3 200.3L246.3 197.9L240.6 195.2L235.2 192.2L230.1 189.0L225.4 185.6L221.0 182.0L217.0 178.4L213.4 174.7L210.2 171.0L207.3 167.4L204.8 163.9L202.7 160.5L201.0 157.3L199.5 154.3L198.4 151.5" fill="none" stroke="#2347c5" stroke-width="1.5" fill-opacity="1"/><path d="M364 148L360 138L368 138Z" fill="#2347c5" stroke="#2347c5" stroke-width="0.5" fill-opacity="1"/><path d="M193.6 132.5L192.5 129.7L191.0 126.7L189.3 123.5L187.2 120.1L184.7 116.6L181.8 113.0L178.6 109.3L175.0 105.6L171.0 102.0L166.6 98.4L161.9 95.0L156.8 91.8L151.4 88.8L145.7 86.1L139.7 83.7L133.5 81.6L127.1 79.9L120.5 78.6L113.8 77.8L107.0 77.4L100.3 77.4L93.5 78.0L86.9 79.0L80.4 80.5L74.0 82.5L67.9 85.0L62.1 87.9L56.6 91.3L51.5 95.0L46.8 99.2L42.5 103.7L38.8 108.6L35.5 113.7L32.9 119.1L30.7 124.6L29.2 130.3L28.3 136.1L28.0 142.0L28.3 147.9L29.2 153.7L30.7 159.4L32.9 164.9L35.5 170.3L38.8 175.4L42.5 180.3L46.8 184.8L51.5 189.0L56.6 192.7L62.1 196.1L67.9 199.0L74.0 201.5L80.4 203.5L86.9 205.0L93.5 206.0L100.3 206.6L107.0 206.6L113.8 206.2L120.5 205.4L127.1 204.1L133.5 202.4L139.7 200.3L145.7 197.9L151.4 195.2L156.8 192.2L161.9 189.0L166.6 185.6L171.0 182.0L175.0 178.4L178.6 174.7L181.8 171.0L184.7 167.4L187.2 163.9L189.3 160.5L191.0 157.3L192.5 154.3L193.6 151.5" fill="none" stroke="#2347c5" stroke-width="1.5" fill-opacity="1"/><path d="M28 148L24 138L32 138Z" fill="#2347c5" stroke="#2347c5" stroke-width="0.5" fill-opacity="1"/><path d="M196.0 122.0L196.0 22.0" stroke="#2347c5" stroke-width="1.5" fill="none"/><path d="M196.0 14.0L199.6 22.0L192.4 22.0Z" fill="#2347c5"/><path d="M196.0 270.0L196.0 184.0" stroke="#2347c5" stroke-width="1.5" fill="none"/><path d="M196.0 176.0L199.6 184.0L192.4 184.0Z" fill="#2347c5"/><path d="M223.5 112.0L247.5 112.0" stroke="#b3261e" stroke-width="2.4" fill="none"/><path d="M255.5 112.0L247.5 115.6L247.5 108.4Z" fill="#b3261e"/><path d="M168.5 112.0L144.5 112.0" stroke="#b3261e" stroke-width="2.4" fill="none"/><path d="M136.5 112.0L144.5 108.4L144.5 115.6Z" fill="#b3261e"/><path d="M253.5 172.0L229.5 172.0" stroke="#b3261e" stroke-width="2.4" fill="none"/><path d="M221.5 172.0L229.5 168.4L229.5 175.6Z" fill="#b3261e"/><path d="M138.5 172.0L162.5 172.0" stroke="#b3261e" stroke-width="2.4" fill="none"/><path d="M170.5 172.0L162.5 175.6L162.5 168.4Z" fill="#b3261e"/><path d="M272.5 77.3L296.5 77.3" stroke="#b3261e" stroke-width="2.4" fill="none"/><path d="M304.5 77.3L296.5 80.9L296.5 73.7Z" fill="#b3261e"/><path d="M119.5 77.3L95.5 77.3" stroke="#b3261e" stroke-width="2.4" fill="none"/><path d="M87.5 77.3L95.5 73.7L95.5 80.9Z" fill="#b3261e"/><path d="M302.5 206.7L278.5 206.7" stroke="#b3261e" stroke-width="2.4" fill="none"/><path d="M270.5 206.7L278.5 203.1L278.5 210.3Z" fill="#b3261e"/><path d="M89.5 206.7L113.5 206.7" stroke="#b3261e" stroke-width="2.4" fill="none"/><path d="M121.5 206.7L113.5 210.3L113.5 203.1Z" fill="#b3261e"/><circle cx="196.0" cy="142.0" r="9.0" fill="#fff" stroke="#fff" stroke-width="1"/><path d="M196.0 158.0L196.0 135.0" stroke="#1b1d22" stroke-width="3.2" fill="none"/><path d="M196.0 124.0L200.9 135.0L191.1 135.0Z" fill="#1b1d22"/><text x="208.0" y="147.0" font-size="15" fill="#1b1d22" text-anchor="start" font-weight="700">p</text><text x="206.0" y="24.0" font-size="12" fill="#1b1d22" text-anchor="start">θ = 0: verso di p</text><text x="206.0" y="274.0" font-size="12" fill="#1b1d22" text-anchor="start">θ = 180°: verso di p</text><text x="376.0" y="146.0" font-size="12" fill="#1b1d22" text-anchor="start">θ = 90°: opposto a p</text><text x="342.0" y="46.0" font-size="12.5" fill="#b3261e" text-anchor="start" font-weight="700">54,7°: E ⊥ asse</text><text x="342.0" y="246.0" font-size="12.5" fill="#b3261e" text-anchor="start" font-weight="700">125,3°: E ⊥ asse</text></svg><figcaption><b>Figura 3.2</b> &nbsp;Le linee di forza del dipolo. Sulle rette tratteggiate il campo è perpendicolare all'asse.</figcaption></figure>
+<p>Visto da lontano sembra che ogni linea si chiuda su se stessa. Non è così. Se ingrandisci il centro, ogni linea esce da \(+q\) ed entra in \(-q\): non passa mai da \(-q\) a \(+q\). Il rotore resta zero, come per ogni campo elettrostatico.</p>
+
+<h2>3.5 &nbsp;Un campo debole</h2>
+<table class="tab"><tr><th></th><th>Potenziale</th><th>Campo</th><th>Se raddoppi \(r\), il campo diventa</th></tr>
+<tr><td>Carica singola</td><td>\(\propto 1/r\)</td><td>\(\propto 1/r^2\)</td><td>un quarto</td></tr>
+<tr><td>Dipolo</td><td>\(\propto 1/r^2\)</td><td>\(\propto 1/r^3\)</td><td>un ottavo</td></tr></table>
+<p>La cancellazione fra le due cariche costa una potenza di \(r\). Per questo il prof dice che il campo generato dal dipolo conta poco, se vicino ci sono altre cariche. Quello che conta davvero è l'effetto contrario: che cosa fa un campo esterno <b>al</b> dipolo. È il blocco 2.</p>
+<div class="oss"><p><b>Per la lode.</b> Le due componenti si scrivono in un colpo solo, senza scegliere gli assi: \(\vec E = \frac{1}{4\pi\varepsilon_0r^3}\bigl[3(\vec p\cdot\hat r)\,\hat r-\vec p\bigr]\). Proiettando su \(z\) torna la (3.3), sulla direzione perpendicolare la (3.4). In aula questa forma non è stata scritta.</p></div>
+
+<!-- ======================= GUIDA ======================= -->
+<div class="arg" data-arg="G" data-hd="Blocco 1 · Il campo del dipolo|Guida ed esercizi">
+  <div class="cap">BLOCCO 1 · GUIDA · CASO 1</div>
+  <h1 data-ind="Caso 1">Potenziale e campo in un punto</h1>
+  <div class="dom"><p>Tre numeri bastano: \(p\), \(r\) e l'angolo.</p></div>
+</div>
+<div><h3>Come lo riconosci</h3>
+<p>Il testo dice «dipolo», «molecola polare», oppure «due cariche \(\pm q\) vicinissime», e chiede \(V\) o \(\vec E\) in un punto lontano.</p></div>
+<div class="box"><span class="lab">Come si risolve</span>
+  <ol><li>Trova \(p = q\delta\) e disegna \(\vec p\), dal meno al più.</li>
+  <li>Controlla che sia \(r \gg \delta\).</li>
+  <li>Misura \(\theta\) <b>a partire da</b> \(\vec p\), non dall'orizzontale.</li>
+  <li>\(V\) dalla (2.7). Per il campo calcola una volta sola \(E_0 = p/4\pi\varepsilon_0r^3\), poi (3.3) e (3.4).</li></ol></div>
+<div><h2>Esercizio svolto: due cariche vicine</h2>
+<p style="margin-top:1.5mm">Due cariche \(\pm2{,}0\) nC distano 3,0 mm. Trova potenziale e campo in un punto P a 20 cm dal centro, in una direzione a 30° da \(\vec p\) (figura G.1).</p></div>
+<figure><svg viewBox="0 0 520 172" role="img" aria-label="Punto P a 30 gradi dal momento di dipolo, con il campo a 46 gradi"><path d="M100.0 162.0L100.0 14.0" stroke="#b9bfca" stroke-width="1.3" fill="none"/><path d="M100.0 162.0L100.0 132.0" stroke="#1b1d22" stroke-width="3" fill="none"/><path d="M100.0 122.0L104.5 132.0L95.5 132.0Z" fill="#1b1d22"/><text x="90.0" y="146.0" font-size="15" fill="#1b1d22" text-anchor="end" font-weight="700">p</text><path d="M100.0 146.0L159.0 43.8" stroke="#5b6270" stroke-width="1.6" fill="none"/><path d="M128.0 97.5A56 56 0 0 0 100.0 90.0" fill="none" stroke="#5b6270" stroke-width="1.2" fill-opacity="1"/><text x="118.1" y="76.4" font-size="12.5" fill="#1b1d22" text-anchor="middle" font-weight="700">30°</text><text x="146.0" y="106.0" font-size="12.5" fill="#5b6270" text-anchor="start">r = 20 cm</text><path d="M159.0 53.8L159.0 9.8" stroke="#b9bfca" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/><path d="M159.0 43.8L184.2 19.5" stroke="#b3261e" stroke-width="2.6" fill="none"/><path d="M190.7 13.3L187.0 22.5L181.4 16.6Z" fill="#b3261e"/><circle cx="159.0" cy="43.8" r="4.2" fill="#1b1d22" stroke="#1b1d22" stroke-width="1"/><text x="150.0" y="47.8" font-size="14" fill="#1b1d22" text-anchor="end" font-weight="700">P</text><text x="197.0" y="19.8" font-size="12.5" fill="#b3261e" text-anchor="start" font-weight="700">E ≈ 12 V/m, a 46° da p</text><text x="300.0" y="120.0" font-size="13" fill="#1b1d22" text-anchor="start" font-weight="700">V ≈ 1,2 V</text><text x="300.0" y="138.0" font-size="12" fill="#5b6270" text-anchor="start">positivo: P è dalla parte di +q</text></svg><figcaption><b>Figura G.1</b> &nbsp;L'angolo si misura dal verso di p. Il campo in P non è diretto lungo r.</figcaption></figure>
+<div class="calc">
+  <div>\[p = q\,\delta = 6{,}0\cdot10^{-12}\ \text{C·m}\]</div><span>\(2{,}0\cdot10^{-9}\cdot3{,}0\cdot10^{-3}\)</span><i></i>
+  <div>\[\frac{r}{\delta} = \frac{200}{3{,}0} \approx 67\]</div><span>molto maggiore di 1: posso usare le formule</span><i></i>
+  <div>\[V = \frac{p\cos30°}{4\pi\varepsilon_0r^2} \approx 1{,}2\ \text{V}\]</div><span>\(r^2 = 0{,}040\) m², \(\cos30° = 0{,}866\)</span><i></i>
+  <div>\[E_0 = \frac{p}{4\pi\varepsilon_0r^3} \approx 6{,}74\ \frac{\text V}{\text m}\]</div><span>\(r^3 = 8{,}0\cdot10^{-3}\) m³</span><i></i>
+  <div>\[E_z = E_0\,(3\cdot0{,}75-1) \approx 8{,}4\ \frac{\text V}{\text m}\]</div><span>\(\cos^230° = 0{,}75\)</span><i></i>
+  <div>\[E_\perp = 3E_0\cdot0{,}50\cdot0{,}866 \approx 8{,}8\ \frac{\text V}{\text m}\]</div><span>\(\sin30°\cos30°\)</span><i></i>
+  <div>\[E = \sqrt{E_z^2+E_\perp^2} \approx 12\ \frac{\text V}{\text m}\]</div><span>Pitagora</span><i></i>
+</div>
+<p>La direzione: \(\tan\alpha = E_\perp/E_z \approx 1{,}04\), quindi \(\vec E\) forma circa 46° con \(\vec p\). Non è diretto come \(\vec r\), che è a 30°.</p>
+<p>Controllo con la (3.5): \(6{,}74\cdot\sqrt{1+2{,}25} \approx 12\) V/m. Torna.</p>
+
+<div><h2>Esercizio per te: una molecola e uno ione</h2>
+<p style="margin-top:1.5mm">Una molecola d'acqua ha \(p = 6{,}2\cdot10^{-30}\) C·m.</p>
+<ol class="lst" type="a"><li>Trova \(V\) ed \(\vec E\) a 2,0 nm, sull'asse e sul piano di mezzo.</li><li>Confronta il campo sull'asse con quello di uno ione di carica \(e\) alla stessa distanza.</li><li>Quanto diventa il rapporto a 20 nm?</li></ol></div>
+<div class="sol"><h3>Svolgimento</h3>
+<p><b>Idea.</b> Sull'asse e sul piano di mezzo una sola componente è diversa da zero.</p></div>
+<div class="calc">
+  <div>\[E_0 = \frac{p}{4\pi\varepsilon_0r^3} \approx 7{,}0\cdot10^6\ \frac{\text V}{\text m}\]</div><span><b>(a)</b> \(r^3 = 8{,}0\cdot10^{-27}\) m³</span><i></i>
+  <div>\[E_{asse} = 2E_0 \approx 1{,}4\cdot10^7\ \frac{\text V}{\text m}\]</div><span>nel verso di \(\vec p\)</span><i></i>
+  <div>\[E_{piano} = E_0 \approx 7{,}0\cdot10^6\ \frac{\text V}{\text m}\]</div><span>opposto a \(\vec p\)</span><i></i>
+  <div>\[V_{asse} \approx \pm1{,}4\cdot10^{-2}\ \text V,\quad V_{piano} = 0\]</div><span>più dalla parte di \(+q\), meno dall'altra</span><i></i>
+  <div>\[E_{ione} = \frac{e}{4\pi\varepsilon_0r^2} \approx 3{,}6\cdot10^8\ \frac{\text V}{\text m}\]</div><span><b>(b)</b> circa 26 volte quello della molecola</span><i></i>
+</div>
+<p><b>(c)</b> Il rapporto fra i due campi è \(er/2p\), proporzionale a \(r\). A distanza dieci volte maggiore diventa circa 260.</p>
+<div><h3>Controllo il risultato</h3>
+<ul class="lst"><li><b>Unità:</b> \(er/p\) è C·m diviso C·m: un numero puro.</li><li><b>Buon senso:</b> la molecola è neutra. Allontanandosi deve sparire più in fretta dello ione.</li></ul></div>
+
+<div class="arg">
+  <div class="cap">BLOCCO 1 · GUIDA · CASO 2</div>
+  <h1 data-ind="Caso 2">Dove punta il campo</h1>
+  <div class="dom"><p>La direzione dipende solo dall'angolo, non dalla distanza né da \(p\).</p></div>
+</div>
+<div><h3>Come lo riconosci</h3>
+<p>Il testo chiede una direzione: «dove il campo è perpendicolare all'asse», «che angolo forma», «disegna \(\vec E\) nel punto di coordinate…».</p></div>
+<div class="box"><span class="lab">Come si risolve</span>
+  <ol><li>Se il punto è dato con le coordinate, calcola \(r\), \(\cos\theta = z/r\) e \(\sin\theta\).</li>
+  <li>L'angolo \(\alpha\) fra \(\vec E\) e \(\vec p\) viene dal rapporto delle componenti:
+  <div class="eq">\[\tan\alpha = \frac{E_\perp}{E_z} = \frac{3\sin\theta\cos\theta}{3\cos^2\theta-1}\]<span class="nu">(G.1)</span></div></li>
+  <li>Guarda i segni di \(E_z\) ed \(E_\perp\) per scegliere il quadrante.</li></ol></div>
+<div><h2>Esercizio svolto: tre direzioni</h2>
+<ol class="lst" type="a"><li>In quali direzioni il campo è perpendicolare a \(\vec p\)?</li><li>Che angolo forma con \(\vec p\) il campo a \(\theta = 45°\)?</li><li>E a \(\theta = 70°\)?</li></ol></div>
+<div class="calc">
+  <div>\[3\cos^2\theta-1 = 0\]</div><span><b>(a)</b> perpendicolare: \(E_z = 0\)</span><i></i>
+  <div>\[\cos\theta = \pm\frac{1}{\sqrt3}\]</div><span>54,7° e 125,3°: due coni, sopra e sotto</span><i></i>
+  <div>\[\tan\alpha = \frac{3\cdot0{,}5}{3\cdot0{,}5-1} = 3\ \Rightarrow\ \alpha \approx 71{,}6°\]</div><span><b>(b)</b> a 45° seno e coseno sono uguali</span><i></i>
+  <div>\[\tan\alpha = \frac{0{,}964}{-0{,}649} \approx -1{,}49\]</div><span><b>(c)</b> \(E_z\) è negativa, \(E_\perp\) positiva</span><i></i>
+  <div>\[\alpha \approx 180°-56° = 124°\]</div><span>il campo punta in fuori e in giù</span><i></i>
+</div>
+<p>Nella (c) la calcolatrice dà \(-56°\). Senza guardare i segni sbaglieresti di mezzo giro.</p>
+
+<div><h2>Esercizio per te: un punto con le coordinate</h2>
+<p style="margin-top:1.5mm">Un dipolo \(p = 2{,}0\cdot10^{-12}\) C·m sta nell'origine, diretto come l'asse \(z\). Trova le componenti, il modulo e la direzione del campo in P = (3,0; 0; 4,0) cm. Senza rifare i conti, di' quanto valgono in P′ = (3,0; 0; −4,0) cm.</p></div>
+<div class="sol"><h3>Svolgimento</h3>
+<p><b>Idea.</b> È il triangolo 3-4-5. Quindi \(r = 5{,}0\) cm. Il coseno è \(z/r = 0{,}80\), il seno è \(x/r = 0{,}60\).</p></div>
+<div class="calc">
+  <div>\[E_0 = \frac{p}{4\pi\varepsilon_0r^3} \approx 144\ \frac{\text V}{\text m}\]</div><span>\(r^3 = 1{,}25\cdot10^{-4}\) m³</span><i></i>
+  <div>\[E_z = E_0\,(3\cdot0{,}64-1) \approx 1{,}3\cdot10^2\ \frac{\text V}{\text m}\]</div><span>dalla (3.3)</span><i></i>
+  <div>\[E_x = 3E_0\cdot0{,}60\cdot0{,}80 \approx 2{,}1\cdot10^2\ \frac{\text V}{\text m}\]</div><span>P sta nel piano \(xz\): \(E_\perp = E_x\)</span><i></i>
+  <div>\[E \approx 2{,}5\cdot10^2\ \frac{\text V}{\text m},\quad \alpha \approx 57°\]</div><span>Pitagora; \(\tan\alpha \approx 1{,}57\)</span><i></i>
+</div>
+<p>In P′ cambia solo il segno di \(z\). \(E_z\) contiene \(z^2\) e resta uguale. \(E_x\) contiene \(xz\) e cambia segno.</p>
+<div><h3>Controllo il risultato</h3>
+<ul class="lst"><li><b>Formula del modulo:</b> \(144\cdot\sqrt{1+1{,}92} \approx 246\) V/m. Coincide.</li><li><b>Disegno:</b> \(\theta = 36{,}9°\), prima dei 54,7°: il campo deve ancora salire. \(E_z\) è positiva.</li></ul></div>
+
+<div class="arg">
+  <div class="cap">BLOCCO 1 · GUIDA · CASO 3</div>
+  <h1 data-ind="Caso 3">Due cariche vere contro dipolo</h1>
+  <div class="dom"><p>«Molto lontano» quanto, di preciso?</p></div>
+</div>
+<div><h3>Come lo riconosci</h3>
+<p>Il testo chiede il valore <b>esatto</b>, l'errore dell'approssimazione, oppure mette il punto a poche volte \(\delta\).</p></div>
+<div class="box"><span class="lab">Come si risolve</span>
+  <ol><li>Scrivi la somma esatta delle due cariche, con le distanze vere. Sull'asse sono \(z-\frac\delta2\) e \(z+\frac\delta2\).</li>
+  <li>Fai il denominatore comune e confronta con la formula del dipolo.</li>
+  <li>L'errore è (valore approssimato meno valore esatto) diviso valore esatto.</li></ol></div>
+<div><h2>Esercizio svolto: il campo sull'asse</h2>
+<p style="margin-top:1.5mm">Due cariche \(\pm q\) stanno in \(z = \pm\delta/2\). Trova il campo esatto sull'asse, per \(z \gt \delta/2\). Di quanto sbaglia la formula del dipolo in \(z = 2\delta\), \(5\delta\), \(50\delta\)?</p></div>
+<div class="calc">
+  <div>\[E = \frac{q}{4\pi\varepsilon_0}\left[\frac{1}{(z-\frac\delta2)^2}-\frac{1}{(z+\frac\delta2)^2}\right]\]</div><span>due campi opposti; vince \(+q\), più vicina</span><i></i>
+  <div>\[\left(z+\tfrac\delta2\right)^2-\left(z-\tfrac\delta2\right)^2 = 2z\delta\]</div><span>numeratore comune: i quadrati si cancellano</span><i></i>
+  <div>\[E = \frac{q}{4\pi\varepsilon_0}\cdot\frac{2z\,\delta}{\left(z^2-\frac{\delta^2}{4}\right)^2}\]</div><span>somma per differenza al denominatore</span><i></i>
+  <div>\[E = \frac{2p}{4\pi\varepsilon_0z^3}\cdot\frac{1}{\left(1-\frac{\delta^2}{4z^2}\right)^2}\]</div><span>raccolgo \(z^4\) sotto; \(q\delta = p\)</span><i>(G.2)</i>
+</div>
+<p>Il primo fattore è il campo del dipolo. Il secondo è la correzione, che tende a 1 allontanandosi (figura G.2).</p>
+<figure><svg viewBox="0 0 520 188" role="img" aria-label="Rapporto fra campo esatto e campo di dipolo che tende a uno"><path d="M70.0 162.0L70.0 22.0" stroke="#1b1d22" stroke-width="1.4" fill="none"/><path d="M70.0 14.0L73.6 22.0L66.4 22.0Z" fill="#1b1d22"/><path d="M60.0 162.0L464.0 162.0" stroke="#1b1d22" stroke-width="1.4" fill="none"/><path d="M472.0 162.0L464.0 165.6L464.0 158.4Z" fill="#1b1d22"/><text x="478.0" y="166.0" font-size="13" fill="#1b1d22" text-anchor="start" font-weight="700">z/δ</text><text x="78.0" y="20.0" font-size="12.5" fill="#1b1d22" text-anchor="start" font-weight="700">esatto / dipolo</text><path d="M70.0 150.0L466.0 150.0" stroke="#5b6270" stroke-width="1.2" fill="none" stroke-dasharray="5 4"/><text x="62.0" y="154.0" font-size="12.5" fill="#5b6270" text-anchor="end">1</text><text x="62.0" y="112.6" font-size="12" fill="#5b6270" text-anchor="end">1,14</text><text x="62.0" y="34.0" font-size="12" fill="#5b6270" text-anchor="end">1,4</text><path d="M66.0 30.0L74.0 30.0" stroke="#1b1d22" stroke-width="1.4" fill="none"/><path d="M66.0 108.6L74.0 108.6" stroke="#1b1d22" stroke-width="1.4" fill="none"/><path d="M114.6 22.2L117.5 41.0L120.4 55.8L123.2 67.6L126.1 77.2L129.0 85.2L131.8 91.9L134.7 97.6L137.6 102.4L140.5 106.6L143.3 110.3L146.2 113.5L149.1 116.3L151.9 118.8L154.8 121.0L157.7 123.0L160.5 124.8L163.4 126.4L166.3 127.9L169.1 129.2L172.0 130.4L174.9 131.5L177.7 132.5L180.6 133.5L183.5 134.3L186.3 135.1L189.2 135.8L192.1 136.5L194.9 137.1L197.8 137.7L200.7 138.3L203.5 138.8L206.4 139.3L209.3 139.7L212.2 140.1L215.0 140.5L217.9 140.9L220.8 141.3L223.6 141.6L226.5 141.9L229.4 142.2L232.2 142.5L235.1 142.7L238.0 143.0L240.8 143.2L243.7 143.5L246.6 143.7L249.4 143.9L252.3 144.1L255.2 144.2L258.0 144.4L260.9 144.6L263.8 144.8L266.6 144.9L269.5 145.1L272.4 145.2L275.2 145.3L278.1 145.5L281.0 145.6L283.9 145.7L286.7 145.8L289.6 145.9L292.5 146.0L295.3 146.1L298.2 146.2L301.1 146.3L303.9 146.4L306.8 146.5L309.7 146.6L312.5 146.7L315.4 146.7L318.3 146.8L321.1 146.9L324.0 147.0L326.9 147.0L329.7 147.1L332.6 147.2L335.5 147.2L338.3 147.3L341.2 147.3L344.1 147.4L346.9 147.4L349.8 147.5L352.7 147.6L355.6 147.6L358.4 147.6L361.3 147.7L364.2 147.7L367.0 147.8L369.9 147.8L372.8 147.9L375.6 147.9L378.5 147.9L381.4 148.0L384.2 148.0L387.1 148.1L390.0 148.1L392.8 148.1L395.7 148.2L398.6 148.2L401.4 148.2L404.3 148.3L407.2 148.3L410.0 148.3L412.9 148.3L415.8 148.4L418.6 148.4L421.5 148.4L424.4 148.4L427.3 148.5L430.1 148.5L433.0 148.5L435.9 148.5L438.7 148.6L441.6 148.6L444.5 148.6L447.3 148.6L450.2 148.7L453.1 148.7L455.9 148.7L458.8 148.7" fill="none" stroke="#2347c5" stroke-width="2.4" fill-opacity="1"/><path d="M106.0 158.0L106.0 166.0" stroke="#1b1d22" stroke-width="1.4" fill="none"/><text x="106.0" y="180.0" font-size="12" fill="#5b6270" text-anchor="middle">1</text><path d="M142.0 158.0L142.0 166.0" stroke="#1b1d22" stroke-width="1.4" fill="none"/><text x="142.0" y="180.0" font-size="12" fill="#5b6270" text-anchor="middle">2</text><path d="M250.0 158.0L250.0 166.0" stroke="#1b1d22" stroke-width="1.4" fill="none"/><text x="250.0" y="180.0" font-size="12" fill="#5b6270" text-anchor="middle">5</text><path d="M430.0 158.0L430.0 166.0" stroke="#1b1d22" stroke-width="1.4" fill="none"/><text x="430.0" y="180.0" font-size="12" fill="#5b6270" text-anchor="middle">10</text><circle cx="142.0" cy="108.7" r="4.0" fill="#b3261e" stroke="#b3261e" stroke-width="1"/><circle cx="250.0" cy="143.9" r="4.0" fill="#b3261e" stroke="#b3261e" stroke-width="1"/><text x="152.0" y="104.6" font-size="12.5" fill="#b3261e" text-anchor="start" font-weight="700">z = 2δ: 1,14</text><text x="250.0" y="132.0" font-size="12.5" fill="#b3261e" text-anchor="start" font-weight="700">z = 5δ: 1,02</text></svg><figcaption><b>Figura G.2</b> &nbsp;Rapporto fra il campo esatto e quello di dipolo, lungo l'asse. Già a poche volte δ è vicino a 1.</figcaption></figure>
+<table class="tab"><tr><th>\(z\)</th><th>Esatto diviso dipolo</th><th>Errore della formula del dipolo</th></tr>
+<tr><td>\(2\delta\)</td><td>1,138</td><td>12% in meno</td></tr>
+<tr><td>\(5\delta\)</td><td>1,020</td><td>2,0% in meno</td></tr>
+<tr><td>\(50\delta\)</td><td>1,0002</td><td>0,02% in meno</td></tr></table>
+<p>Quando \(z\) è dieci volte più grande l'errore diventa cento volte più piccolo: va come \((\delta/z)^2\). È il termine \(\delta^2\) che abbiamo buttato.</p>
+
+<div><h2>Esercizio per te: il potenziale sull'asse</h2>
+<p style="margin-top:1.5mm">Per le stesse due cariche trova il potenziale esatto sull'asse. Da quale distanza in poi la formula del dipolo sbaglia meno dell'1%?</p></div>
+<div class="sol"><h3>Svolgimento</h3>
+<p><b>Idea.</b> Stessi passi, con le distanze alla prima potenza.</p></div>
+<div class="calc">
+  <div>\[V = \frac{q}{4\pi\varepsilon_0}\left(\frac{1}{z-\frac\delta2}-\frac{1}{z+\frac\delta2}\right)\]</div><span>due cariche puntiformi</span><i></i>
+  <div>\[V = \frac{q\,\delta}{4\pi\varepsilon_0\left(z^2-\frac{\delta^2}{4}\right)}\]</div><span>denominatore comune</span><i></i>
+  <div>\[\frac{V_{dip}}{V} = \frac{z^2-\frac{\delta^2}{4}}{z^2} = 1-\frac{\delta^2}{4z^2}\]</div><span>\(V_{dip} = q\delta/4\pi\varepsilon_0z^2\)</span><i></i>
+  <div>\[\frac{\delta^2}{4z^2} \lt 0{,}01\ \Rightarrow\ z \gt 5\delta\]</div><span>impongo l'errore; radice di 25</span><i></i>
+</div>
+<p>Controllo: la formula del dipolo dà sempre un po' meno del vero. Torna, perché sull'asse la carica più vicina pesa più di quanto dica l'approssimazione.</p>
+
+<div class="arg">
+  <div class="cap">BLOCCO 1 · GUIDA · CASO 4</div>
+  <h1 data-ind="Caso 4">Il momento di dipolo di più cariche</h1>
+  <div class="dom"><p>Tante cariche, somma zero. Da lontano possono sembrare un dipolo solo.</p></div>
+</div>
+<div><h3>Come lo riconosci</h3>
+<p>Ci sono tre, quattro o più cariche con <b>somma zero</b>. Il testo chiede il momento di dipolo del sistema, o il potenziale molto lontano. In aula questo caso non è stato fatto: è un'estensione utile, che si trova nei libri e nelle prove.</p></div>
+<div class="box"><span class="lab">Come si risolve</span>
+  <ol><li>Controlla che la carica totale sia zero.</li>
+  <li>Scegli un'origine qualsiasi e somma carica per vettore posizione:
+  <div class="eq">\[\vec p = \sum_i q_i\,\vec r_i\]<span class="nu">(G.3)</span></div></li>
+  <li>Se \(\vec p \neq 0\), da lontano vale la (2.7).</li></ol></div>
+<p>Con due sole cariche la (G.3) dà \(q\vec r_+-q\vec r_- = q\vec\delta\): è la definizione di prima. E l'origine non conta. Se la sposti di \(\vec a\), ogni posizione diventa \(\vec r_i-\vec a\), e \(\vec p\) cambia di \(-\vec a\sum q_i\). Con carica totale zero non cambia nulla.</p>
+<div><h2>Esercizio svolto: due quadrati</h2>
+<p style="margin-top:1.5mm">Quattro cariche di modulo \(q = 1{,}0\) nC stanno ai vertici di un quadrato di lato \(a = 2{,}0\) mm, nei due modi della figura G.3. Trova \(\vec p\) nei due casi. Quanto vale \(V\) in un punto a 30 cm dal centro, sopra il quadrato?</p></div>
+<figure><svg viewBox="0 0 520 176" role="img" aria-label="Due quadrati di cariche: nel primo i dipoli si sommano, nel secondo si cancellano"><path d="M92 32H182V122H92Z" fill="none" stroke="#b9bfca" stroke-width="1.3" fill-opacity="1"/><circle cx="92.0" cy="32.0" r="10.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="92.0" y="37.5" font-size="16.5" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><circle cx="182.0" cy="32.0" r="10.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="182.0" y="37.5" font-size="16.5" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><circle cx="92.0" cy="122.0" r="10.0" fill="#fff" stroke="#2347c5" stroke-width="1.8"/><text x="92.0" y="127.5" font-size="16.5" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><circle cx="182.0" cy="122.0" r="10.0" fill="#fff" stroke="#2347c5" stroke-width="1.8"/><text x="182.0" y="127.5" font-size="16.5" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><text x="137.0" y="156.0" font-size="13" fill="#1b1d22" text-anchor="middle" font-weight="700">p = 2qa, verso l’alto</text><path d="M76.0 108.0L76.0 55.0" stroke="#1b1d22" stroke-width="2.4" fill="none"/><path d="M76.0 46.0L80.0 55.0L72.0 55.0Z" fill="#1b1d22"/><path d="M198.0 108.0L198.0 55.0" stroke="#1b1d22" stroke-width="2.4" fill="none"/><path d="M198.0 46.0L202.1 55.0L193.9 55.0Z" fill="#1b1d22"/><text x="137.0" y="24.0" font-size="13.5" fill="#5b6270" text-anchor="middle" font-weight="700">a</text><path d="M338 32H428V122H338Z" fill="none" stroke="#b9bfca" stroke-width="1.3" fill-opacity="1"/><circle cx="338.0" cy="32.0" r="10.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="338.0" y="37.5" font-size="16.5" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><circle cx="428.0" cy="32.0" r="10.0" fill="#fff" stroke="#2347c5" stroke-width="1.8"/><text x="428.0" y="37.5" font-size="16.5" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><circle cx="338.0" cy="122.0" r="10.0" fill="#fff" stroke="#2347c5" stroke-width="1.8"/><text x="338.0" y="127.5" font-size="16.5" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><circle cx="428.0" cy="122.0" r="10.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="428.0" y="127.5" font-size="16.5" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><text x="383.0" y="156.0" font-size="13" fill="#1b1d22" text-anchor="middle" font-weight="700">p = 0</text><path d="M322.0 108.0L322.0 55.0" stroke="#1b1d22" stroke-width="2.4" fill="none"/><path d="M322.0 46.0L326.1 55.0L317.9 55.0Z" fill="#1b1d22"/><path d="M444.0 46.0L444.0 99.0" stroke="#1b1d22" stroke-width="2.4" fill="none"/><path d="M444.0 108.0L439.9 99.0L448.1 99.0Z" fill="#1b1d22"/><text x="383.0" y="24.0" font-size="13.5" fill="#5b6270" text-anchor="middle" font-weight="700">a</text><path d="M260.0 20.0L260.0 160.0" stroke="#b9bfca" stroke-width="1.1" fill="none" stroke-dasharray="4 4"/></svg><figcaption><b>Figura G.3</b> &nbsp;A sinistra i due dipoli verticali si sommano. A destra sono opposti e si cancellano.</figcaption></figure>
+<p>Origine nel vertice in basso a sinistra. Raggruppo le cariche in coppie verticali, ognuna è un dipolo.</p>
+<div class="calc">
+  <div>\[\vec p_1 = 2\,q\,a\,\hat\jmath\]</div><span><b>(1)</b> due dipoli uguali, verso l'alto</span><i></i>
+  <div>\[p_1 = 4{,}0\cdot10^{-12}\ \text{C·m}\]</div><span>\(2\cdot10^{-9}\cdot2{,}0\cdot10^{-3}\)</span><i></i>
+  <div>\[V_1 = \frac{p_1}{4\pi\varepsilon_0r^2} \approx 0{,}40\ \text V\]</div><span>\(\theta = 0\): P è lungo \(\vec p\)</span><i></i>
+  <div>\[\vec p_2 = q\,a\,\hat\jmath-q\,a\,\hat\jmath = 0\]</div><span><b>(2)</b> uno in su, uno in giù</span><i></i>
+</div>
+<p>Nel secondo caso il termine di dipolo è zero. In quella direzione \(V\) è nullo anche senza approssimare, per simmetria. In altre direzioni resta qualcosa, che però scende ancora più in fretta, come \(1/r^3\).</p>
+
+<div><h2>Esercizio per te: dentro la molecola d'acqua</h2>
+<p style="margin-top:1.5mm">La molecola d'acqua ha \(p = 6{,}2\cdot10^{-30}\) C·m. I due legami O–H sono lunghi 0,096 nm e formano un angolo di 104,5°. Trova il momento di dipolo di un legame e la carica efficace su ogni idrogeno, in unità di \(e\).</p></div>
+<div class="sol"><h3>Svolgimento</h3>
+<p><b>Idea.</b> I due dipoli hanno lo stesso modulo \(p_1\) e sono simmetrici rispetto alla bisettrice. Le componenti trasversali si annullano, quelle lungo la bisettrice si sommano (figura 1.2).</p></div>
+<div class="calc">
+  <div>\[p = 2\,p_1\cos52{,}25°\]</div><span>ogni legame è a metà di 104,5° dalla bisettrice</span><i></i>
+  <div>\[p_1 = \frac{6{,}2\cdot10^{-30}}{2\cdot0{,}612} \approx 5{,}1\cdot10^{-30}\ \text{C·m}\]</div><span>isolo \(p_1\)</span><i></i>
+  <div>\[q = \frac{p_1}{\delta} \approx 5{,}3\cdot10^{-20}\ \text C\]</div><span>\(\delta = 0{,}096\cdot10^{-9}\) m</span><i></i>
+  <div>\[\frac qe \approx 0{,}33\]</div><span>\(e = 1{,}60\cdot10^{-19}\) C</span><i></i>
+</div>
+<div><h3>Controllo il risultato</h3>
+<ul class="lst"><li><b>Buon senso:</b> è una frazione di \(e\). L'elettrone non passa all'ossigeno, si sposta solo un po' verso di lui.</li><li><b>Caso limite:</b> con una molecola dritta l'angolo è 180°, il coseno di 90° è zero e \(p = 0\).</li></ul></div>
+
+<!-- ======================= ARGOMENTO 4 ======================= -->
+<div class="arg" data-arg="4" data-hd="Blocco 2 · Il dipolo in un campo|Teoria">
+  <div class="cap">BLOCCO 2 · TEORIA · ARGOMENTO 4</div>
+  <h1 data-ind="4">L'energia in un campo esterno</h1>
+  <div class="dom"><p>Butti un dipolo in un campo elettrico, con un orientamento a caso. Che cosa gli succede?</p></div>
+</div>
+<h2>4.1 &nbsp;Le azioni meccaniche</h2>
+<p>Finora il dipolo generava un campo. Ora lo subisce. Il campo è <b>esterno</b>: lo creano altre cariche, non quelle del dipolo.</p>
+<p>In aula il prof ha chiesto che cosa si intende per «azione meccanica». È ciò che cambia il moto di un corpo, e in Fisica 1 ne hai viste due. Una <b>forza</b> risultante fa traslare. Un <b>momento</b> risultante fa ruotare. Sul dipolo possono agire tutti e due.</p>
+<p>Le forze elettrostatiche sono conservative. Quindi conviene trovare prima l'energia potenziale: da lei seguiranno sia la forza sia il momento.</p>
+
+<h2>4.2 &nbsp;La dimostrazione</h2>
+<p>Il campo esterno ha potenziale \(V(x,y,z)\). Chiamo \(V_0\) il suo valore dove si trova \(-q\). La carica \(+q\) è spostata di \(\vec\delta = (\Delta x, \Delta y, \Delta z)\), un tratto piccolissimo (figura 4.1). Quanto vale \(V\) lì?</p>
+<figure><svg viewBox="0 0 520 182" role="img" aria-label="Cariche lontane creano il potenziale; il dipolo ha meno q a V0 e più q a V più"><circle cx="40.0" cy="52.0" r="8.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="40.0" y="56.4" font-size="13.2" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><circle cx="66.0" cy="86.0" r="8.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="66.0" y="90.4" font-size="13.2" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><circle cx="38.0" cy="116.0" r="8.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="38.0" y="120.4" font-size="13.2" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><circle cx="74.0" cy="136.0" r="8.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="74.0" y="140.4" font-size="13.2" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><text x="56.0" y="28.0" font-size="12.5" fill="#5b6270" text-anchor="middle">altre cariche</text><text x="56.0" y="168.0" font-size="12.5" fill="#5b6270" text-anchor="middle">campo esterno</text><path d="M170 14Q192 90 170 166" fill="none" stroke="#8fa3dd" stroke-width="1.2" fill-opacity="1" stroke-dasharray="5 4"/><path d="M230 14Q252 90 230 166" fill="none" stroke="#8fa3dd" stroke-width="1.2" fill-opacity="1" stroke-dasharray="5 4"/><path d="M293 14Q315 90 293 166" fill="none" stroke="#8fa3dd" stroke-width="1.2" fill-opacity="1" stroke-dasharray="5 4"/><path d="M361 14Q383 90 361 166" fill="none" stroke="#8fa3dd" stroke-width="1.2" fill-opacity="1" stroke-dasharray="5 4"/><path d="M434 14Q456 90 434 166" fill="none" stroke="#8fa3dd" stroke-width="1.2" fill-opacity="1" stroke-dasharray="5 4"/><path d="M300.0 136.0L356.1 104.9" stroke="#1b1d22" stroke-width="2.4" fill="none"/><path d="M364.0 100.5L358.1 108.4L354.2 101.3Z" fill="#1b1d22"/><circle cx="300.0" cy="136.0" r="10.0" fill="#fff" stroke="#2347c5" stroke-width="1.8"/><text x="300.0" y="141.5" font-size="16.5" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><circle cx="372.0" cy="96.0" r="10.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="372.0" y="101.5" font-size="16.5" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><text x="326.0" y="106.0" font-size="15" fill="#1b1d22" text-anchor="end" font-weight="700">δ</text><g stroke="#fff" stroke-width="5" paint-order="stroke"><text x="314.0" y="154.0" font-size="12.5" fill="#2347c5" text-anchor="start" font-weight="700">potenziale V<tspan dy="4" font-size="10.5">0</tspan></text><text x="388.0" y="92.0" font-size="12.5" fill="#b3261e" text-anchor="start" font-weight="700">potenziale V<tspan dy="4" font-size="10.5">+</tspan></text><text x="388.0" y="109.0" font-size="12.5" fill="#b3261e" text-anchor="start" font-weight="700">= V<tspan dy="4" font-size="10.5">0</tspan><tspan dy="-4"> </tspan>− E·δ</text></g><text x="442.0" y="28.0" font-size="12" fill="#5b6270" text-anchor="start">superfici</text><text x="442.0" y="43.0" font-size="12" fill="#5b6270" text-anchor="start">equipotenziali</text></svg><figcaption><b>Figura 4.1</b> &nbsp;Il dipolo nel campo di cariche lontane. Le due cariche si trovano a potenziali appena diversi.</figcaption></figure>
+<p>È lo stesso sviluppo al primo ordine del blocco 1, con tre variabili: valore di partenza, più derivata per spostamento lungo ciascun asse.</p>
+<div class="calc">
+  <div>\[V_+ \approx V_0+\frac{\partial V}{\partial x}\Delta x+\frac{\partial V}{\partial y}\Delta y+\frac{\partial V}{\partial z}\Delta z\]</div><span>trascuro i termini con \(\Delta x^2\) e oltre</span><i></i>
+  <div>\[V_+ \approx V_0+\nabla V\cdot\vec\delta\]</div><span>la somma dei tre prodotti è un prodotto scalare</span><i></i>
+  <div>\[V_+ \approx V_0-\vec E\cdot\vec\delta\]</div><span>\(\nabla V = -\vec E\)</span><i>(4.1)</i>
+</div>
+<p>L'energia di una carica in un potenziale è carica per potenziale. Sommo le due.</p>
+<div class="calc">
+  <div>\[U = -q\,V_0+q\,V_+\]</div><span>ogni carica con il suo segno</span><i></i>
+  <div>\[U = -q\,V_0+q\,V_0-q\,\vec E\cdot\vec\delta\]</div><span>sostituisco la (4.1)</span><i></i>
+  <div>\[U = -\vec E\cdot(q\,\vec\delta)\]</div><span>i due \(qV_0\) si cancellano</span><i></i>
+</div>
+<div class="box"><span class="lab">Energia di un dipolo in un campo esterno</span>
+  <div class="eq">\[U = -\vec p\cdot\vec E = -p\,E\cos\theta\]<span class="nu">(4.2)</span></div>
+  <p>\(\theta\) è l'angolo fra \(\vec p\) ed \(\vec E\). Il campo è quello <b>esterno</b>, calcolato dove sta il dipolo.</p></div>
+<p>Il valore \(V_0\) è sparito. È giusto: il dipolo ha carica totale zero, e non sente quanto vale il potenziale. Sente solo quanto cambia da un capo all'altro, cioè il campo.</p>
+<div class="err"><p><b>Quale energia è?</b> È l'energia di interazione fra le cariche del dipolo e le cariche che generano il campo. L'energia fra \(+q\) e \(-q\) non c'è. Se \(\delta\) resta fisso è una costante, e nelle differenze si cancella.</p></div>
+
+<h2>4.3 &nbsp;Leggere l'energia</h2>
+<p>Tieni fermo il centro del dipolo e fallo solo ruotare. L'energia segue un coseno rovesciato (figura 4.2).</p>
+<figure><svg viewBox="0 0 520 236" role="img" aria-label="Energia meno pE coseno theta fra 0 e 360 gradi, con minimo a 0 e massimo a 180"><path d="M80.0 162.0L80.0 22.0" stroke="#1b1d22" stroke-width="1.4" fill="none"/><path d="M80.0 14.0L83.6 22.0L76.4 22.0Z" fill="#1b1d22"/><path d="M80.0 92.0L462.0 92.0" stroke="#1b1d22" stroke-width="1.4" fill="none"/><path d="M470.0 92.0L462.0 95.6L462.0 88.4Z" fill="#1b1d22"/><text x="476.0" y="96.0" font-size="14" fill="#1b1d22" text-anchor="start" font-weight="700">θ</text><text x="88.0" y="20.0" font-size="14" fill="#1b1d22" text-anchor="start" font-weight="700">U</text><path d="M80.0 36.0L450.0 36.0" stroke="#b9bfca" stroke-width="1" fill="none" stroke-dasharray="4 4"/><path d="M80.0 148.0L450.0 148.0" stroke="#b9bfca" stroke-width="1" fill="none" stroke-dasharray="4 4"/><text x="72.0" y="40.0" font-size="12.5" fill="#5b6270" text-anchor="end">+pE</text><text x="72.0" y="96.0" font-size="12.5" fill="#5b6270" text-anchor="end">0</text><text x="72.0" y="152.0" font-size="12.5" fill="#5b6270" text-anchor="end">−pE</text><path d="M80.0 148.0L84.1 147.9L88.2 147.5L92.2 146.8L96.3 145.8L100.4 144.6L104.5 143.2L108.6 141.4L112.6 139.5L116.7 137.3L120.8 134.9L124.9 132.3L129.0 129.5L133.0 126.5L137.1 123.3L141.2 120.0L145.3 116.5L149.4 113.0L153.4 109.3L157.5 105.5L161.6 101.7L165.7 97.9L169.8 94.0L173.8 90.0L177.9 86.1L182.0 82.3L186.1 78.5L190.2 74.7L194.2 71.0L198.3 67.5L202.4 64.0L206.5 60.7L210.6 57.5L214.6 54.5L218.7 51.7L222.8 49.1L226.9 46.7L231.0 44.5L235.0 42.6L239.1 40.8L243.2 39.4L247.3 38.2L251.4 37.2L255.4 36.5L259.5 36.1L263.6 36.0L267.7 36.1L271.8 36.5L275.8 37.2L279.9 38.2L284.0 39.4L288.1 40.8L292.2 42.6L296.2 44.5L300.3 46.7L304.4 49.1L308.5 51.7L312.6 54.5L316.6 57.5L320.7 60.7L324.8 64.0L328.9 67.5L333.0 71.0L337.0 74.7L341.1 78.5L345.2 82.3L349.3 86.1L353.4 90.0L357.4 94.0L361.5 97.9L365.6 101.7L369.7 105.5L373.8 109.3L377.8 113.0L381.9 116.5L386.0 120.0L390.1 123.3L394.2 126.5L398.2 129.5L402.3 132.3L406.4 134.9L410.5 137.3L414.6 139.5L418.6 141.4L422.7 143.2L426.8 144.6L430.9 145.8L435.0 146.8L439.0 147.5L443.1 147.9L447.2 148.0" fill="none" stroke="#2347c5" stroke-width="2.6" fill-opacity="1"/><circle cx="80.0" cy="148.0" r="4.5" fill="#1b1d22" stroke="#1b1d22" stroke-width="1"/><circle cx="263.6" cy="36.0" r="4.5" fill="#b3261e" stroke="#b3261e" stroke-width="1"/><circle cx="447.2" cy="148.0" r="4.5" fill="#1b1d22" stroke="#1b1d22" stroke-width="1"/><text x="263.6" y="27.0" font-size="12.5" fill="#b3261e" text-anchor="middle" font-weight="700">instabile</text><text x="92.0" y="164.0" font-size="12.5" fill="#1b1d22" text-anchor="start" font-weight="700">stabile</text><text x="441.2" y="165.0" font-size="12.5" fill="#1b1d22" text-anchor="middle" font-weight="700">stabile</text><text x="171.8" y="108.0" font-size="12" fill="#5b6270" text-anchor="middle"></text><text x="263.6" y="108.0" font-size="12" fill="#5b6270" text-anchor="middle">180°</text><text x="355.4" y="86.0" font-size="12" fill="#5b6270" text-anchor="middle"></text><text x="185.8" y="108.0" font-size="12" fill="#5b6270" text-anchor="start">90°</text><text x="341.4" y="108.0" font-size="12" fill="#5b6270" text-anchor="end">270°</text><path d="M78.0 208.0L89.0 208.0" stroke="#1b1d22" stroke-width="2" fill="none"/><path d="M97.0 208.0L89.0 211.6L89.0 204.4Z" fill="#1b1d22"/><circle cx="71.0" cy="208.0" r="7.0" fill="#fff" stroke="#2347c5" stroke-width="1.8"/><text x="71.0" y="211.8" font-size="11.549999999999999" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><circle cx="105.0" cy="208.0" r="7.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="105.0" y="211.8" font-size="11.549999999999999" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><path d="M171.8 218.0L171.8 207.0" stroke="#1b1d22" stroke-width="2" fill="none"/><path d="M171.8 199.0L175.4 207.0L168.2 207.0Z" fill="#1b1d22"/><circle cx="171.8" cy="225.0" r="7.0" fill="#fff" stroke="#2347c5" stroke-width="1.8"/><text x="171.8" y="228.8" font-size="11.549999999999999" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><circle cx="171.8" cy="191.0" r="7.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="171.8" y="194.8" font-size="11.549999999999999" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><path d="M273.6 208.0L262.6 208.0" stroke="#1b1d22" stroke-width="2" fill="none"/><path d="M254.6 208.0L262.6 204.4L262.6 211.6Z" fill="#1b1d22"/><circle cx="280.6" cy="208.0" r="7.0" fill="#fff" stroke="#2347c5" stroke-width="1.8"/><text x="280.6" y="211.8" font-size="11.549999999999999" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><circle cx="246.6" cy="208.0" r="7.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="246.6" y="211.8" font-size="11.549999999999999" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><path d="M355.4 198.0L355.4 209.0" stroke="#1b1d22" stroke-width="2" fill="none"/><path d="M355.4 217.0L351.8 209.0L359.0 209.0Z" fill="#1b1d22"/><circle cx="355.4" cy="191.0" r="7.0" fill="#fff" stroke="#2347c5" stroke-width="1.8"/><text x="355.4" y="194.8" font-size="11.549999999999999" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><circle cx="355.4" cy="225.0" r="7.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="355.4" y="228.8" font-size="11.549999999999999" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><path d="M437.2 208.0L448.2 208.0" stroke="#1b1d22" stroke-width="2" fill="none"/><path d="M456.2 208.0L448.2 211.6L448.2 204.4Z" fill="#1b1d22"/><circle cx="430.2" cy="208.0" r="7.0" fill="#fff" stroke="#2347c5" stroke-width="1.8"/><text x="430.2" y="211.8" font-size="11.549999999999999" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><circle cx="464.2" cy="208.0" r="7.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="464.2" y="211.8" font-size="11.549999999999999" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><path d="M14.0 208.0L40.0 208.0" stroke="#8fa3dd" stroke-width="2" fill="none"/><path d="M48.0 208.0L40.0 211.6L40.0 204.4Z" fill="#8fa3dd"/><text x="30.0" y="198.0" font-size="13" fill="#2347c5" text-anchor="middle" font-weight="700">E</text></svg><figcaption><b>Figura 4.2</b> &nbsp;L'energia in funzione dell'angolo. Sotto, l'orientamento del dipolo rispetto al campo.</figcaption></figure>
+<table class="tab"><tr><th>Orientamento</th><th>\(U\)</th><th>Che cosa vuol dire</th></tr>
+<tr><td>\(\vec p\) parallelo a \(\vec E\), \(\theta = 0\)</td><td>\(-pE\)</td><td>minimo: equilibrio stabile</td></tr>
+<tr><td>\(\vec p\) perpendicolare a \(\vec E\)</td><td>0</td><td>valore intermedio: <b>non</b> è equilibrio</td></tr>
+<tr><td>\(\vec p\) opposto a \(\vec E\), \(\theta = 180°\)</td><td>\(+pE\)</td><td>massimo: equilibrio instabile</td></tr></table>
+<p>Si capisce anche guardando le cariche. Se il campo viene da una sorgente positiva, la posizione comoda è quella con \(-q\) vicina alla sorgente e \(+q\) lontana. Capovolto, il dipolo ha la carica respinta vicino e quella attratta lontano: basta poco per farlo girare.</p>
+
+<!-- ======================= ARGOMENTO 5 ======================= -->
+<div class="arg" data-arg="5">
+  <div class="cap">BLOCCO 2 · TEORIA · ARGOMENTO 5</div>
+  <h1 data-ind="5">Campo uniforme: il momento</h1>
+  <div class="dom"><p>La forza totale è zero, eppure il dipolo si muove.</p></div>
+</div>
+<h2>5.1 &nbsp;Forza nulla</h2>
+<p>In un campo uniforme le due cariche sentono lo stesso \(\vec E\). Le forze sono \(+q\vec E\) e \(-q\vec E\): somma zero. Il centro del dipolo non accelera.</p>
+<p>Si vede anche dall'energia. La forza è \(\vec F = -\nabla U\). Se \(\vec E\) è uguale dappertutto, \(\vec p\cdot\vec E\) non dipende dalla posizione. Le derivate rispetto a \(x\), \(y\), \(z\) sono nulle, e così la forza.</p>
+
+<h2>5.2 &nbsp;Il momento della coppia</h2>
+<p>Le due forze sono uguali e opposte, ma applicate in punti diversi (figura 5.1). In meccanica si chiama <b>coppia</b>: non sposta, ma fa ruotare.</p>
+<figure><svg viewBox="0 0 520 188" role="img" aria-label="Dipolo inclinato in campo uniforme con le due forze opposte e il braccio delta seno theta"><path d="M16.0 22.0L445.0 22.0" stroke="#c9d3f2" stroke-width="1.3" fill="none"/><path d="M452.0 22.0L445.0 25.1L445.0 18.9Z" fill="#c9d3f2"/><path d="M16.0 92.0L445.0 92.0" stroke="#c9d3f2" stroke-width="1.3" fill="none"/><path d="M452.0 92.0L445.0 95.2L445.0 88.8Z" fill="#c9d3f2"/><path d="M16.0 162.0L445.0 162.0" stroke="#c9d3f2" stroke-width="1.3" fill="none"/><path d="M452.0 162.0L445.0 165.2L445.0 158.8Z" fill="#c9d3f2"/><text x="460.0" y="27.0" font-size="15" fill="#2347c5" text-anchor="start" font-weight="700">E</text><path d="M137.7 137.6L254.3 137.6" stroke="#5b6270" stroke-width="1.2" fill="none" stroke-dasharray="4 3"/><path d="M254.3 137.6L254.3 46.4" stroke="#5b6270" stroke-width="1.6" fill="none" stroke-dasharray="4 3"/><path d="M177.7 137.6A40 40 0 0 0 169.2 112.9" fill="none" stroke="#5b6270" stroke-width="1.2" fill-opacity="1"/><text x="188.7" y="124.0" font-size="14" fill="#1b1d22" text-anchor="middle" font-weight="700">θ</text><path d="M254.3 46.4L330.3 46.4" stroke="#b3261e" stroke-width="2.8" fill="none"/><path d="M340.3 46.4L330.3 50.9L330.3 41.9Z" fill="#b3261e"/><path d="M137.7 137.6L61.7 137.6" stroke="#b3261e" stroke-width="2.8" fill="none"/><path d="M51.7 137.6L61.7 133.1L61.7 142.1Z" fill="#b3261e"/><path d="M137.7 137.6L254.3 46.4" stroke="#1b1d22" stroke-width="2.4" fill="none"/><circle cx="137.7" cy="137.6" r="10.0" fill="#fff" stroke="#2347c5" stroke-width="1.8"/><text x="137.7" y="143.1" font-size="16.5" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><circle cx="254.3" cy="46.4" r="10.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="254.3" y="51.9" font-size="16.5" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><text x="346.3" y="62.4" font-size="13.5" fill="#b3261e" text-anchor="middle" font-weight="700">+qE</text><text x="61.7" y="157.6" font-size="13.5" fill="#b3261e" text-anchor="middle" font-weight="700">−qE</text><text x="182.0" y="82.0" font-size="15" fill="#1b1d22" text-anchor="end" font-weight="700">δ</text><text x="262.3" y="113.0" font-size="13" fill="#5b6270" text-anchor="start" font-weight="700">δ sinθ</text><text x="372.0" y="120.0" font-size="12.5" fill="#1b1d22" text-anchor="start" font-weight="700">gira in verso orario:</text><text x="372.0" y="136.0" font-size="12.5" fill="#1b1d22" text-anchor="start" font-weight="700">p va verso E</text></svg><figcaption><b>Figura 5.1</b> &nbsp;Le due forze formano una coppia. Il braccio è δ sinθ.</figcaption></figure>
+<p>Il momento di una coppia non dipende dal polo scelto. Lo verifico con un polo O qualunque, chiamando \(\vec r_+\) e \(\vec r_-\) le posizioni delle due cariche rispetto a O.</p>
+<div class="calc">
+  <div>\[\vec\tau = \vec r_+\times q\vec E+\vec r_-\times(-q\vec E)\]</div><span>somma dei due momenti</span><i></i>
+  <div>\[\vec\tau = (\vec r_+-\vec r_-)\times q\vec E\]</div><span>raccolgo \(q\vec E\)</span><i></i>
+  <div>\[\vec\tau = \vec\delta\times q\vec E\]</div><span>\(\vec r_+-\vec r_- = \vec\delta\): O è sparito</span><i></i>
+  <div>\[\vec\tau = (q\,\vec\delta)\times\vec E\]</div><span>\(q\) è un numero: lo sposto</span><i></i>
+</div>
+<div class="box"><span class="lab">Momento su un dipolo</span>
+  <div class="eq">\[\vec\tau = \vec p\times\vec E\qquad |\vec\tau| = p\,E\sin\theta\]<span class="nu">(5.1)</span></div></div>
+<p>Il prof fa prima: mette il polo proprio in \(-q\). La forza su \(-q\) ha braccio zero, e resta subito \(\vec\delta\times q\vec E\). Si può fare perché per una coppia il polo è libero.</p>
+<p>Il verso, con la mano destra, è quello che porta \(\vec p\) verso \(\vec E\) lungo l'angolo più piccolo. Il momento <b>allinea</b> sempre il dipolo al campo, come succede all'ago di una bussola.</p>
+<div class="oss"><p><b>Momento ed energia vanno d'accordo.</b> Come la forza è meno la derivata di \(U\) rispetto alla posizione, il momento è meno la derivata rispetto all'angolo: \(\tau = -\frac{dU}{d\theta} = -pE\sin\theta\). Il segno meno dice che il momento fa diminuire \(\theta\). In aula questo controllo non è stato scritto.</p></div>
+
+<h2>5.3 &nbsp;Equilibrio stabile, instabile, statico</h2>
+<p>Il momento si annulla dove \(\sin\theta = 0\), cioè in due posizioni: 0° e 180°. In aula il prof ha nominato solo la prima, quella verso cui il dipolo tende. Ecco la differenza.</p>
+<ul class="lst"><li><b>Stabile</b> (\(\theta = 0\), minimo di \(U\)): se lo sposti un po', il momento lo riporta indietro.</li>
+<li><b>Instabile</b> (\(\theta = 180°\), massimo di \(U\)): se lo sposti un po', il momento lo allontana ancora.</li>
+<li><b>Indifferente</b>: se lo sposti, resta dove lo metti. Qui succede solo se \(E = 0\).</li></ul>
+<p>Poi c'è una distinzione che il prof tiene a sentire. Equilibrio stabile non vuol dire fermo. Se il dipolo arriva a \(\theta = 0\) con velocità angolare diversa da zero, il momento lì è nullo e non può frenarlo. Passa oltre, rallenta, si ferma, torna indietro (figura 5.2).</p>
+<figure><svg viewBox="0 0 520 172" role="img" aria-label="Tre istanti dell oscillazione del dipolo attorno alla direzione del campo"><path d="M14.0 24.0L481.0 24.0" stroke="#c9d3f2" stroke-width="1.2" fill="none"/><path d="M488.0 24.0L481.0 27.1L481.0 20.9Z" fill="#c9d3f2"/><path d="M14.0 78.0L481.0 78.0" stroke="#c9d3f2" stroke-width="1.2" fill="none"/><path d="M488.0 78.0L481.0 81.2L481.0 74.8Z" fill="#c9d3f2"/><path d="M14.0 122.0L481.0 122.0" stroke="#c9d3f2" stroke-width="1.2" fill="none"/><path d="M488.0 122.0L481.0 125.2L481.0 118.8Z" fill="#c9d3f2"/><text x="494.0" y="83.0" font-size="15" fill="#2347c5" text-anchor="start" font-weight="700">E</text><path d="M76.6 97.3L105.4 65.4" stroke="#1b1d22" stroke-width="2.2" fill="none"/><path d="M110.7 59.4L108.1 67.8L102.7 63.0Z" fill="#1b1d22"/><circle cx="71.2" cy="103.3" r="8.0" fill="#fff" stroke="#2347c5" stroke-width="1.8"/><text x="71.2" y="107.7" font-size="13.2" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><circle cx="116.8" cy="52.7" r="8.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="116.8" y="57.1" font-size="13.2" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><text x="94.0" y="142.0" font-size="12.5" fill="#1b1d22" text-anchor="middle" font-weight="700">+θ<tspan dy="4" font-size="10.5">0</tspan><tspan dy="-4" font-size="1"> </tspan>: fermo</text><text x="94.0" y="159.0" font-size="12" fill="#5b6270" text-anchor="middle">U massima del moto</text><path d="M226.0 78.0L269.0 78.0" stroke="#1b1d22" stroke-width="2.2" fill="none"/><path d="M277.0 78.0L269.0 81.6L269.0 74.4Z" fill="#1b1d22"/><circle cx="218.0" cy="78.0" r="8.0" fill="#fff" stroke="#2347c5" stroke-width="1.8"/><text x="218.0" y="82.4" font-size="13.2" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><circle cx="286.0" cy="78.0" r="8.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="286.0" y="82.4" font-size="13.2" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><text x="252.0" y="142.0" font-size="12.5" fill="#1b1d22" text-anchor="middle" font-weight="700">θ = 0: velocità massima</text><text x="252.0" y="159.0" font-size="12" fill="#5b6270" text-anchor="middle">momento zero, passa oltre</text><path d="M392.6 58.7L421.4 90.6" stroke="#1b1d22" stroke-width="2.2" fill="none"/><path d="M426.7 96.6L418.7 93.0L424.1 88.2Z" fill="#1b1d22"/><circle cx="387.2" cy="52.7" r="8.0" fill="#fff" stroke="#2347c5" stroke-width="1.8"/><text x="387.2" y="57.1" font-size="13.2" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><circle cx="432.8" cy="103.3" r="8.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="432.8" y="107.7" font-size="13.2" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><text x="410.0" y="142.0" font-size="12.5" fill="#1b1d22" text-anchor="middle" font-weight="700">−θ<tspan dy="4" font-size="10.5">0</tspan><tspan dy="-4" font-size="1"> </tspan>: fermo</text><text x="410.0" y="159.0" font-size="12" fill="#5b6270" text-anchor="middle">poi torna indietro</text><path d="M150.0 52.0L182.3 61.7" stroke="#b3261e" stroke-width="2" fill="none"/><path d="M190.0 64.0L181.3 65.1L183.4 58.3Z" fill="#b3261e"/><path d="M308.0 92.0L340.3 101.7" stroke="#b3261e" stroke-width="2" fill="none"/><path d="M348.0 104.0L339.3 105.1L341.4 98.3Z" fill="#b3261e"/></svg><figcaption><b>Figura 5.2</b> &nbsp;Lasciato fermo a θ₀, il dipolo oscilla fra +θ₀ e −θ₀. In θ = 0 è più veloce.</figcaption></figure>
+<div class="box"><span class="lab">Equilibrio statico o centro di oscillazione</span>
+  <p>La posizione di equilibrio stabile è anche di equilibrio <b>statico</b> solo se il sistema ci arriva, o ci sta, con velocità nulla. Altrimenti è il <b>centro di un'oscillazione</b>.</p></div>
+
+<h2>5.4 &nbsp;Le piccole oscillazioni</h2>
+<p>Il prof descrive il moto a parole e rimanda a Fisica 1. Ecco i passaggi. \(I\) è il momento d'inerzia rispetto all'asse di rotazione.</p>
+<div class="calc">
+  <div>\[I\,\frac{d^2\theta}{dt^2} = -p\,E\sin\theta\]</div><span>momento uguale \(I\) per accelerazione angolare</span><i></i>
+  <div>\[I\,\frac{d^2\theta}{dt^2} \approx -p\,E\,\theta\]</div><span>per angoli piccoli, in radianti, \(\sin\theta \approx \theta\)</span><i></i>
+  <div>\[\frac{d^2\theta}{dt^2} = -\frac{pE}{I}\,\theta\]</div><span>divido per \(I\): moto armonico</span><i></i>
+  <div>\[\Omega = \sqrt{\frac{pE}{I}},\qquad T = 2\pi\sqrt{\frac{I}{pE}}\]</div><span>il coefficiente di \(\theta\) è \(\Omega^2\)</span><i>(5.2)</i>
+</div>
+<p>Se c'è attrito, o se le molecole si urtano, l'oscillazione si smorza e il dipolo finisce allineato. È quello che succede dentro un isolante.</p>
+
+<!-- ======================= GUIDA ======================= -->
+<div class="arg" data-arg="G" data-hd="Blocco 2 · Il dipolo in un campo|Guida ed esercizi">
+  <div class="cap">BLOCCO 2 · GUIDA · CASO 5</div>
+  <h1 data-ind="Caso 5">Energia e lavoro per ruotare un dipolo</h1>
+  <div class="dom"><p>Scrivi \(U\) prima e dopo. Il resto è un segno.</p></div>
+</div>
+<div><h3>Come lo riconosci</h3>
+<p>Campo uniforme, dipolo che cambia orientamento «lentamente». Il testo chiede il lavoro, le posizioni di equilibrio, il momento.</p></div>
+<div class="box"><span class="lab">Come si risolve</span>
+  <ol><li>Calcola una volta sola \(pE\): è la scala delle energie e dei momenti.</li>
+  <li>Scrivi \(U = -pE\cos\theta\) nelle due posizioni.</li>
+  <li>Scegli il segno, come in MT03: \(L_{est} = U_{fin}-U_{in}\), &nbsp;\(L_{campo} = U_{in}-U_{fin}\).</li>
+  <li>Il momento è \(pE\sin\theta\), massimo a 90°.</li></ol></div>
+<div><h2>Esercizio svolto: tre rotazioni</h2>
+<p style="margin-top:1.5mm">Un dipolo \(p = 5{,}0\cdot10^{-9}\) C·m è in un campo uniforme \(E = 2{,}0\cdot10^4\) V/m, allineato al campo.</p>
+<ol class="lst" type="a"><li>Che lavoro esterno serve per portarlo lentamente a 60°?</li><li>E per portarlo da 60° a 180°?</li><li>Quanto vale il momento a 60°?</li><li>Lo riporto da 90° a 0°. Che lavoro fa il campo?</li></ol></div>
+<div class="calc">
+  <div>\[pE = 1{,}0\cdot10^{-4}\ \text J\]</div><span>la scala</span><i></i>
+  <div>\[L_{est} = -\frac{pE}{2}-(-pE) = +5{,}0\cdot10^{-5}\ \text J\]</div><span><b>(a)</b> \(\cos60° = \frac12\)</span><i></i>
+  <div>\[L_{est} = pE-\left(-\frac{pE}{2}\right) = +1{,}5\cdot10^{-4}\ \text J\]</div><span><b>(b)</b> \(\cos180° = -1\)</span><i></i>
+  <div>\[|\vec\tau| = pE\sin60° \approx 8{,}7\cdot10^{-5}\ \text{N·m}\]</div><span><b>(c)</b> riporta \(\vec p\) verso \(\vec E\)</span><i></i>
+  <div>\[L_{campo} = 0-(-pE) = +1{,}0\cdot10^{-4}\ \text J\]</div><span><b>(d)</b> iniziale meno finale</span><i></i>
+</div>
+<div><h3>Controllo il risultato</h3>
+<ul class="lst"><li><b>Somma:</b> (a) più (b) dà \(2{,}0\cdot10^{-4}\) J, cioè \(2pE\): il costo per capovolgerlo da 0° a 180°.</li><li><b>Segni:</b> allontanarsi dal minimo costa a chi spinge. Tornarci lo fa il campo.</li><li><b>Unità:</b> C·m per V/m è C·V, cioè joule. E N·m per il momento è la stessa unità.</li></ul></div>
+
+<div><h2>Esercizio per te: campo contro agitazione termica</h2>
+<p style="margin-top:1.5mm">Una molecola d'acqua sta in un campo molto intenso, di \(1{,}0\cdot10^6\) V/m. Il suo momento è \(p = 6{,}2\cdot10^{-30}\) C·m.</p>
+<ol class="lst" type="a"><li>Quanto lavoro serve per capovolgerla, da allineata a opposta?</li><li>Quanto vale al massimo il momento?</li><li>A temperatura ambiente gli urti fra molecole scambiano energie di circa \(4\cdot10^{-21}\) J. Il campo riesce ad allinearle tutte?</li></ol></div>
+<div class="sol"><h3>Svolgimento</h3></div>
+<div class="calc">
+  <div>\[pE = 6{,}2\cdot10^{-24}\ \text J\]</div><span>la scala</span><i></i>
+  <div>\[L_{est} = 2pE \approx 1{,}2\cdot10^{-23}\ \text J\]</div><span><b>(a)</b> da \(-pE\) a \(+pE\)</span><i></i>
+  <div>\[|\vec\tau|_{max} = pE = 6{,}2\cdot10^{-24}\ \text{N·m}\]</div><span><b>(b)</b> a 90°</span><i></i>
+  <div>\[\frac{4\cdot10^{-21}}{1{,}2\cdot10^{-23}} \approx 3\cdot10^2\]</div><span><b>(c)</b> gli urti hanno centinaia di volte più energia</span><i></i>
+</div>
+<p>No. Gli urti le rimescolano di continuo. Il campo ottiene solo una leggera preferenza: in media un po' più di molecole nel suo verso. È il punto di partenza dei dielettrici, in MT06.</p>
+
+<div class="arg">
+  <div class="cap">BLOCCO 2 · GUIDA · CASO 6</div>
+  <h1 data-ind="Caso 6">Il dipolo che ruota e oscilla</h1>
+  <div class="dom"><p>Stesso metodo delle velocità in MT03, con \(\omega\) al posto di \(v\).</p></div>
+</div>
+<div><h3>Come lo riconosci</h3>
+<p>Il dipolo è «lasciato libero» o «lanciato» in un campo uniforme. Il testo chiede velocità angolare, angolo massimo, periodo. Spesso dà due masse su un'asta.</p></div>
+<div class="box"><span class="lab">Come si risolve</span>
+  <ol><li>Trova \(I\). Due masse \(m\) agli estremi di un'asta leggera, con rotazione attorno al centro: \(I = 2m\left(\frac\delta2\right)^2 = \frac{m\delta^2}{2}\).</li>
+  <li>Teorema dell'energia cinetica. Per una rotazione \(T = \frac12I\omega^2\):
+  <div class="eq">\[pE\,(\cos\theta_{fin}-\cos\theta_{in}) = \tfrac12I\omega_{fin}^2-\tfrac12I\omega_{in}^2\]<span class="nu">(G.4)</span></div></li>
+  <li>Il periodo con la (5.2), solo per angoli piccoli.</li></ol></div>
+<p>Il primo membro è il lavoro del campo, \(U_{in}-U_{fin}\), con \(U = -pE\cos\theta\). L'equazione del moto non serve: darebbe l'angolo istante per istante, e nessuno lo chiede.</p>
+<div><h2>Esercizio svolto: il manubrio</h2>
+<p style="margin-top:1.5mm">Due palline di massa \(m = 2{,}0\) g e carica \(\pm0{,}50\ \mu\)C stanno agli estremi di un'asta isolante leggera di 4,0 cm, libera di ruotare attorno al centro. Il campo è uniforme, \(E = 3{,}0\cdot10^4\) V/m. Il manubrio viene lasciato fermo a 60° dal campo (figura G.4).</p>
+<ol class="lst" type="a"><li>Con che velocità angolare passa per \(\theta = 0\)?</li><li>Dove si ferma?</li><li>Qual è il periodo per oscillazioni piccole?</li></ol></div>
+<figure><svg viewBox="0 0 520 182" role="img" aria-label="Manubrio di 4 cm a 60 gradi dal campo, libero di ruotare attorno al centro"><path d="M24.0 24.0L433.0 24.0" stroke="#c9d3f2" stroke-width="1.3" fill="none"/><path d="M440.0 24.0L433.0 27.1L433.0 20.9Z" fill="#c9d3f2"/><path d="M24.0 96.0L433.0 96.0" stroke="#c9d3f2" stroke-width="1.3" fill="none"/><path d="M440.0 96.0L433.0 99.2L433.0 92.8Z" fill="#c9d3f2"/><path d="M24.0 168.0L433.0 168.0" stroke="#c9d3f2" stroke-width="1.3" fill="none"/><path d="M440.0 168.0L433.0 171.2L433.0 164.8Z" fill="#c9d3f2"/><text x="448.0" y="101.0" font-size="15" fill="#2347c5" text-anchor="start" font-weight="700">E</text><path d="M138.0 151.4L202.0 40.6" stroke="#1b1d22" stroke-width="3" fill="none"/><path d="M204.0 96.0A34 34 0 0 0 187.0 66.6" fill="none" stroke="#5b6270" stroke-width="1.2" fill-opacity="1"/><text x="208.0" y="87.0" font-size="13" fill="#1b1d22" text-anchor="start" font-weight="700">60°</text><circle cx="202.0" cy="40.6" r="12.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="202.0" y="47.2" font-size="19.799999999999997" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><circle cx="138.0" cy="151.4" r="12.0" fill="#fff" stroke="#2347c5" stroke-width="1.8"/><text x="138.0" y="158.0" font-size="19.799999999999997" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><circle cx="170.0" cy="96.0" r="4.5" fill="#1b1d22" stroke="#1b1d22" stroke-width="1"/><text x="160.0" y="88.0" font-size="12.5" fill="#5b6270" text-anchor="end">perno</text><text x="220.0" y="38.6" font-size="12.5" fill="#b3261e" text-anchor="start" font-weight="700">2,0 g, +0,50 µC</text><text x="158.0" y="163.4" font-size="12.5" fill="#2347c5" text-anchor="start" font-weight="700">2,0 g, −0,50 µC</text><path d="M215.0 52.6L223.9 63.4" stroke="#b3261e" stroke-width="2.2" fill="none"/><path d="M229.0 69.6L221.1 65.7L226.7 61.1Z" fill="#b3261e"/><text x="326.0" y="74.0" font-size="13" fill="#1b1d22" text-anchor="start" font-weight="700">δ = 4,0 cm</text><text x="326.0" y="124.0" font-size="13" fill="#1b1d22" text-anchor="start" font-weight="700">I = mδ²/2</text></svg><figcaption><b>Figura G.4</b> &nbsp;Il manubrio parte fermo a 60°. Il campo lo tira verso l'allineamento.</figcaption></figure>
+<div class="calc">
+  <div>\[pE = 2{,}0\cdot10^{-8}\cdot3{,}0\cdot10^4 = 6{,}0\cdot10^{-4}\ \text J\]</div><span>\(p = q\delta\)</span><i></i>
+  <div>\[I = \frac{m\delta^2}{2} = 1{,}6\cdot10^{-6}\ \text{kg·m}^2\]</div><span>\(2{,}0\cdot10^{-3}\cdot(0{,}040)^2/2\)</span><i></i>
+  <div>\[pE\,(1-\cos60°) = \tfrac12I\omega^2\]</div><span><b>(a)</b> (G.4), parte ferma</span><i></i>
+  <div>\[\omega = \sqrt{\frac{pE}{I}} \approx 19\ \frac{\text{rad}}{\text s}\]</div><span>\(1-\frac12 = \frac12\): i due mezzi si semplificano</span><i></i>
+  <div>\[\cos\theta_{fin} = \cos60°\ \Rightarrow\ \theta_{fin} = -60°\]</div><span><b>(b)</b> di nuovo ferma: stessa energia</span><i></i>
+  <div>\[T = 2\pi\sqrt{\frac{I}{pE}} \approx 0{,}32\ \text s\]</div><span><b>(c)</b> dalla (5.2)</span><i></i>
+</div>
+<div><h3>Controllo il risultato</h3>
+<ul class="lst"><li><b>Velocità delle palline:</b> \(\omega\,\delta/2 \approx 0{,}39\) m/s, un valore ragionevole.</li><li><b>Attenzione alla (c):</b> 60° non è un angolo piccolo. Il periodo vero di questa oscillazione è un po' più lungo di 0,32 s.</li></ul></div>
+
+<div><h2>Esercizio per te: farlo capovolgere</h2>
+<p style="margin-top:1.5mm">Un dipolo con \(p = 1{,}0\cdot10^{-8}\) C·m e \(I = 4{,}0\cdot10^{-7}\) kg·m² è allineato a un campo uniforme di \(1{,}0\cdot10^4\) V/m.</p>
+<ol class="lst" type="a"><li>Con quale velocità angolare minima devi lanciarlo perché arrivi a 180°?</li><li>Se lo lanci con metà di quella velocità, a che angolo si ferma?</li></ol></div>
+<div class="sol"><h3>Svolgimento</h3>
+<p><b>Idea.</b> Salire da \(-pE\) a \(+pE\) costa \(2pE\). Quell'energia deve essere già tutta cinetica alla partenza.</p></div>
+<div class="calc">
+  <div>\[pE\,(\cos180°-\cos0°) = 0-\tfrac12I\omega^2\]</div><span><b>(a)</b> arriva appena, con velocità zero</span><i></i>
+  <div>\[\omega = 2\sqrt{\frac{pE}{I}} \approx 32\ \frac{\text{rad}}{\text s}\]</div><span>\(-2pE = -\frac12I\omega^2\)</span><i></i>
+  <div>\[pE\,(\cos\theta-1) = -\frac14\cdot2pE\]</div><span><b>(b)</b> metà velocità, un quarto di energia</span><i></i>
+  <div>\[\cos\theta = \frac12\ \Rightarrow\ \theta = 60°\]</div><span>divido per \(pE\)</span><i></i>
+</div>
+<p>Controllo: la risposta (b) non dipende dai numeri. Con metà della velocità critica un dipolo arriva sempre a 60°, qualunque siano \(p\), \(E\) e \(I\).</p>
+
+<!-- ======================= ARGOMENTO 6 ======================= -->
+<div class="arg" data-arg="6" data-hd="Blocco 3 · Campo non uniforme e ripasso|Teoria">
+  <div class="cap">BLOCCO 3 · TEORIA · ARGOMENTO 6</div>
+  <h1 data-ind="6">Campo non uniforme: la forza</h1>
+  <div class="dom"><p>Una bacchetta carica attira pezzetti di carta, che sono neutri. Chi li tira?</p></div>
+</div>
+<h2>6.1 &nbsp;Due forze che non si compensano più</h2>
+<p>Se il campo cambia da punto a punto, le due cariche del dipolo sentono campi diversi. Le due forze non sono più uguali e opposte, e la risultante non è zero (figura 6.1). Il dipolo ruota, ma in più <b>si sposta</b>.</p>
+<figure><svg viewBox="0 0 520 194" role="img" aria-label="Dipolo in campo non uniforme: allineato va verso il campo intenso, opposto va verso il campo debole"><path d="M18.0 58.0L235.1 21.2" stroke="#c9d3f2" stroke-width="1.3" fill="none"/><path d="M242.0 20.0L235.6 24.3L234.6 18.1Z" fill="#c9d3f2"/><path d="M18.0 71.0L235.0 52.6" stroke="#c9d3f2" stroke-width="1.3" fill="none"/><path d="M242.0 52.0L235.3 55.7L234.8 49.5Z" fill="#c9d3f2"/><path d="M18.0 84.0L235.0 84.0" stroke="#c9d3f2" stroke-width="1.3" fill="none"/><path d="M242.0 84.0L235.0 87.2L235.0 80.8Z" fill="#c9d3f2"/><path d="M18.0 97.0L235.0 115.4" stroke="#c9d3f2" stroke-width="1.3" fill="none"/><path d="M242.0 116.0L234.8 118.5L235.3 112.3Z" fill="#c9d3f2"/><path d="M18.0 110.0L235.1 146.8" stroke="#c9d3f2" stroke-width="1.3" fill="none"/><path d="M242.0 148.0L234.6 149.9L235.6 143.7Z" fill="#c9d3f2"/><path d="M96.0 84.0L162.0 84.0" stroke="#1b1d22" stroke-width="2.4" fill="none"/><path d="M96.0 84.0L48.0 84.0" stroke="#b3261e" stroke-width="3" fill="none"/><path d="M38.0 84.0L48.0 79.5L48.0 88.5Z" fill="#b3261e"/><path d="M162.0 84.0L183.0 84.0" stroke="#b3261e" stroke-width="3" fill="none"/><path d="M192.0 84.0L183.0 88.0L183.0 80.0Z" fill="#b3261e"/><circle cx="96.0" cy="84.0" r="10.0" fill="#fff" stroke="#2347c5" stroke-width="1.8"/><text x="96.0" y="89.5" font-size="16.5" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><circle cx="162.0" cy="84.0" r="10.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="162.0" y="89.5" font-size="16.5" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><text x="128.0" y="170.0" font-size="12.5" fill="#1b1d22" text-anchor="middle" font-weight="700">p nel verso di E</text><text x="128.0" y="186.0" font-size="12" fill="#5b6270" text-anchor="middle">risultante verso il campo intenso</text><path d="M276.0 58.0L493.1 21.2" stroke="#c9d3f2" stroke-width="1.3" fill="none"/><path d="M500.0 20.0L493.6 24.3L492.6 18.1Z" fill="#c9d3f2"/><path d="M276.0 71.0L493.0 52.6" stroke="#c9d3f2" stroke-width="1.3" fill="none"/><path d="M500.0 52.0L493.3 55.7L492.8 49.5Z" fill="#c9d3f2"/><path d="M276.0 84.0L493.0 84.0" stroke="#c9d3f2" stroke-width="1.3" fill="none"/><path d="M500.0 84.0L493.0 87.2L493.0 80.8Z" fill="#c9d3f2"/><path d="M276.0 97.0L493.0 115.4" stroke="#c9d3f2" stroke-width="1.3" fill="none"/><path d="M500.0 116.0L492.8 118.5L493.3 112.3Z" fill="#c9d3f2"/><path d="M276.0 110.0L493.1 146.8" stroke="#c9d3f2" stroke-width="1.3" fill="none"/><path d="M500.0 148.0L492.6 149.9L493.6 143.7Z" fill="#c9d3f2"/><path d="M354.0 84.0L420.0 84.0" stroke="#1b1d22" stroke-width="2.4" fill="none"/><path d="M354.0 63.0L402.0 63.0" stroke="#b3261e" stroke-width="3" fill="none"/><path d="M412.0 63.0L402.0 67.5L402.0 58.5Z" fill="#b3261e"/><path d="M420.0 105.0L399.0 105.0" stroke="#b3261e" stroke-width="3" fill="none"/><path d="M390.0 105.0L399.0 101.0L399.0 109.0Z" fill="#b3261e"/><circle cx="354.0" cy="84.0" r="10.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="354.0" y="89.5" font-size="16.5" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><circle cx="420.0" cy="84.0" r="10.0" fill="#fff" stroke="#2347c5" stroke-width="1.8"/><text x="420.0" y="89.5" font-size="16.5" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><text x="386.0" y="170.0" font-size="12.5" fill="#1b1d22" text-anchor="middle" font-weight="700">p opposto a E</text><text x="386.0" y="186.0" font-size="12" fill="#5b6270" text-anchor="middle">risultante verso il campo debole</text><path d="M260.0 16.0L260.0 186.0" stroke="#b9bfca" stroke-width="1.1" fill="none" stroke-dasharray="4 4"/></svg><figcaption><b>Figura 6.1</b> &nbsp;Lo stesso campo, più intenso a sinistra. Vince sempre la carica che sta dove il campo è più forte.</figcaption></figure>
+<p>Un dipolo allineato, con \(-q\) dalla parte del campo più intenso, viene tirato verso il campo intenso. Se è opposto al campo succede il contrario: viene spinto verso il campo debole. Ma quella posizione è instabile, quindi di solito prima si gira e poi viene attirato.</p>
+
+<h2>6.2 &nbsp;Dall'energia alla forza</h2>
+<p>La forza totale è la risultante di forze conservative. Si trova dall'energia (4.2), con il gradiente.</p>
+<div class="box"><span class="lab">Forza su un dipolo in un campo esterno</span>
+  <div class="eq">\[\vec F = -\nabla U = \nabla(\vec p\cdot\vec E)\]<span class="nu">(6.1)</span></div>
+  <p>Si deriva rispetto alla <b>posizione</b> del dipolo, tenendo fisso il vettore \(\vec p\).</p></div>
+<p>Verifico la formula nel caso più semplice. Il dipolo è lungo l'asse \(x\), allineato al campo, con \(-q\) in \(x\) e \(+q\) in \(x+\delta\).</p>
+<div class="calc">
+  <div>\[F = q\,E(x+\delta)-q\,E(x)\]</div><span>somma delle due forze</span><i></i>
+  <div>\[E(x+\delta) \approx E(x)+\frac{dE}{dx}\,\delta\]</div><span>sviluppo al primo ordine</span><i></i>
+  <div>\[F = q\,\delta\,\frac{dE}{dx} = p\,\frac{dE}{dx}\]</div><span>i due \(qE(x)\) si cancellano</span><i>(6.2)</i>
+</div>
+<p>Dalla (6.1), con \(U = -pE(x)\), viene la stessa cosa. La (6.2) dice che cosa conta: <b>non</b> quanto è intenso il campo, ma quanto in fretta cambia. Un campo enorme ma uniforme non sposta un dipolo.</p>
+
+<h2>6.3 &nbsp;Una sola regola</h2>
+<div class="box"><span class="lab">Dove va un dipolo</span>
+  <p>Forza e momento portano il dipolo verso il <b>minimo di</b> \(U = -\vec p\cdot\vec E\). Il momento lo allinea al campo. La forza, una volta allineato, lo porta dove il campo è più intenso.</p></div>
+<p>Il segno della sorgente non conta. Vicino a una carica positiva il dipolo si gira con \(-q\) verso di lei. Vicino a una negativa si gira al contrario. In tutti e due i casi, alla fine, viene attirato.</p>
+
+<h2>6.4 &nbsp;Perché il dipolo è importante</h2>
+<p>Quasi tutta la materia isolante reagisce a un campo formando o orientando dipoli. Il prof distingue due situazioni.</p>
+<ul class="lst"><li>Molecole <b>senza</b> dipolo proprio: il campo separa di poco le cariche negative dalle positive e crea un dipolo <b>indotto</b>.</li>
+<li>Molecole <b>con</b> dipolo proprio, come l'acqua: il campo tende ad allinearle.</li></ul>
+<p>In tutti e due i casi il materiale si riempie di dipoli allineati. Un pezzetto di carta vicino alla bacchetta carica fa proprio questo. Diventa un dipolo, sta in un campo non uniforme, e viene attirato (figura 6.2). Tornerà tutto in MT06, con la carica di polarizzazione.</p>
+<figure><svg viewBox="0 0 520 158" role="img" aria-label="Bacchetta positiva e pezzetto di carta con carica negativa vicina e positiva lontana"><path d="M30 26H58V132H30Z" fill="#fff" stroke="#b3261e" stroke-width="1.8" fill-opacity="1"/><text x="44.0" y="46.0" font-size="16" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><text x="44.0" y="68.0" font-size="16" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><text x="44.0" y="90.0" font-size="16" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><text x="44.0" y="112.0" font-size="16" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><text x="44.0" y="128.0" font-size="16" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><text x="44.0" y="150.0" font-size="12.5" fill="#5b6270" text-anchor="middle">bacchetta</text><path d="M200 46H292V116H200Z" fill="#eef0f4" stroke="#1b1d22" stroke-width="1.6" fill-opacity="1"/><text x="212.0" y="66.0" font-size="16" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><text x="212.0" y="86.0" font-size="16" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><text x="212.0" y="106.0" font-size="16" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><text x="280.0" y="66.0" font-size="16" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><text x="280.0" y="86.0" font-size="16" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><text x="280.0" y="106.0" font-size="16" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><path d="M226.0 81.0L259.0 81.0" stroke="#1b1d22" stroke-width="2.4" fill="none"/><path d="M268.0 81.0L259.0 85.0L259.0 77.0Z" fill="#1b1d22"/><text x="246.0" y="72.0" font-size="14" fill="#1b1d22" text-anchor="middle" font-weight="700">p</text><text x="246.0" y="136.0" font-size="12.5" fill="#5b6270" text-anchor="middle">carta: carica totale zero</text><path d="M198.0 81.0L131.0 81.0" stroke="#b3261e" stroke-width="3" fill="none"/><path d="M120.0 81.0L131.0 76.0L131.0 86.0Z" fill="#b3261e"/><path d="M294.0 81.0L327.0 81.0" stroke="#b3261e" stroke-width="3" fill="none"/><path d="M336.0 81.0L327.0 85.0L327.0 77.0Z" fill="#b3261e"/><text x="158.0" y="70.0" font-size="12.5" fill="#b3261e" text-anchor="middle" font-weight="700">attrazione</text><text x="342.0" y="77.0" font-size="12.5" fill="#b3261e" text-anchor="start" font-weight="700">repulsione più debole:</text><text x="342.0" y="94.0" font-size="12" fill="#5b6270" text-anchor="start">la carica + è più lontana</text></svg><figcaption><b>Figura 6.2</b> &nbsp;La bacchetta induce un dipolo nella carta. Con una bacchetta negativa i segni si scambiano, e l'attrazione resta.</figcaption></figure>
+
+<!-- ======================= GUIDA ======================= -->
+<div class="arg" data-arg="G" data-hd="Blocco 3 · Campo non uniforme e ripasso|Guida ed esercizi">
+  <div class="cap">BLOCCO 3 · GUIDA · CASO 7</div>
+  <h1 data-ind="Caso 7">Il dipolo vicino a una carica</h1>
+  <div class="dom"><p>È l'esercizio che il prof ha preso da un vecchio esame.</p></div>
+</div>
+<div><h3>Come lo riconosci</h3>
+<p>C'è una carica puntiforme \(Q\) fissa e un dipolo a distanza \(r\). Il testo chiede la forza, oppure il lavoro per portarlo da una posizione a un'altra con un altro orientamento.</p></div>
+<div class="box"><span class="lab">Come si risolve</span>
+  <ol><li>Prima di calcolare: quale carica del dipolo è più vicina a \(Q\)? Da qui capisci se la forza è attrattiva o repulsiva.</li>
+  <li>Scrivi \(U = -\vec p\cdot\vec E\) con il campo di \(Q\) nel punto del dipolo.</li>
+  <li>Se \(\vec p\) è radiale, \(F_r = -\frac{dU}{dr}\). Derivi rispetto a \(r\), poi metti il valore.</li>
+  <li>Per il lavoro bastano le due energie: \(L_{est} = U_{fin}-U_{in}\). Il percorso non conta.</li></ol></div>
+<div><h2>L'esercizio d'esame del prof</h2>
+<p style="margin-top:1.5mm">Una carica \(Q \gt 0\) è fissa nell'origine. Un dipolo di momento \(p\) si trova in A, a distanza \(r_1\), diretto lungo il raggio e verso l'esterno. Poi viene portato in B, a distanza \(r_2\), e lì è perpendicolare alla congiungente (figura G.5).</p>
+<ol class="lst" type="a"><li>Che forza esercita \(Q\) sul dipolo in A?</li><li>Quanto lavoro deve fare una forza esterna per portarlo lentamente da A a B?</li></ol></div>
+<figure><svg viewBox="0 0 520 170" role="img" aria-label="Carica Q nell origine, dipolo radiale in A a distanza r1, dipolo perpendicolare in B a distanza r2"><path d="M44.0 76.0L470.0 76.0" stroke="#b9bfca" stroke-width="1.3" fill="none" stroke-dasharray="5 4"/><circle cx="44.0" cy="76.0" r="13.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="44.0" y="83.2" font-size="21.45" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><text x="44.0" y="46.0" font-size="15" fill="#b3261e" text-anchor="middle" font-weight="700">Q</text><path d="M158.0 76.0L191.0 76.0" stroke="#1b1d22" stroke-width="2.6" fill="none"/><path d="M200.0 76.0L191.0 80.0L191.0 72.0Z" fill="#1b1d22"/><circle cx="150.0" cy="76.0" r="9.0" fill="#fff" stroke="#2347c5" stroke-width="1.8"/><text x="150.0" y="81.0" font-size="14.85" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><circle cx="210.0" cy="76.0" r="9.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="210.0" y="81.0" font-size="14.85" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><text x="180.0" y="58.0" font-size="15" fill="#1b1d22" text-anchor="middle" font-weight="700">p</text><text x="180.0" y="112.0" font-size="15" fill="#1b1d22" text-anchor="middle" font-weight="700">A</text><path d="M404.0 97.0L404.0 65.0" stroke="#1b1d22" stroke-width="2.6" fill="none"/><path d="M404.0 56.0L408.1 65.0L399.9 65.0Z" fill="#1b1d22"/><circle cx="404.0" cy="106.0" r="9.0" fill="#fff" stroke="#2347c5" stroke-width="1.8"/><text x="404.0" y="111.0" font-size="14.85" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><circle cx="404.0" cy="46.0" r="9.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="404.0" y="51.0" font-size="14.85" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><text x="418.0" y="66.0" font-size="15" fill="#1b1d22" text-anchor="start" font-weight="700">p</text><text x="424.0" y="112.0" font-size="15" fill="#1b1d22" text-anchor="start" font-weight="700">B</text><path d="M112.0 134.0L53.0 134.0" stroke="#5b6270" stroke-width="1.2" fill="none"/><path d="M46.0 134.0L53.0 130.8L53.0 137.2Z" fill="#5b6270"/><path d="M112.0 134.0L173.0 134.0" stroke="#5b6270" stroke-width="1.2" fill="none"/><path d="M180.0 134.0L173.0 137.2L173.0 130.8Z" fill="#5b6270"/><text x="113.0" y="128.0" font-size="13.5" fill="#1b1d22" text-anchor="middle" font-weight="700">r₁</text><path d="M224.0 156.0L53.0 156.0" stroke="#5b6270" stroke-width="1.2" fill="none"/><path d="M46.0 156.0L53.0 152.8L53.0 159.2Z" fill="#5b6270"/><path d="M224.0 156.0L397.0 156.0" stroke="#5b6270" stroke-width="1.2" fill="none"/><path d="M404.0 156.0L397.0 159.2L397.0 152.8Z" fill="#5b6270"/><text x="300.0" y="150.0" font-size="13.5" fill="#1b1d22" text-anchor="middle" font-weight="700">r₂</text><path d="M180.0 118.0L180.0 140.0" stroke="#b9bfca" stroke-width="1.1" fill="none"/><path d="M404.0 120.0L404.0 162.0" stroke="#b9bfca" stroke-width="1.1" fill="none"/><path d="M44.0 94.0L44.0 162.0" stroke="#b9bfca" stroke-width="1.1" fill="none"/><path d="M262.0 66.0L288.0 66.0" stroke="#2347c5" stroke-width="2" fill="none"/><path d="M296.0 66.0L288.0 69.6L288.0 62.4Z" fill="#2347c5"/><text x="279.0" y="56.0" font-size="14" fill="#2347c5" text-anchor="middle" font-weight="700">E</text></svg><figcaption><b>Figura G.5</b> &nbsp;Le due posizioni. In A p è parallelo al campo, in B è perpendicolare.</figcaption></figure>
+<p><b>Prima di calcolare.</b> In A la carica \(-q\) è più vicina a \(Q\) della \(+q\). L'attrazione vince sulla repulsione: mi aspetto una forza verso \(Q\). È la domanda che il prof ha fatto in aula prima di derivare.</p>
+<div class="calc">
+  <div>\[U(r) = -p\,E\cos0° = -\frac{p\,Q}{4\pi\varepsilon_0\,r^2}\]</div><span><b>(a)</b> \(\vec p\) parallelo al campo di \(Q\)</span><i>(G.5)</i>
+  <div>\[F_r = -\frac{dU}{dr} = \frac{p\,Q}{4\pi\varepsilon_0}\cdot\frac{d}{dr}\bigl(r^{-2}\bigr)\]</div><span>meno per meno; le costanti escono</span><i></i>
+  <div>\[F_r = \frac{p\,Q}{4\pi\varepsilon_0}\cdot(-2\,r^{-3})\]</div><span>derivata di una potenza</span><i></i>
+  <div>\[\vec F_A = -\frac{p\,Q}{2\pi\varepsilon_0\,r_1^3}\,\hat r\]</div><span>semplifico il 2; metto \(r = r_1\)</span><i>(G.6)</i>
+</div>
+<p>Il segno meno dice «verso \(Q\)»: la previsione era giusta. Ora il lavoro.</p>
+<div class="calc">
+  <div>\[U_A = -\frac{p\,Q}{4\pi\varepsilon_0\,r_1^2}\]</div><span><b>(b)</b> la (G.5) in A</span><i></i>
+  <div>\[U_B = -p\,E_B\cos90° = 0\]</div><span>in B è perpendicolare al campo</span><i></i>
+  <div>\[L_{est} = U_B-U_A = +\frac{p\,Q}{4\pi\varepsilon_0\,r_1^2}\]</div><span>finale meno iniziale</span><i>(G.7)</i>
+</div>
+<p>\(r_2\) non compare: in B l'energia è zero a qualunque distanza. Il lavoro è positivo perché il dipolo parte dall'orientamento di energia minima. Per cambiarlo, l'energia deve metterla qualcuno da fuori.</p>
+<div><h3>Controllo il risultato</h3>
+<ul class="lst"><li><b>Terzo principio:</b> \(Q\) sta sull'asse del dipolo, dove il suo campo vale \(2p/4\pi\varepsilon_0r_1^3\) nel verso di \(\vec p\) (paragrafo 3.3). La forza su \(Q\) è \(pQ/2\pi\varepsilon_0r_1^3\) verso il dipolo: stesso modulo, verso opposto. Torna.</li>
+<li><b>Unità:</b> la (G.7) è \(p\) per un campo, cioè C·m per V/m: joule.</li></ul></div>
+
+<div><h2>Domanda da lode: la forza in B</h2>
+<p style="margin-top:1.5mm">In B l'energia è zero. È zero anche la forza?</p></div>
+<div class="sol"><h3>Svolgimento</h3>
+<p>No. La forza dipende da come \(U\) <b>cambia</b> attorno a B, non da quanto vale in B. È lo stesso errore di «\(V = 0\), quindi \(E = 0\)». In aula questa domanda non è stata fatta. La risolvo con le due cariche, guardando la figura G.6.</p></div>
+<figure><svg viewBox="0 0 520 184" role="img" aria-label="Forze di Q sulle due cariche del dipolo perpendicolare e loro somma nel verso di p"><path d="M60.0 92.0L312.0 56.0" stroke="#b9bfca" stroke-width="1.2" fill="none" stroke-dasharray="5 4"/><path d="M60.0 92.0L312.0 128.0" stroke="#b9bfca" stroke-width="1.2" fill="none" stroke-dasharray="5 4"/><path d="M60.0 92.0L312.0 92.0" stroke="#b9bfca" stroke-width="1.2" fill="none"/><circle cx="60.0" cy="92.0" r="13.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="60.0" y="99.2" font-size="21.45" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><text x="60.0" y="68.0" font-size="15" fill="#b3261e" text-anchor="middle" font-weight="700">Q</text><path d="M312.0 56.0L312.0 128.0" stroke="#1b1d22" stroke-width="2.4" fill="none"/><path d="M312.0 56.0L379.3 46.4" stroke="#b3261e" stroke-width="2.6" fill="none"/><path d="M389.2 45.0L380.0 50.8L378.7 41.9Z" fill="#b3261e"/><path d="M312.0 128.0L244.7 118.4" stroke="#b3261e" stroke-width="2.6" fill="none"/><path d="M234.8 117.0L245.3 113.9L244.0 122.8Z" fill="#b3261e"/><circle cx="312.0" cy="56.0" r="10.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="312.0" y="61.5" font-size="16.5" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><circle cx="312.0" cy="128.0" r="10.0" fill="#fff" stroke="#2347c5" stroke-width="1.8"/><text x="312.0" y="133.5" font-size="16.5" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><text x="395.2" y="49.0" font-size="13" fill="#b3261e" text-anchor="start" font-weight="700">F<tspan dy="4" font-size="10.5">+</tspan><tspan dy="-4"> </tspan>respinge</text><text x="230.8" y="147.0" font-size="13" fill="#b3261e" text-anchor="middle" font-weight="700">F<tspan dy="4" font-size="10.5">−</tspan><tspan dy="-4"> </tspan>attira</text><text x="304.0" y="112.0" font-size="14" fill="#1b1d22" text-anchor="end" font-weight="700">δ</text><text x="186.0" y="86.0" font-size="13.5" fill="#5b6270" text-anchor="middle" font-weight="700">r</text><path d="M420.0 134.0L420.0 90.0" stroke="#2347c5" stroke-width="3.4" fill="none"/><path d="M420.0 78.0L425.4 90.0L414.6 90.0Z" fill="#2347c5"/><text x="432.0" y="104.0" font-size="13.5" fill="#2347c5" text-anchor="start" font-weight="700">F totale</text><text x="432.0" y="120.0" font-size="12" fill="#5b6270" text-anchor="start">nel verso di p</text></svg><figcaption><b>Figura G.6</b> &nbsp;In B le due forze hanno lo stesso modulo. Le parti lungo la congiungente si cancellano, quelle lungo p si sommano.</figcaption></figure>
+<div class="calc">
+  <div>\[F_+ = F_- = \frac{q\,Q}{4\pi\varepsilon_0\,r^2}\]</div><span>stessa distanza da \(Q\), circa \(r\)</span><i></i>
+  <div>\[F_{\parallel p} = 2\cdot\frac{q\,Q}{4\pi\varepsilon_0\,r^2}\cdot\frac{\delta/2}{r}\]</div><span>ogni forza è inclinata: \(\sin = \frac{\delta/2}{r}\)</span><i></i>
+  <div>\[\vec F_B = \frac{Q\,\vec p}{4\pi\varepsilon_0\,r^3}\]</div><span>\(q\delta = p\); verso di \(\vec p\)</span><i>(G.8)</i>
+</div>
+<p>Anche questa si controlla con il terzo principio. \(Q\) sta sul piano di mezzo del dipolo, dove il campo è \(p/4\pi\varepsilon_0r^3\), opposto a \(\vec p\).</p>
+
+<div><h2>Esercizio per te: una carica negativa</h2>
+<p style="margin-top:1.5mm">Una carica \(Q = -4{,}0\) nC è fissa. A 10 cm c'è un dipolo \(p = 5{,}0\cdot10^{-12}\) C·m, diretto lungo il raggio e verso l'esterno.</p>
+<ol class="lst" type="a"><li>L'orientamento è stabile o instabile?</li><li>Trova la forza.</li><li>Lascio che il dipolo si giri, frenandolo, fino all'orientamento stabile. Che lavoro ho fatto?</li><li>Da lì, quanto lavoro serve per portarlo all'infinito?</li></ol></div>
+<div class="sol"><h3>Svolgimento</h3>
+<p><b>Idea.</b> Il campo di una carica negativa punta verso di lei, quindi \(\vec p\) è opposto a \(\vec E\). Vicino a \(Q\) c'è \(-q\), che viene respinta: mi aspetto una forza verso l'esterno.</p></div>
+<div class="calc">
+  <div>\[E = \frac{|Q|}{4\pi\varepsilon_0r^2} \approx 3{,}6\cdot10^3\ \frac{\text V}{\text m}\]</div><span>verso \(Q\)</span><i></i>
+  <div>\[U = -pE\cos180° = +pE \approx 1{,}8\cdot10^{-8}\ \text J\]</div><span><b>(a)</b> massimo rispetto all'angolo: instabile</span><i></i>
+  <div>\[F_r = -\frac{d}{dr}\left(\frac{p|Q|}{4\pi\varepsilon_0r^2}\right) = \frac{2pE}{r}\]</div><span><b>(b)</b> \(\frac{d}{dr}r^{-2} = -2r^{-3}\), poi riconosco \(E\)</span><i></i>
+  <div>\[F_r \approx +3{,}6\cdot10^{-7}\ \text N\]</div><span>positiva: verso l'esterno</span><i></i>
+  <div>\[L_{est} = -pE-pE \approx -3{,}6\cdot10^{-8}\ \text J\]</div><span><b>(c)</b> negativo: ho frenato</span><i></i>
+  <div>\[L_{est} = 0-(-pE) \approx +1{,}8\cdot10^{-8}\ \text J\]</div><span><b>(d)</b> all'infinito \(E = 0\)</span><i></i>
+</div>
+<div><h3>Controllo il risultato</h3>
+<ul class="lst"><li><b>Previsione:</b> forza repulsiva, come detto prima dei conti.</li><li><b>Dopo la rotazione</b> la forza cambia verso e diventa attrattiva. Per questo portarlo via costa lavoro.</li></ul></div>
+
+<div class="arg">
+  <div class="cap">BLOCCO 3 · GUIDA · CASO 8</div>
+  <h1 data-ind="Caso 8">Altre sorgenti, stessa strada</h1>
+  <div class="dom"><p>Cambia solo la formula di \(E\). Quella la sai già da MT02.</p></div>
+</div>
+<div><h3>Come lo riconosci</h3>
+<p>Il dipolo è vicino a un filo, a un piano, a una sfera carica, oppure a un altro dipolo. Il prof ha fatto solo la carica puntiforme: qui si applica la stessa strategia.</p></div>
+<div class="box"><span class="lab">Come si risolve</span>
+  <ol><li>Scrivi il campo della sorgente nel punto del dipolo, con Gauss.</li>
+  <li>\(U = -\vec p\cdot\vec E\), con l'angolo giusto.</li>
+  <li>\(F = -dU/dr\). Se \(E\) non dipende dalla posizione la forza è zero.</li></ol></div>
+<table class="tab"><tr><th>Sorgente</th><th>Campo</th><th>Forza su un dipolo allineato</th></tr>
+<tr><td>Piano infinito</td><td>\(\sigma/2\varepsilon_0\)</td><td>0 (resta il momento)</td></tr>
+<tr><td>Filo infinito</td><td>\(\lambda/2\pi\varepsilon_0r\)</td><td>\(p\lambda/2\pi\varepsilon_0r^2\), attrattiva</td></tr>
+<tr><td>Carica, o sfera da fuori</td><td>\(Q/4\pi\varepsilon_0r^2\)</td><td>\(pQ/2\pi\varepsilon_0r^3\), attrattiva</td></tr></table>
+<div><h2>Esercizio svolto: il filo carico</h2>
+<p style="margin-top:1.5mm">Un filo molto lungo ha densità \(\lambda = +30\) nC/m. A 5,0 cm c'è un dipolo \(p = 4{,}0\cdot10^{-12}\) C·m, diretto in fuori lungo il raggio. Trova energia e forza. Che cosa cambia se \(\vec p\) è parallelo al filo?</p></div>
+<div class="calc">
+  <div>\[E = \frac{\lambda}{2\pi\varepsilon_0r} \approx 1{,}08\cdot10^4\ \frac{\text V}{\text m}\]</div><span>Gauss con un cilindro, da MT02</span><i></i>
+  <div>\[U = -\frac{p\,\lambda}{2\pi\varepsilon_0r} \approx -4{,}3\cdot10^{-8}\ \text J\]</div><span>\(\vec p\) parallelo al campo</span><i></i>
+  <div>\[F_r = -\frac{dU}{dr} = -\frac{p\,\lambda}{2\pi\varepsilon_0r^2}\]</div><span>derivata di \(1/r\): \(-1/r^2\)</span><i></i>
+  <div>\[F_r \approx -8{,}6\cdot10^{-7}\ \text N\]</div><span>verso il filo</span><i></i>
+</div>
+<p>Se \(\vec p\) è parallelo al filo, è perpendicolare al campo. Spostandolo senza girarlo resta perpendicolare, quindi \(U = 0\) in tutti i punti e la forza è zero. Il momento invece è massimo, \(pE \approx 4{,}3\cdot10^{-8}\) N·m: il dipolo si gira, e appena si gira viene attirato.</p>
+
+<div><h2>Esercizio per te: dentro e fuori da una sfera</h2>
+<p style="margin-top:1.5mm">Una sfera isolante di raggio \(R = 10\) cm ha densità uniforme \(\rho = 2{,}0\ \mu\)C/m³. Un dipolo \(p = 3{,}0\cdot10^{-12}\) C·m è diretto lungo il raggio, verso l'esterno. Immagina di poterlo mettere anche dentro la sfera, in un canale sottile. Trova la forza dentro, e fuori a 20 cm dal centro. Dove tende ad andare?</p></div>
+<div class="sol"><h3>Svolgimento</h3>
+<p><b>Idea.</b> Dentro il campo cresce con \(r\), fuori diminuisce (figura G.7). Il dipolo allineato va dove il campo è più intenso.</p></div>
+<figure><svg viewBox="0 0 520 182" role="img" aria-label="Campo della sfera che cresce fino al raggio R e poi diminuisce, con il verso della forza sul dipolo"><path d="M70 146H180V28H70Z" fill="#eef0f4" stroke="none" stroke-width="0" fill-opacity="1"/><path d="M70.0 146.0L462.0 146.0" stroke="#1b1d22" stroke-width="1.4" fill="none"/><path d="M470.0 146.0L462.0 149.6L462.0 142.4Z" fill="#1b1d22"/><path d="M70.0 146.0L70.0 22.0" stroke="#1b1d22" stroke-width="1.4" fill="none"/><path d="M70.0 14.0L73.6 22.0L66.4 22.0Z" fill="#1b1d22"/><text x="476.0" y="150.0" font-size="13.5" fill="#1b1d22" text-anchor="start" font-weight="700">r</text><text x="78.0" y="22.0" font-size="13.5" fill="#1b1d22" text-anchor="start" font-weight="700">E</text><path d="M70 146L180 42" fill="none" stroke="#2347c5" stroke-width="2.6" fill-opacity="1"/><path d="M180.0 42.0L184.4 49.8L188.8 56.8L193.2 63.1L197.6 68.7L202.0 73.8L206.4 78.4L210.8 82.5L215.2 86.3L219.6 89.8L224.0 92.9L228.4 95.8L232.8 98.5L237.2 101.0L241.6 103.3L246.0 105.4L250.4 107.3L254.8 109.2L259.2 110.8L263.6 112.4L268.0 113.9L272.4 115.3L276.8 116.6L281.2 117.8L285.6 118.9L290.0 120.0L294.4 121.0L298.8 122.0L303.2 122.9L307.6 123.7L312.0 124.5L316.4 125.3L320.8 126.0L325.2 126.7L329.6 127.3L334.0 127.9L338.4 128.5L342.8 129.1L347.2 129.6L351.6 130.1L356.0 130.6L360.4 131.1L364.8 131.5L369.2 131.9L373.6 132.3L378.0 132.7L382.4 133.1L386.8 133.5L391.2 133.8L395.6 134.1L400.0 134.4L404.4 134.7L408.8 135.0L413.2 135.3L417.6 135.6L422.0 135.8L426.4 136.1L430.8 136.3L435.2 136.6L439.6 136.8L444.0 137.0" fill="none" stroke="#2347c5" stroke-width="2.6" fill-opacity="1"/><path d="M180.0 146.0L180.0 28.0" stroke="#b9bfca" stroke-width="1.2" fill="none" stroke-dasharray="4 4"/><text x="180.0" y="162.0" font-size="13.5" fill="#1b1d22" text-anchor="middle" font-weight="700">R</text><text x="290.0" y="162.0" font-size="12.5" fill="#5b6270" text-anchor="middle">2R</text><path d="M290.0 142.0L290.0 150.0" stroke="#1b1d22" stroke-width="1.4" fill="none"/><path d="M92.0 132.0L126.0 132.0" stroke="#b3261e" stroke-width="2.8" fill="none"/><path d="M136.0 132.0L126.0 136.5L126.0 127.5Z" fill="#b3261e"/><text x="86.0" y="122.0" font-size="13.5" fill="#b3261e" text-anchor="middle" font-weight="700">F</text><path d="M312.0 100.0L274.0 100.0" stroke="#b3261e" stroke-width="2.8" fill="none"/><path d="M264.0 100.0L274.0 95.5L274.0 104.5Z" fill="#b3261e"/><text x="318.0" y="104.0" font-size="13.5" fill="#b3261e" text-anchor="start" font-weight="700">F</text><text x="190.0" y="36.0" font-size="12.5" fill="#1b1d22" text-anchor="start" font-weight="700">campo massimo:</text><text x="190.0" y="52.0" font-size="12.5" fill="#5b6270" text-anchor="start">qui tende ad andare</text><circle cx="180.0" cy="42.0" r="4.0" fill="#b3261e" stroke="#b3261e" stroke-width="1"/></svg><figcaption><b>Figura G.7</b> &nbsp;Il campo della sfera ha il massimo sulla superficie. Il dipolo allineato va lì, da tutte e due le parti.</figcaption></figure>
+<div class="calc">
+  <div>\[E_{dentro} = \frac{\rho\,r}{3\varepsilon_0}\ \Rightarrow\ F_r = p\,\frac{dE}{dr} = \frac{p\,\rho}{3\varepsilon_0}\]</div><span>dalla (6.2)</span><i></i>
+  <div>\[F_r \approx +2{,}3\cdot10^{-7}\ \text N\]</div><span>verso l'esterno, uguale in ogni punto interno</span><i></i>
+  <div>\[Q = \rho\cdot\tfrac43\pi R^3 \approx 8{,}4\ \text{nC}\]</div><span>da fuori conta la carica totale</span><i></i>
+  <div>\[F_r = -\frac{p\,Q}{2\pi\varepsilon_0r^3} \approx -5{,}7\cdot10^{-8}\ \text N\]</div><span>(G.6) con \(r = 0{,}20\) m: verso la sfera</span><i></i>
+</div>
+<p>Da dentro viene spinto in fuori, da fuori viene tirato in dentro: tende alla superficie, dove \(E\) è massimo e \(U\) è minima.</p>
+<p>Controllo: la forza interna è uniforme anche se il campo non lo è. Conta la pendenza di \(E(r)\), che dentro è costante.</p>
+
+<div class="arg">
+  <div class="cap">BLOCCO 3 · GUIDA · CASO 9</div>
+  <h1 data-ind="Caso 9">MT04 all'orale</h1>
+  <div class="dom"><p>Rispondi a voce, con un disegno. Poi leggi la risposta.</p></div>
+</div>
+<div><h3>1. Che cos'è un dipolo, e che cos'è l'approssimazione di dipolo?</h3>
+<p>Due cariche uguali e opposte che non occupano la stessa posizione. Il momento è \(\vec p = q\vec\delta\), dal meno al più. L'approssimazione vale nei punti lontani, con \(\delta \ll r\): lì conta solo il prodotto \(q\delta\).</p></div>
+<div><h3>2. Ricavi il potenziale.</h3>
+<p>Origine nel punto medio, asse \(z\) lungo \(\vec\delta\). Scrivo \(\frac1{r_+}-\frac1{r_-}\) e in \(r_\pm^2 \approx r^2\mp\delta z\) trascuro \(\delta^2/4\). Raccolgo \(r^2\), sviluppo al primo ordine, gli 1 si cancellano. Resta \(\delta z/r^3\), quindi \(V = \vec p\cdot\hat r/4\pi\varepsilon_0r^2\).</p></div>
+<div><h3>3. Perché non ha posto subito \(r_+ = r_-\)?</h3>
+<p>Perché avrei trovato zero. Il potenziale del dipolo è proprio la differenza fra i due contributi: devo tenere la prima correzione.</p></div>
+<div><h3>4. Che cosa fa un dipolo in un campo uniforme? E in uno non uniforme?</h3>
+<p>In campo uniforme le due forze formano una coppia: risultante zero, momento \(\vec p\times\vec E\). Ruota senza spostarsi. In campo non uniforme le forze sono diverse e c'è anche \(\vec F = \nabla(\vec p\cdot\vec E)\). Allineato, va verso il campo più intenso.</p></div>
+<div><h3>5. In equilibrio stabile il dipolo è fermo?</h3>
+<p>Solo se ci arriva con velocità nulla. Altrimenti il momento lì è zero, non lo frena, e il dipolo passa oltre. È il centro di un'oscillazione.</p></div>
+<div><h3>6. Perché studiamo il dipolo, se il suo campo è così debole?</h3>
+<p>Per le azioni meccaniche che subisce. Le molecole degli isolanti sono dipoli, propri o indotti. Un campo esterno li allinea, e da qui nasce la carica di polarizzazione dei dielettrici.</p></div>
+
+<!-- ======================= MISTI ======================= -->
+<div class="arg" data-hd="Blocco 3 · Campo non uniforme e ripasso|Esercizi mescolati">
+  <div class="cap">RIPASSO</div>
+  <h1 data-ind="★">Riconosci il caso: esercizi mescolati</h1>
+  <div class="dom"><p>Qui nessuno ti dice di che tipo è l'esercizio. Come all'esame.</p></div>
+</div>
+<p>Prima di calcolare rispondi a due domande. Il dipolo <b>genera</b> il campo o lo <b>subisce</b>? Se lo subisce, il campo è uniforme o no? Gli svolgimenti vengono dopo tutti i testi, ognuno con il caso a cui tornare se ti blocchi.</p>
+<p><b>1.</b> Due cariche \(+3{,}0\) nC e \(-3{,}0\) nC distano 2,0 mm. Quanto vale il potenziale a 50 cm, in una direzione a 60° dalla congiungente, dalla parte della positiva? E a 120°?</p>
+<p><b>2.</b> Due grandi lastre parallele hanno densità \(+20\) e \(-20\) nC/m². Fra loro c'è un dipolo \(p = 5{,}0\cdot10^{-12}\) C·m, a 30° dal campo. Trova forza, momento ed energia.</p>
+<p><b>3.</b> Sull'asse di un dipolo, a 10 cm, il campo vale 50 V/m. Quanto vale a 20 cm sull'asse? E a 10 cm sul piano di mezzo? Quanto vale \(p\)?</p>
+<p><b>4.</b> A 15 cm da una carica \(Q = +10\) nC c'è un dipolo \(p = 2{,}0\cdot10^{-12}\) C·m, radiale e rivolto in fuori. Trova la forza e il lavoro esterno per portarlo lentamente all'infinito.</p>
+<p><b>5.</b> Un dipolo ha \(I = 5{,}0\cdot10^{-7}\) kg·m² e in un campo uniforme \(pE = 4{,}0\cdot10^{-4}\) J. Lo lasci fermo a 90° dal campo. Con che velocità angolare passa a 45°? E dove è massima?</p>
+<div><p><b>6.</b> Quattro cariche stanno in fila lungo l'asse \(x\), a 1,0 mm l'una dall'altra: \(+q\), \(-q\), \(+q\), \(-q\), con \(q = 1{,}0\) nC (figura G.8). Trova il momento di dipolo e il potenziale sull'asse a 40 cm, dalla parte dell'ultima carica.</p>
+<figure><svg viewBox="0 0 520 92" role="img" aria-label="Quattro cariche alternate in fila e il punto P lontano"><path d="M60.0 44.0L470.0 44.0" stroke="#b9bfca" stroke-width="1.3" fill="none" stroke-dasharray="5 4"/><circle cx="90.0" cy="44.0" r="10.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="90.0" y="49.5" font-size="16.5" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><circle cx="152.0" cy="44.0" r="10.0" fill="#fff" stroke="#2347c5" stroke-width="1.8"/><text x="152.0" y="49.5" font-size="16.5" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><circle cx="214.0" cy="44.0" r="10.0" fill="#fff" stroke="#b3261e" stroke-width="1.8"/><text x="214.0" y="49.5" font-size="16.5" fill="#b3261e" text-anchor="middle" font-weight="700">+</text><circle cx="276.0" cy="44.0" r="10.0" fill="#fff" stroke="#2347c5" stroke-width="1.8"/><text x="276.0" y="49.5" font-size="16.5" fill="#2347c5" text-anchor="middle" font-weight="700">−</text><text x="121.0" y="34.0" font-size="11.5" fill="#5b6270" text-anchor="middle">1,0 mm</text><text x="183.0" y="34.0" font-size="11.5" fill="#5b6270" text-anchor="middle">1,0 mm</text><text x="245.0" y="34.0" font-size="11.5" fill="#5b6270" text-anchor="middle">1,0 mm</text><circle cx="440.0" cy="44.0" r="4.2" fill="#1b1d22" stroke="#1b1d22" stroke-width="1"/><text x="440.0" y="32.0" font-size="14" fill="#1b1d22" text-anchor="middle" font-weight="700">P</text><path d="M350.0 72.0L190.0 72.0" stroke="#5b6270" stroke-width="1.2" fill="none"/><path d="M183.0 72.0L190.0 68.8L190.0 75.2Z" fill="#5b6270"/><path d="M350.0 72.0L433.0 72.0" stroke="#5b6270" stroke-width="1.2" fill="none"/><path d="M440.0 72.0L433.0 75.2L433.0 68.8Z" fill="#5b6270"/><text x="352.0" y="88.0" font-size="12.5" fill="#1b1d22" text-anchor="middle" font-weight="700">40 cm</text><path d="M462.0 44.0L470.0 44.0" stroke="#1b1d22" stroke-width="1.4" fill="none"/><path d="M478.0 44.0L470.0 47.6L470.0 40.4Z" fill="#1b1d22"/><text x="484.0" y="49.0" font-size="13" fill="#1b1d22" text-anchor="start" font-weight="700">x</text></svg><figcaption><b>Figura G.8</b> &nbsp;Esercizio 6.</figcaption></figure></div>
+<p><b>7.</b> Il dipolo sta nell'origine, lungo \(z\). In un punto a quota \(z = 4{,}0\) cm il campo è orizzontale. Quanto dista quel punto dall'asse?</p>
+<p><b>8.</b> Due molecole d'acqua (\(p = 6{,}2\cdot10^{-30}\) C·m) sono allineate sulla stessa retta, con i momenti nello stesso verso, a 0,30 nm. Stima l'energia di interazione e la forza. Si attirano?</p>
+
+<h2>Svolgimenti</h2>
+<p><b>1.</b> <i>Potenziale in un punto (caso 1).</i></p>
+<div class="calc">
+  <div>\[p = 6{,}0\cdot10^{-12}\ \text{C·m}\]</div><span>\(q\delta\); \(r/\delta = 250\), va bene</span><i></i>
+  <div>\[V(60°) = \frac{p\cdot0{,}50}{4\pi\varepsilon_0r^2} \approx 0{,}11\ \text V\]</div><span>dalla (2.7), \(r^2 = 0{,}25\) m²</span><i></i>
+  <div>\[V(120°) \approx -0{,}11\ \text V\]</div><span>\(\cos120° = -0{,}50\)</span><i></i>
+</div>
+<p>Controllo: le due direzioni sono simmetriche rispetto al piano di mezzo, dove \(V = 0\). Valori opposti.</p>
+<p><b>2.</b> <i>Campo uniforme (caso 5).</i> Fra le lastre il campo è \(\sigma/\varepsilon_0\).</p>
+<div class="calc">
+  <div>\[E = \frac{\sigma}{\varepsilon_0} \approx 2{,}26\cdot10^3\ \frac{\text V}{\text m}\]</div><span>doppio strato, da MT02</span><i></i>
+  <div>\[\vec F = 0\]</div><span>campo uniforme</span><i></i>
+  <div>\[|\vec\tau| = pE\sin30° \approx 5{,}6\cdot10^{-9}\ \text{N·m}\]</div><span>dalla (5.1)</span><i></i>
+  <div>\[U = -pE\cos30° \approx -9{,}8\cdot10^{-9}\ \text J\]</div><span>dalla (4.2)</span><i></i>
+</div>
+<p>Controllo: \(U\) è negativa, vicino al minimo \(-1{,}1\cdot10^{-8}\) J. Con 30° è quasi allineato.</p>
+<p><b>3.</b> <i>Campo del dipolo (casi 1 e 2).</i> Uso i rapporti, senza passare da \(p\).</p>
+<div class="calc">
+  <div>\[E(20\ \text{cm}) = \frac{50}{2^3} \approx 6{,}3\ \frac{\text V}{\text m}\]</div><span>va come \(1/r^3\)</span><i></i>
+  <div>\[E_{piano} = \frac{50}{2} = 25\ \frac{\text V}{\text m}\]</div><span>metà dell'asse, opposto a \(\vec p\)</span><i></i>
+  <div>\[p = \frac{4\pi\varepsilon_0r^3E}{2} \approx 2{,}8\cdot10^{-12}\ \text{C·m}\]</div><span>inverto \(E = 2p/4\pi\varepsilon_0r^3\)</span><i></i>
+</div>
+<p>Controllo: a distanza doppia una carica singola darebbe 12,5 V/m. Il dipolo cala di più.</p>
+<p><b>4.</b> <i>Dipolo vicino a una carica (caso 7).</i> \(-q\) è più vicina: attrazione.</p>
+<div class="calc">
+  <div>\[E = \frac{Q}{4\pi\varepsilon_0r^2} \approx 4{,}0\cdot10^3\ \frac{\text V}{\text m}\]</div><span>\(89{,}9/0{,}0225\)</span><i></i>
+  <div>\[F = \frac{2pE}{r} \approx 1{,}1\cdot10^{-7}\ \text N\]</div><span>è la (G.6): verso \(Q\)</span><i></i>
+  <div>\[L_{est} = 0-(-pE) \approx +8{,}0\cdot10^{-9}\ \text J\]</div><span>finale meno iniziale</span><i></i>
+</div>
+<p>Controllo: è attratto, quindi portarlo via costa. Il segno più torna.</p>
+<p><b>5.</b> <i>Dipolo che ruota (caso 6).</i></p>
+<div class="calc">
+  <div>\[pE\,(\cos45°-\cos90°) = \tfrac12I\omega^2\]</div><span>dalla (G.4), parte fermo</span><i></i>
+  <div>\[\omega(45°) = \sqrt{\frac{2pE\cdot0{,}707}{I}} \approx 34\ \frac{\text{rad}}{\text s}\]</div><span>isolo \(\omega\)</span><i></i>
+  <div>\[\omega(0°) = \sqrt{\frac{2pE}{I}} = 40\ \frac{\text{rad}}{\text s}\]</div><span>massima dove \(U\) è minima</span><i></i>
+</div>
+<p>Controllo: a 90° \(U = 0\), ma il dipolo parte lo stesso. Lì il momento è massimo.</p>
+<p><b>6.</b> <i>Più cariche con somma zero (caso 4).</i> Origine nella prima carica, passo \(a\).</p>
+<div class="calc">
+  <div>\[p_x = q\,(0-a+2a-3a) = -2qa\]</div><span>dalla (G.3)</span><i></i>
+  <div>\[|p_x| = 2{,}0\cdot10^{-12}\ \text{C·m}\]</div><span>diretto verso le \(x\) negative</span><i></i>
+  <div>\[V = -\frac{|p_x|}{4\pi\varepsilon_0r^2} \approx -0{,}11\ \text V\]</div><span>P è dalla parte opposta a \(\vec p\): \(\theta = 180°\)</span><i></i>
+</div>
+<p>Controllo: sono due dipoli uguali in fila, ciascuno \(qa\) verso sinistra. E dalla parte di P l'ultima carica è negativa: \(V\) negativo.</p>
+<p><b>7.</b> <i>Dove punta il campo (caso 2).</i> Orizzontale vuol dire perpendicolare all'asse.</p>
+<div class="calc">
+  <div>\[\cos\theta = \frac{1}{\sqrt3}\]</div><span>\(E_z = 0\)</span><i></i>
+  <div>\[\tan\theta = \frac{\sqrt{2/3}}{\sqrt{1/3}} = \sqrt2\]</div><span>\(\sin^2\theta = 1-\frac13\)</span><i></i>
+  <div>\[d = z\tan\theta \approx 5{,}7\ \text{cm}\]</div><span>\(4{,}0\cdot1{,}41\)</span><i></i>
+</div>
+<p>Controllo: il valore di \(p\) non è servito. È giusto, perché la direzione del campo dipende solo dall'angolo.</p>
+<p><b>8.</b> <i>Altra sorgente (caso 8).</i> La sorgente è l'altro dipolo, e il suo campo sull'asse è \(2p/4\pi\varepsilon_0r^3\).</p>
+<div class="calc">
+  <div>\[U = -\frac{2p^2}{4\pi\varepsilon_0r^3} \approx -2{,}6\cdot10^{-20}\ \text J\]</div><span>\(\vec p\) parallelo al campo dell'altro</span><i></i>
+  <div>\[F_r = -\frac{dU}{dr} = -\frac{6p^2}{4\pi\varepsilon_0r^4}\]</div><span>\(\frac{d}{dr}r^{-3} = -3r^{-4}\)</span><i></i>
+  <div>\[F_r \approx -2{,}6\cdot10^{-10}\ \text N\]</div><span>negativa: si attirano</span><i></i>
+</div>
+<p>Controllo: l'energia è circa sei volte quella degli urti termici (\(4\cdot10^{-21}\) J). Per questo l'acqua è liquida a temperatura ambiente. È solo una stima: a 0,30 nm la condizione \(\delta \ll r\) vale appena.</p>
+
+<!-- ======================= FORMULARIO ======================= -->
+<div class="arg" data-hd="Blocco 3 · Campo non uniforme e ripasso|Formulario">
+  <div class="cap">RIPASSO</div>
+  <h1 data-ind="★">Formulario e scelta della strada</h1>
+  <div class="dom"><p>Da rileggere dopo qualche giorno, provando prima a coprire la colonna di destra.</p></div>
+</div>
+<div class="box"><span class="lab">Prima di consegnare un esercizio</span>
+  <ol><li>\(\vec p\) va <b>dal meno al più</b>? L'angolo è misurato da \(\vec p\)?</li>
+  <li>Se il campo è uniforme, ho scritto <b>forza zero</b>?</li>
+  <li>Ho detto prima dei conti se la forza è attrattiva o repulsiva? Il segno conferma?</li></ol></div>
+<h3>Il dipolo che genera il campo</h3>
+<table class="tab">
+<tr><td>Momento di dipolo</td><td>\(\vec p = q\vec\delta\), dal meno al più; &nbsp;\(\vec p = \sum q_i\vec r_i\) se \(\sum q_i = 0\)</td><td>(2.6), (G.3)</td></tr>
+<tr><td>Condizione</td><td>\(\delta \ll r\)</td><td>(1.1)</td></tr>
+<tr><td>Potenziale</td><td>\(V = \dfrac{p\cos\theta}{4\pi\varepsilon_0r^2}\)</td><td>(2.7)</td></tr>
+<tr><td>Lungo l'asse</td><td>\(E_z = \dfrac{p}{4\pi\varepsilon_0r^3}(3\cos^2\theta-1)\)</td><td>(3.3)</td></tr>
+<tr><td>Perpendicolare</td><td>\(E_\perp = \dfrac{3p\sin\theta\cos\theta}{4\pi\varepsilon_0r^3}\)</td><td>(3.4)</td></tr>
+<tr><td>Da ricordare</td><td>asse \(2E_0\) nel verso di \(\vec p\); piano di mezzo \(E_0\) opposto; orizzontale a 54,7°</td><td>3.3</td></tr></table>
+<div><h3>Il dipolo che subisce il campo</h3>
+<table class="tab">
+<tr><td>Energia</td><td>\(U = -\vec p\cdot\vec E = -pE\cos\theta\)</td><td>(4.2)</td></tr>
+<tr><td>Momento</td><td>\(\vec\tau = \vec p\times\vec E\), modulo \(pE\sin\theta\)</td><td>(5.1)</td></tr>
+<tr><td>Forza</td><td>\(\vec F = \nabla(\vec p\cdot\vec E)\); allineato: \(p\,dE/dx\)</td><td>(6.1), (6.2)</td></tr>
+<tr><td>Lavoro esterno</td><td>\(U_{fin}-U_{in}\); per capovolgerlo \(2pE\)</td><td>caso 5</td></tr>
+<tr><td>Moto</td><td>\(pE(\cos\theta_{fin}-\cos\theta_{in}) = \Delta(\frac12I\omega^2)\)</td><td>(G.4)</td></tr>
+<tr><td>Piccole oscillazioni</td><td>\(T = 2\pi\sqrt{I/pE}\)</td><td>(5.2)</td></tr>
+<tr><td>Vicino a \(Q\), radiale</td><td>\(F = \dfrac{pQ}{2\pi\varepsilon_0r^3}\), attrattiva se allineato</td><td>(G.6)</td></tr></table></div>
+<h3>Che strada prendo?</h3>
+<table class="tab"><tr><th>Se il testo…</th><th>allora…</th><th>Caso</th></tr>
+<tr><td>chiede \(V\) o \(\vec E\) lontano da un dipolo</td><td>\(p\), \(\theta\), formule</td><td>1</td></tr>
+<tr><td>chiede una direzione del campo</td><td>rapporto \(E_\perp/E_z\), con i segni</td><td>2</td></tr>
+<tr><td>dice «esatto», o mette P vicino</td><td>somma delle due cariche</td><td>3</td></tr>
+<tr><td>dà più cariche con somma zero</td><td>\(\sum q_i\vec r_i\)</td><td>4</td></tr>
+<tr><td>fa ruotare lentamente in campo uniforme</td><td>differenza di \(U\)</td><td>5</td></tr>
+<tr><td>lascia libero o lancia il dipolo</td><td>teorema dell'energia cinetica con \(\omega\)</td><td>6</td></tr>
+<tr><td>mette il dipolo vicino a una carica</td><td>chi è più vicino? poi \(-dU/dr\)</td><td>7</td></tr>
+<tr><td>cambia la sorgente</td><td>\(E\) con Gauss, poi come il caso 7</td><td>8</td></tr></table>
+
+</div><nav class="nav"><a href="index.html" title="Biblioteca">⌂</a><button id="pr" aria-label="Pagine precedenti">‹</button><span id="nn"></span><button id="nx" aria-label="Pagine successive">›</button><a href="mt04-libro-dipolo.pdf" title="PDF da stampare">PDF</a></nav>
+<script>(async () => {
+  await new Promise(r => document.readyState === 'complete' ? r() : addEventListener('load', r));
+  await MathJax.startup.promise; await MathJax.typesetPromise([document.getElementById('src')]); await document.fonts.ready;
+  // una formula nel testo non si stacca mai dalla parentesi o dalla punteggiatura che la tocca
+  document.querySelectorAll('#src mjx-container:not([display])').forEach(m => {
+    const a = m.previousSibling, z = m.nextSibling, s = document.createElement('span'); s.style.whiteSpace = 'nowrap';
+    const pa = a && a.nodeType === 3 && a.data.match(/[(«]+$/), pz = z && z.nodeType === 3 && z.data.match(/^[.,;:)»?!]+/); if (!pa && !pz) return;
+    m.before(s); if (pa) { a.data = a.data.slice(0, -pa[0].length); s.append(pa[0]); } s.append(m); if (pz) { z.data = z.data.slice(pz[0].length); s.append(pz[0]); } });
+  document.documentElement.classList.add('mis');
+  const src = document.getElementById('src'), st = document.createElement('style');
+  st.textContent = '.mis .fac{display:flex!important;transform:none!important}'; document.head.append(st);
+  const L = window.LIBRO || {}; let facs = [], pg = null, n = (L.da || 1) - 1; const n0 = n; let hd = ['', ''];
+  const nuova = () => {
+    if (n % 2 === 0) { const f = document.createElement('div'); f.className = 'fac'; document.body.append(f); facs.push(f); }
+    pg = document.createElement('div'); pg.className = 'pg';
+    pg.innerHTML = '<div class="hd"><span></span><span></span></div><div class="bd"></div><div class="ft"></div>';
+    const s = pg.querySelectorAll('.hd span'), sin = n % 2 === 0; s[0].textContent = sin ? L.titolo : hd[1]; s[1].textContent = sin ? '' : hd[0];
+    pg.querySelector('.ft').textContent = ++n; facs.at(-1).append(pg); return pg.querySelector('.bd');
+  };
+  // indice: nasce dai titoli h1/h2 del blocco; i numeri di pagina si scrivono dopo l'impaginazione
+  const ind = src.querySelector('#indice'), voci = [];
+  if (ind) { let parte = '', dopo = ind; const metti = d => { dopo.after(d); dopo = d; };
+    src.querySelectorAll('h1, h2').forEach(t => { if (t.closest('.copertina') || t.dataset.noind !== undefined) return;
+      const h = t.closest('[data-hd]'); if (h) { const p = h.dataset.hd.split('|')[0]; if (p !== parte) { parte = p; const d = document.createElement('div'); d.className = 'iv ip'; d.textContent = p; metti(d); } }
+      const r = document.createElement('div'); r.className = 'iv ' + (t.matches('h1') ? 'i1' : 'i2');
+      const c = t.cloneNode(true); c.querySelectorAll('br').forEach(x => x.replaceWith(' '));
+      r.innerHTML = '<span></span><i></i><b>00</b>'; r.firstChild.innerHTML = (t.dataset.ind ? t.dataset.ind + ' &nbsp;' : '') + c.innerHTML; metti(r); voci.push([t, r]); });
+    ind.remove(); }
+  // colonna delle formule: larga quanto la formula più lunga di quel conto (mai meno di 44 mm)
+  const mm = (() => { const d = document.createElement('div'); d.style.cssText = 'width:100mm;position:absolute'; document.body.append(d); const w = d.offsetWidth / 100; d.remove(); return w; })();
+  src.querySelectorAll('.calc').forEach(c => { const w = Math.max(...[...c.querySelectorAll(':scope > div mjx-container > svg')].map(x => x.getBoundingClientRect().width)) / mm;
+    c.style.gridTemplateColumns = `${Math.max(44, w + 2).toFixed(1)}mm 1fr auto`; });
+  // la frase che introduce una formula o una tabella non resta sola in fondo alla pagina
+  src.querySelectorAll(':scope > p').forEach(p => { const z = p.nextElementSibling; if (z && z.matches('.eq, .tab, .calc') && p.textContent.length < 330) p.classList.add('segue'); });
+  // un conto lungo può continuare alla pagina dopo: almeno 2 righe per parte
+  const spezza = (el, b) => { const c = el.matches('.calc') ? el : el.lastElementChild; if (!c || !c.matches('.calc') || c.children.length < 12) return null;
+    const z = c.cloneNode(false); while (over(b) && c.children.length > 6) for (let k = 0; k < 3; k++) z.prepend(c.lastElementChild);
+    if (!over(b) && z.children.length === 3) for (let k = 0; k < 3; k++) z.prepend(c.lastElementChild);
+    if (over(b) || c.children.length < 6) { while (z.firstChild) c.append(z.firstChild); return null; } return z; };
+  const over = b => b.scrollHeight > b.clientHeight + 1;
+  let b = null; window.__alti = [];
+  for (const el of [...src.children]) {
+    if (el.dataset.hd) hd = el.dataset.hd.split('|');
+    if (el.classList.contains('sin')) b = nuova();
+    else if (!b || el.classList.contains('brk')) b = nuova();
+    b.append(el);
+    if (over(b)) {
+      const resto = spezza(el, b); if (resto) { b = nuova(); b.append(resto); if (over(b)) window.__alti.push('conto: ' + resto.textContent.slice(0, 40)); continue; }
+      const porta = []; let p = el.previousElementSibling;
+      while (p && p.matches('h2, .arg, .ip, .segue') && b.children.length > 2) { porta.unshift(p); p = p.previousElementSibling; }
+      b = nuova(); b.append(...porta, el); if (over(b)) window.__alti.push(el.textContent.slice(0, 50));
+    }
+  }
+  if (n % 2) { nuova(); }
+  // controlli: blocchi troppo alti, righe troppo larghe, riempimento delle pagine
+  const larghi = [];
+  document.querySelectorAll('.bd .calc > div, .bd .eq > :first-child, .bd .calc').forEach(e => { const m = e.querySelectorAll('mjx-container > svg'); const r = e.getBoundingClientRect().right;
+    m.forEach(x => { if (x.getBoundingClientRect().right > r + 1.5) larghi.push('pag ' + e.closest('.pg').querySelector('.ft').textContent + ': ' + e.textContent.trim().slice(0, 30)); }); });
+  document.querySelectorAll('.bd p mjx-container, .bd li mjx-container').forEach(x => { if (x.getBoundingClientRect().right > x.closest('.bd').getBoundingClientRect().right + 1.5) larghi.push('pag ' + x.closest('.pg').querySelector('.ft').textContent + ': formula nel testo fuori margine'); });
+  document.querySelectorAll('.bd .calc > span').forEach(x => { if (x.scrollWidth > x.clientWidth + 1 || x.getBoundingClientRect().right > x.closest('.bd').getBoundingClientRect().right + 1 || x.clientWidth < 17 * mm) larghi.push('pag ' + x.closest('.pg').querySelector('.ft').textContent + ': nota troppo stretta «' + x.textContent.slice(0, 25) + '»'); });
+  document.querySelectorAll('.bd .calc > i, .bd .eq > .nu').forEach(x => { if (x.textContent && x.getBoundingClientRect().right > x.closest('.bd').getBoundingClientRect().right + 1) larghi.push('pag ' + x.closest('.pg').querySelector('.ft').textContent + ': numero tagliato ' + x.textContent); });
+  const pieno = [...document.querySelectorAll('.bd')].map(x => { const l = x.lastElementChild; return l ? Math.round(100 * (l.getBoundingClientRect().bottom - x.getBoundingClientRect().top) / x.clientHeight) : 0; });
+  voci.forEach(([t, r]) => { const p = t.closest('.pg').querySelector('.ft').textContent; r.lastChild.textContent = p; r.onclick = () => show(Math.floor((p - 1 - n0) / 2)); });
+  document.documentElement.classList.remove('mis');
+  document.body.dataset.info = JSON.stringify({ pagine: n - n0, alti: window.__alti, larghi, pieno, errori: document.querySelectorAll('mjx-merror, [data-mjx-error]').length });
+  let i = 0;
+  const show = k => { i = Math.max(0, Math.min(k, facs.length - 1)); facs.forEach((f, j) => f.classList.toggle('on', j === i));
+    const f = facs[i], z = Math.min(innerWidth * .97 / f.offsetWidth, (innerHeight - 66) / f.offsetHeight);
+    f.style.transform = matchMedia('print').matches ? '' : `scale(${z}) translate(-50%,-50%)`; f.style.marginTop = '-24px';
+    document.getElementById('nn').textContent = `${n0 + 2 * i + 1}-${n0 + 2 * i + 2} di ${n}`; };
+  document.getElementById('pr').onclick = () => show(i - 1); document.getElementById('nx').onclick = () => show(i + 1);
+  addEventListener('keydown', e => { if (['ArrowRight', ' ', 'PageDown'].includes(e.key)) show(i + 1); if (['ArrowLeft', 'PageUp'].includes(e.key)) show(i - 1); });
+  let x0 = null;   // iPad: si sfoglia anche con il dito
+  addEventListener('touchstart', e => { x0 = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  addEventListener('touchend', e => { if (x0 === null) return; const d = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(d) > 60 && (!window.visualViewport || visualViewport.scale < 1.05)) show(i + (d < 0 ? 1 : -1)); });
+  addEventListener('resize', () => show(i));
+  const st2 = document.createElement('style'); st2.textContent = '@media print{.fac{transform:none!important;margin:0!important;display:flex!important}}'; document.head.append(st2);
+  show(0);
+})();
+</script></body></html>

@@ -1,0 +1,233 @@
+[
+ {
+  "id": "MT04-01",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "Come si definisce il **momento di dipolo**?",
+  "risposta": "$$\\vec p = q\\,\\vec\\delta$$",
+  "perche": "$\\vec\\delta$ va dalla carica $-$ alla carica $+$. Esempio dalla chimica: la molecola d'acqua ha un dipolo permanente.",
+  "mappa": "MT04"
+ },
+ {
+  "id": "MT04-02",
+  "tipo": "gira",
+  "cat": "Teoria",
+  "domanda": "Quando vale l'**approssimazione di dipolo**?",
+  "risposta": "Quando sei **lontano**: $r \\gg \\delta$.",
+  "perche": "Da lontano le due distanze da $+q$ e $-q$ quasi coincidono: si sviluppa al primo ordine e restano solo i termini in $p$.",
+  "mappa": "MT04"
+ },
+ {
+  "id": "MT04-03",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "**Dipolo**, da lontano: come cala il potenziale con la distanza? E il campo?",
+  "risposta": "$$V \\propto \\dfrac{1}{r^2}$$$$E \\propto \\dfrac{1}{r^3}$$",
+  "perche": "Da lontano $+q$ e $-q$ quasi si compensano: resta solo la piccola differenza tra le due distanze. Così si guadagna una potenza di $r$ rispetto alla carica singola.",
+  "mappa": "MT04"
+ },
+ {
+  "id": "MT04-04",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "Potenziale del dipolo a grande distanza?",
+  "risposta": "$$V = \\dfrac{\\vec p\\cdot\\hat r}{4\\pi\\varepsilon_0\\, r^2} = \\dfrac{p\\cos\\theta}{4\\pi\\varepsilon_0\\, r^2}$$",
+  "perche": "$\\theta$ è l'angolo tra $\\vec p$ e la direzione del punto: massimo sull'asse, zero sull'equatore.",
+  "mappa": "MT04"
+ },
+ {
+  "id": "MT04-05",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Sul **piano equatoriale** del dipolo, quanto vale il potenziale?",
+  "opzioni": [
+   "$0$",
+   "È massimo",
+   "$\\dfrac{p}{4\\pi\\varepsilon_0 r^2}$"
+  ],
+  "giusta": 0,
+  "risposta": "$$V = 0$$",
+  "perche": "Ogni punto dell'equatore è alla stessa distanza da $+q$ e da $-q$: i due potenziali si annullano ($\\cos\\theta = 0$).",
+  "mappa": "MT04"
+ },
+ {
+  "id": "MT04-06",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "A pari distanza, il campo del dipolo **sull'asse** rispetto a quello **sull'equatore** è…",
+  "opzioni": [
+   "Uguale",
+   "Il doppio",
+   "La metà"
+  ],
+  "giusta": 1,
+  "risposta": "**Il doppio**: $\\dfrac{2kp}{r^3}$ contro $\\dfrac{kp}{r^3}$.",
+  "perche": "Sull'asse il campo è nel verso di $\\vec p$, sull'equatore è opposto a $\\vec p$.",
+  "dr": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 300 125\"><style>\n.i{stroke:#1F2340;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}\n.m{stroke:#5E6280;fill:none;stroke-width:1.1;stroke-dasharray:4 3}\n.p{stroke:#D2577D;fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}\n.a{stroke:#3F8FD0;fill:none;stroke-width:2.2;stroke-linecap:round}\n.pf{fill:#D2577D}.af{fill:#3F8FD0}.if{fill:#1F2340}\ntext{font:500 13px -apple-system,system-ui,sans-serif;fill:#1F2340}.tm{fill:#5E6280;font-weight:400;font-size:12px}\n.tp{fill:#A8325A}.ta{fill:#24578A}.tb{fill:#fff;font-weight:600;font-size:11px}\n@media (prefers-color-scheme:dark){.i{stroke:#EEF0FA}.m{stroke:#9AA0BF}.p{stroke:#FF8FAB}.a{stroke:#7CC4FF}\n.pf{fill:#FF8FAB}.af{fill:#7CC4FF}.if{fill:#EEF0FA}text{fill:#EEF0FA}.tm{fill:#9AA0BF}.tp{fill:#FF8FAB}.ta{fill:#BFE3FF}.tb{fill:#0B0E1F}}\n</style><defs>\n<marker id=\"fi\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"if\"/></marker>\n<marker id=\"fa\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"af\"/></marker>\n<marker id=\"fp\" viewBox=\"0 0 10 10\" refX=\"8\" refY=\"5\" markerWidth=\"6\" markerHeight=\"6\" orient=\"auto-start-reverse\"><path d=\"M0 0L10 5L0 10z\" class=\"pf\"/></marker>\n</defs><path d=\"M20 78H290\" class=\"m\"/><path d=\"M150 14V118\" class=\"m\"/><circle cx=\"136\" cy=\"78\" r=\"9\" class=\"af\"/><text x=\"136\" y=\"82\" text-anchor=\"middle\" class=\"tb\">−</text><circle cx=\"164\" cy=\"78\" r=\"9\" class=\"pf\"/><text x=\"164\" y=\"82\" text-anchor=\"middle\" class=\"tb\">+</text><path d=\"M138 100H162\" class=\"i\" marker-end=\"url(#fi)\"/><text x=\"150\" y=\"118\" text-anchor=\"middle\" class=\"tm\">p</text><circle cx=\"232\" cy=\"78\" r=\"3.5\" class=\"if\"/><path d=\"M236 78H286\" class=\"p\" marker-end=\"url(#fp)\"/><text x=\"260\" y=\"66\" text-anchor=\"middle\" class=\"tp\">2kp/r³</text><circle cx=\"150\" cy=\"24\" r=\"3.5\" class=\"if\"/><path d=\"M146 24H121\" class=\"a\" marker-end=\"url(#fa)\"/><text x=\"160\" y=\"28\" class=\"ta\">kp/r³</text><text x=\"236\" y=\"98\" class=\"tm\">asse</text><text x=\"160\" y=\"46\" class=\"tm\">equatore</text></svg>",
+  "mappa": "MT04"
+ },
+ {
+  "id": "MT04-07",
+  "tipo": "vf",
+  "cat": "Vero o falso",
+  "domanda": "Sul piano equatoriale il campo del dipolo è **parallelo** a $\\vec p$, nello stesso verso.",
+  "vero": false,
+  "risposta": "**Falso.** È **opposto** a $\\vec p$.",
+  "perche": "Lì le linee di forza tornano indietro: escono dal $+$, girano e rientrano nel $-$.",
+  "mappa": "MT04"
+ },
+ {
+  "id": "MT04-08",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "Energia di un dipolo in un **campo esterno**?",
+  "risposta": "$$U = -\\vec p\\cdot\\vec E = -pE\\cos\\theta$$",
+  "perche": "Minima quando $\\vec p$ è allineato al campo ($\\theta = 0$), massima quando è opposto.",
+  "mappa": "MT04"
+ },
+ {
+  "id": "MT04-09",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "In quale posizione il dipolo è in equilibrio **stabile**?",
+  "opzioni": [
+   "$\\vec p$ parallelo a $\\vec E$",
+   "$\\vec p$ perpendicolare a $\\vec E$",
+   "$\\vec p$ opposto a $\\vec E$"
+  ],
+  "giusta": 0,
+  "risposta": "Con $\\vec p$ **parallelo** a $\\vec E$.",
+  "perche": "Lì $U = -pE$ è minima: se lo sposti un po', torna indietro. Opposto è un equilibrio **instabile**.",
+  "mappa": "MT04"
+ },
+ {
+  "id": "MT04-10",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Un **dipolo** fermo in un campo **uniforme**: che cosa fa?",
+  "opzioni": [
+   "Si sposta nel verso del campo",
+   "Ruota verso l'allineamento con il campo",
+   "Resta fermo come sta"
+  ],
+  "giusta": 1,
+  "risposta": "**Ruota** verso l'allineamento (e ci oscilla attorno), ma non si sposta.",
+  "perche": "Le forze $+q\\vec E$ e $-q\\vec E$ sono uguali e opposte: niente spostamento. Però formano una coppia che lo fa ruotare.",
+  "mappa": "MT04"
+ },
+ {
+  "id": "MT04-11",
+  "tipo": "gira",
+  "cat": "Formula chiave",
+  "domanda": "**Momento** (coppia) che un campo esercita su un dipolo?",
+  "risposta": "$$\\vec\\tau = \\vec p\\times\\vec E$$",
+  "perche": "Non dipende dal polo scelto, perché la forza totale in un campo uniforme è zero. Vale $pE\\sin\\theta$.",
+  "mappa": "MT04"
+ },
+ {
+  "id": "MT04-12",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "Quanto lavoro esterno serve per girare un dipolo da **stabile** a **instabile**?",
+  "risposta": "$$W = 2pE$$",
+  "perche": "L'energia passa da $U = -pE$ a $U = +pE$: la differenza è $2pE$.",
+  "mappa": "MT04"
+ },
+ {
+  "id": "MT04-13",
+  "tipo": "vf",
+  "cat": "Vero o falso",
+  "domanda": "In un campo **non uniforme** il dipolo, oltre a ruotare, viene anche **spinto**.",
+  "vero": true,
+  "risposta": "**Vero.** $\\vec F = -\\nabla U = \\nabla(\\vec p\\cdot\\vec E)$.",
+  "perche": "Le due cariche sentono campi diversi, quindi le forze non si compensano più. Allineato al campo, va verso dove il campo è più intenso.",
+  "mappa": "MT04"
+ },
+ {
+  "id": "MT04-14",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Dipolo vicino a una carica $+Q$, con $\\vec p$ diretto **in fuori** (lungo il raggio). Che cosa succede?",
+  "opzioni": [
+   "È attratto verso Q",
+   "È respinto da Q",
+   "Nessuna forza"
+  ],
+  "giusta": 0,
+  "risposta": "È **attratto** verso $Q$.",
+  "perche": "La sua carica $-$ è più vicina a $Q$ e sente una forza più forte di quella, opposta, sulla carica $+$. Allineato al campo, va dove il campo è più intenso.",
+  "mappa": "MT04"
+ },
+ {
+  "id": "MT04-15",
+  "tipo": "vf",
+  "cat": "Vero o falso",
+  "domanda": "Per trovare il potenziale di un dipolo da lontano puoi porre subito $r_+ = r_-$.",
+  "vero": false,
+  "risposta": "**Falso.** Troveresti $V = 0$.",
+  "perche": "Il potenziale del dipolo **è** la piccola differenza tra i due contributi: devi tenere la prima correzione, quella con $\\delta$.",
+  "mappa": "MT04"
+ },
+ {
+  "id": "MT04-16",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "In quali direzioni il campo di un dipolo è **perpendicolare** al suo asse?",
+  "risposta": "A $54{,}7°$ e a $125{,}3°$ da $\\vec p$.",
+  "perche": "Lì $3\\cos^2\\theta = 1$ e la componente lungo l'asse si annulla. Attenzione: a $90°$ il campo è **parallelo** all'asse, opposto a $\\vec p$.",
+  "mappa": "MT04"
+ },
+ {
+  "id": "MT04-17",
+  "tipo": "vf",
+  "cat": "Vero o falso",
+  "domanda": "Un dipolo che arriva nella posizione di equilibrio **stabile** si ferma lì.",
+  "vero": false,
+  "risposta": "**Falso**, se arriva con velocità non nulla: passa oltre e **oscilla**.",
+  "perche": "In quella posizione il momento è zero e non può frenarlo. È il centro dell'oscillazione. È equilibrio statico solo con velocità nulla.",
+  "mappa": "MT04"
+ },
+ {
+  "id": "MT04-18",
+  "tipo": "vf",
+  "cat": "Vero o falso",
+  "domanda": "Un dipolo **perpendicolare** al campo ha energia zero, quindi è in equilibrio.",
+  "vero": false,
+  "risposta": "**Falso.** Lì il momento è **massimo**: $pE$.",
+  "perche": "L'equilibrio è dove $U$ è minima o massima, non dove vale zero. A $90°$ il dipolo parte subito a ruotare.",
+  "mappa": "MT04"
+ },
+ {
+  "id": "MT04-19",
+  "tipo": "scelta",
+  "cat": "Scegli",
+  "domanda": "Un dipolo allineato si trova in un campo **fortissimo ma uniforme**. La forza totale su di lui è…",
+  "opzioni": [
+   "Molto grande",
+   "Zero",
+   "Diretta come p"
+  ],
+  "giusta": 1,
+  "risposta": "**Zero.**",
+  "perche": "Conta quanto in fretta il campo **cambia**, non quanto è intenso: per un dipolo allineato $F = p\\,\\dfrac{dE}{dx}$.",
+  "mappa": "MT04"
+ },
+ {
+  "id": "MT04-20",
+  "tipo": "gira",
+  "cat": "Teoria",
+  "domanda": "Perché una bacchetta **carica** attira pezzetti di carta **neutri**?",
+  "risposta": "Perché li fa diventare **dipoli** e il suo campo **non è uniforme**.",
+  "perche": "La carica di segno opposto alla bacchetta è la più vicina: l'attrazione vince sulla repulsione. Vale con una bacchetta $+$ o $-$.",
+  "mappa": "MT04"
+ },
+ {
+  "id": "MT04-21",
+  "tipo": "gira",
+  "cat": "Ragiona sul modello",
+  "domanda": "Più cariche con somma **zero**: come trovi il loro **momento di dipolo**?",
+  "risposta": "$$\\vec p = \\sum_i q_i\\,\\vec r_i$$",
+  "perche": "L'origine si sceglie come si vuole: con carica totale zero il risultato non cambia. Se viene zero, da lontano resta un campo ancora più debole.",
+  "mappa": "MT04"
+ }
+]
